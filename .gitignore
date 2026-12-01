@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Next.js build & cache
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Vercel
+.vercel/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editors
+.DS_Store
+Thumbs.db

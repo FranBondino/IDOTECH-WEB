@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ido-ink: #0D2630;
+  --color-ido-steel: #1B4353;
+  --color-ido-steel-hover: #12313D;
+  --color-ido-terracota: #E06D53;
+  --color-ido-terracota-text: #B8472E;
+  --color-ido-terracota-claro: #FAD3C8;
+  --color-ido-bruma: #BFD4D2;
+  --color-ido-mist: #E6EFEF;
+  --color-ido-cream: #F7F5F0;
+  --color-ido-cream-alt: #ECEAE3;
+  --color-ido-slate: #475D66;
+  --color-ido-line: #D7DFDF;
+  --color-ido-line-strong: #B7C7C8;
+  --color-ido-warm-bg: #FCEEEB;
+  --color-ido-warm-border: #EFC9BF;
+
+  --font-sans: var(--font-ibm-plex), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-brand: var(--font-brand), "Plus Jakarta Sans", sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+
+  --shadow-ido-sm: 0 1px 2px rgba(13, 38, 48, 0.04);
+  --shadow-ido-md: 0 4px 14px rgba(13, 38, 48, 0.06);
+  --shadow-ido-lg: 0 10px 26px rgba(13, 38, 48, 0.09);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-ido-cream);
+  color: var(--color-ido-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ido-steel);
+  outline-offset: 2px;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(circle, rgba(27, 67, 83, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-dot-grid-dark {
+  background-image: radial-gradient(circle, rgba(191, 212, 210, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.spotlight-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(191, 212, 210, 0.13),
+    transparent 65%
+  );
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
+.spotlight-surface--light::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(27, 67, 83, 0.065),
+    transparent 68%
+  );
+}

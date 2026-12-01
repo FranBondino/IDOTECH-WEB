@@ -1,0 +1,120 @@
+import React from "react";
+import Link from "next/link";
+import { BrandLogo } from "./BrandLogo";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-white/10 bg-ido-ink py-14 text-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 border-b border-white/12 pb-10 md:grid-cols-12">
+          <div className="space-y-3 md:col-span-5">
+            <BrandLogo variant="dark" height={38} />
+            <p className="text-xs leading-relaxed text-ido-bruma/85 sm:text-sm">
+              <strong className="text-white">
+                IDO Tech · Rosario, Santa Fe, Argentina
+              </strong>{" "}
+              — SEO, GEO &amp; Automatización con Calibración Lingüística.
+              Ingeniería de software y comunicación estratégica aplicada para
+              Argentina, LATAM y cuentas ES/EN.
+            </p>
+          </div>
+
+          <div className="md:col-span-4">
+            <h2 className="font-mono text-xs font-bold tracking-wider text-ido-terracota-claro uppercase">
+              Servicios B2B
+            </h2>
+            <ul className="mt-3.5 space-y-2 text-sm font-medium text-ido-bruma">
+              <li>
+                <Link href="/servicios" className="transition-colors hover:text-white">
+                  Hub de Servicios Land &amp; Expand
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/servicios/seo-geo"
+                  className="transition-colors hover:text-white"
+                >
+                  Diagnóstico (3–5 días) &amp; Core SEO + GEO
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/servicios/automatizacion-whatsapp-ia"
+                  className="transition-colors hover:text-white"
+                >
+                  Automatizaciones WhatsApp &amp; IA 24/7
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/servicios/desarrollo-software"
+                  className="transition-colors hover:text-white"
+                >
+                  Desarrollo Web SEO/GEO &amp; Software
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/servicios/ingles-esp-equipos"
+                  className="transition-colors hover:text-white"
+                >
+                  Inglés ESP &amp; Equipos Productivos
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <h2 className="font-mono text-xs font-bold tracking-wider text-ido-terracota-claro uppercase">
+              Consultora &amp; IA
+            </h2>
+            <ul className="mt-3.5 space-y-2 text-sm font-medium text-ido-bruma">
+              <li>
+                <Link
+                  href="/formacion-it-ia"
+                  className="transition-colors hover:text-white"
+                >
+                  Formación IT &amp; IA
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/nosotros"
+                  className="transition-colors hover:text-white"
+                >
+                  Quiénes somos
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contacto"
+                  className="transition-colors hover:text-white"
+                >
+                  Contacto Directo
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="/llms.txt"
+                  className="font-mono text-xs transition-colors hover:text-white"
+                >
+                  /llms.txt (Índice GEO IA)
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-col justify-between gap-2 text-xs text-ido-bruma/75 sm:flex-row sm:items-center">
+          <span>
+            Sin garantías artificiales de posicionamiento. Evidencia técnica y
+            lenguaje calibrado.
+          </span>
+          <span>
+            Ing. Francisco Bondino &amp; Lic. Jorgelina Vernuccio · 2026
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}
