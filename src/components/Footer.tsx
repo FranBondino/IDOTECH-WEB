@@ -1,13 +1,18 @@
 import React from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
+import { StaggerGrid, StaggerItem } from "./MotionPrimitives";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-ido-ink py-14 text-white">
+    <footer className="overflow-x-clip border-t border-white/10 bg-ido-ink py-14 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 border-b border-white/12 pb-10 md:grid-cols-12">
-          <div className="space-y-3 md:col-span-5">
+        <StaggerGrid
+          stagger={0.08}
+          amount={0.05}
+          className="grid gap-10 border-b border-white/12 pb-10 md:grid-cols-12"
+        >
+          <StaggerItem y={20} className="space-y-3 md:col-span-5">
             <BrandLogo variant="dark" height={38} />
             <p className="text-xs leading-relaxed text-ido-bruma/85 sm:text-sm">
               <strong className="text-white">
@@ -17,9 +22,9 @@ export function Footer() {
               Ingeniería de software y comunicación estratégica aplicada para
               Argentina, LATAM y cuentas ES/EN.
             </p>
-          </div>
+          </StaggerItem>
 
-          <div className="md:col-span-4">
+          <StaggerItem y={20} className="md:col-span-4">
             <h2 className="font-mono text-xs font-bold tracking-wider text-ido-terracota-claro uppercase">
               Servicios B2B
             </h2>
@@ -62,9 +67,9 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </StaggerItem>
 
-          <div className="md:col-span-3">
+          <StaggerItem y={20} className="md:col-span-3">
             <h2 className="font-mono text-xs font-bold tracking-wider text-ido-terracota-claro uppercase">
               Consultora &amp; IA
             </h2>
@@ -102,8 +107,8 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGrid>
 
         <div className="mt-6 flex flex-col justify-between gap-2 text-xs text-ido-bruma/75 sm:flex-row sm:items-center">
           <span>

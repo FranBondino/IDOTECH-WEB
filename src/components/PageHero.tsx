@@ -1,6 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ChevronRight } from "lucide-react";
+import { EDITORIAL_EASE } from "./MotionPrimitives";
 
 export interface PageBreadcrumb {
   label: string;
@@ -32,17 +36,24 @@ export function PageHero({
   tone?: "light" | "dark";
 }) {
   const isDark = tone === "dark";
+  const reduced = useReducedMotion();
 
   return (
     <section
-      className={`border-b py-12 sm:py-16 lg:py-20 ${
+      className={`overflow-x-clip border-b py-12 sm:py-16 lg:py-20 ${
         isDark
           ? "border-white/12 bg-ido-ink bg-dot-grid-dark text-white"
           : "border-ido-line bg-ido-cream bg-dot-grid text-ido-ink"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="mb-5">
+        <motion.nav
+          aria-label="Breadcrumb"
+          initial={reduced ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.02, ease: EDITORIAL_EASE }}
+          className="mb-5"
+        >
           <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
             {breadcrumbs.map((crumb, idx) => {
               const isLast = idx === breadcrumbs.length - 1;
@@ -86,10 +97,13 @@ export function PageHero({
               );
             })}
           </ol>
-        </nav>
+        </motion.nav>
 
         <div className="max-w-3xl">
-          <div
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.42, delay: 0.07, ease: EDITORIAL_EASE }}
             className={`inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.14em] uppercase ${
               isDark ? "text-ido-terracota-claro" : "text-ido-terracota-text"
             }`}
@@ -99,9 +113,12 @@ export function PageHero({
               aria-hidden="true"
             />
             <span>{kicker}</span>
-          </div>
+          </motion.div>
 
-          <h1
+          <motion.h1
+            initial={reduced ? false : { opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.54, delay: 0.13, ease: EDITORIAL_EASE }}
             className={`mt-4 text-3xl leading-[1.08] font-semibold tracking-[-0.028em] sm:text-5xl ${
               isDark ? "text-white" : "text-ido-ink"
             }`}
@@ -115,18 +132,26 @@ export function PageHero({
                 </span>
               </>
             )}
-          </h1>
+          </motion.h1>
 
-          <p
+          <motion.p
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, delay: 0.2, ease: EDITORIAL_EASE }}
             className={`mt-4 text-base leading-relaxed sm:text-lg ${
               isDark ? "text-ido-bruma/90" : "text-ido-slate"
             }`}
           >
             {subtitle}
-          </p>
+          </motion.p>
 
           {actions.length > 0 && (
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.46, delay: 0.26, ease: EDITORIAL_EASE }}
+              className="mt-7 flex flex-wrap items-center gap-3"
+            >
               {actions.map((action) => {
                 const isPrimary = action.variant !== "secondary";
                 const cls = isDark
@@ -151,7 +176,7 @@ export function PageHero({
                   </Link>
                 );
               })}
-            </div>
+            </motion.div>
           )}
         </div>
       </div>

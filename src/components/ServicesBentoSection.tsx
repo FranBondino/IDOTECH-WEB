@@ -18,7 +18,13 @@ import {
   SERVICES_BENTO,
   type ServiceKey,
 } from "@/data/site-content";
-import { Reveal, SpotlightSurface } from "./MotionPrimitives";
+import {
+  Reveal,
+  ScrollRule,
+  SpotlightSurface,
+  StaggerGrid,
+  StaggerItem,
+} from "./MotionPrimitives";
 
 const SERVICE_ICONS: Record<ServiceKey, React.ReactNode> = {
   diagnostico: <SearchCheck className="h-5 w-5" aria-hidden="true" />,
@@ -37,7 +43,7 @@ export function ServicesBentoSection({
   return (
     <section
       id="servicios"
-      className="border-b border-ido-line bg-ido-cream py-16 sm:py-24"
+      className="overflow-x-clip border-b border-ido-line bg-ido-cream py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showHeader && (
@@ -73,27 +79,29 @@ export function ServicesBentoSection({
         )}
 
         {/* Hairline 4 Impact Pillars */}
-        <Reveal delay={0.05}>
-          <div
-            aria-label="Impacto comercial de nuestros servicios"
-            className={`${showHeader ? "mt-8" : ""} grid gap-px border border-ido-line bg-ido-line sm:grid-cols-2 lg:grid-cols-4`}
-          >
-            {IMPACT_PILLARS.map((pillar, i) => (
-              <div key={pillar.title} className="bg-white p-5">
-                <div className="flex items-center gap-2 font-mono text-[11px] font-medium text-ido-terracota-text">
-                  <span>0{i + 1}</span>
-                  <span className="h-px flex-1 bg-ido-line" />
-                </div>
-                <strong className="mt-2.5 block text-[15px] font-semibold text-ido-ink">
-                  {pillar.title}
-                </strong>
-                <p className="mt-1 text-xs leading-relaxed text-ido-slate sm:text-[13px]">
-                  {pillar.body}
-                </p>
+        <StaggerGrid
+          stagger={0.08}
+          delay={0.05}
+          aria-label="Impacto comercial de nuestros servicios"
+          className={`${showHeader ? "mt-8" : ""} grid gap-px border border-ido-line bg-ido-line sm:grid-cols-2 lg:grid-cols-4`}
+        >
+          {IMPACT_PILLARS.map((pillar, i) => (
+            <StaggerItem key={pillar.title} y={22} className="bg-white p-5">
+              <div className="flex items-center gap-2 font-mono text-[11px] font-medium text-ido-terracota-text">
+                <span>0{i + 1}</span>
+                <span className="h-px flex-1 bg-ido-line" />
               </div>
-            ))}
-          </div>
-        </Reveal>
+              <strong className="mt-2.5 block text-[15px] font-semibold text-ido-ink">
+                {pillar.title}
+              </strong>
+              <p className="mt-1 text-xs leading-relaxed text-ido-slate sm:text-[13px]">
+                {pillar.body}
+              </p>
+            </StaggerItem>
+          ))}
+        </StaggerGrid>
+
+        <ScrollRule className="mt-6" />
 
         {/* Architectural Bento Grid */}
         <div className="mt-6 grid gap-5 lg:grid-cols-12">
@@ -102,12 +110,13 @@ export function ServicesBentoSection({
             return (
               <Reveal
                 key={card.key}
-                delay={0.04 * index}
+                delay={0.08 * (index % 2)}
+                y={34}
                 className={card.colSpanClass}
               >
                 <SpotlightSurface
                   variant={isFeatured ? "dark" : "light"}
-                  className={`flex h-full flex-col justify-between rounded-[3px] border p-6 transition-colors duration-200 ${
+                  className={`flex h-full flex-col justify-between rounded-[3px] border p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-ido-sm ${
                     isFeatured
                       ? "border-ido-steel bg-ido-steel text-white"
                       : "border-ido-line bg-white text-ido-ink hover:border-ido-line-strong"

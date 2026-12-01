@@ -16,7 +16,7 @@ export function AboutTeamSection({
   return (
     <section
       id="equipo"
-      className="border-b border-ido-line bg-ido-cream py-16 sm:py-24"
+      className="overflow-x-clip border-b border-ido-line bg-ido-cream py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showHeader && (
@@ -53,56 +53,55 @@ export function AboutTeamSection({
         )}
 
         {/* Por qué IDO Tech Manifesto — continuous hairline 2-col block */}
-        <Reveal delay={0.06}>
-          <div
-            aria-label="Por qué IDO Tech"
-            className={`${showHeader ? "mt-8" : ""} grid divide-y divide-ido-line border border-ido-line bg-white md:grid-cols-2 md:divide-x md:divide-y-0`}
-          >
-            <div className="p-6">
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-terracota-text uppercase">
-                <span
-                  className="h-1.5 w-1.5 bg-ido-terracota"
-                  aria-hidden="true"
-                />
-                <span>El problema típico</span>
-              </div>
-              <h3 className="mt-2.5 text-lg font-semibold tracking-[-0.015em] text-ido-ink">
-                Sistemas fríos o comunicación sin soporte técnico
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ido-slate">
-                Las agencias técnicas arman automatizaciones frías o SEO
-                mecánico que no convierten, y las agencias de comunicación
-                redactan bien pero no auditan código,{" "}
-                <code className="font-mono text-xs text-ido-ink">JSON-LD</code>
-                , píxeles ni APIs.
-              </p>
+        <div
+          aria-label="Por qué IDO Tech"
+          className={`${showHeader ? "mt-8" : ""} grid divide-y divide-ido-line border border-ido-line bg-white md:grid-cols-2 md:divide-x md:divide-y-0`}
+        >
+          <Reveal direction="left" delay={0.08} className="p-6">
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-terracota-text uppercase">
+              <span
+                className="h-1.5 w-1.5 bg-ido-terracota"
+                aria-hidden="true"
+              />
+              <span>El problema típico</span>
             </div>
+            <h3 className="mt-2.5 text-lg font-semibold tracking-[-0.015em] text-ido-ink">
+              Sistemas fríos o comunicación sin soporte técnico
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-ido-slate">
+              Las agencias técnicas arman automatizaciones frías o SEO mecánico
+              que no convierten, y las agencias de comunicación redactan bien
+              pero no auditan código,{" "}
+              <code className="font-mono text-xs text-ido-ink">JSON-LD</code>,
+              píxeles ni APIs.
+            </p>
+          </Reveal>
 
-            <div className="bg-ido-mist/45 p-6">
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-steel uppercase">
-                <span
-                  className="h-1.5 w-1.5 bg-ido-steel"
-                  aria-hidden="true"
-                />
-                <span>Por qué IDO Tech</span>
-              </div>
-              <h3 className="mt-2.5 text-lg font-semibold tracking-[-0.015em] text-ido-ink">
-                Trato directo y decisiones basadas en evidencia
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ido-ink/90">
-                IDO Tech nace en <strong>Rosario, Santa Fe, Argentina</strong>{" "}
-                uniendo ingeniería de software y lingüística aplicada en un
-                mismo equipo, con interlocución directa con sus socios
-                fundadores y diagnósticos verificables antes de invertir.
-              </p>
+          <Reveal
+            direction="right"
+            delay={0.08}
+            className="bg-ido-mist/45 p-6"
+          >
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-steel uppercase">
+              <span className="h-1.5 w-1.5 bg-ido-steel" aria-hidden="true" />
+              <span>Por qué IDO Tech</span>
             </div>
-          </div>
-        </Reveal>
+            <h3 className="mt-2.5 text-lg font-semibold tracking-[-0.015em] text-ido-ink">
+              Trato directo y decisiones basadas en evidencia
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-ido-ink/90">
+              IDO Tech nace en <strong>Rosario, Santa Fe, Argentina</strong>{" "}
+              uniendo ingeniería de software y lingüística aplicada en un mismo
+              equipo, con interlocución directa con sus socios fundadores y
+              diagnósticos verificables antes de invertir.
+            </p>
+          </Reveal>
+        </div>
 
         {/* Founders 2-column grid with clean 1:1 placeholder frames */}
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           {TEAM_FOUNDERS.map((founder, idx) => (
-            <Reveal key={founder.name} delay={0.08 * (idx + 1)}>
+            <Reveal key={founder.name} delay={0.12 * idx} y={34}>
               <SpotlightSurface
                 variant="light"
                 className="flex h-full flex-col gap-5 rounded-[3px] border border-ido-line bg-white p-6 sm:flex-row sm:items-start"
@@ -185,7 +184,7 @@ export function AboutTeamSection({
         </div>
 
         {/* 16:10 Workshop / Action Placeholder */}
-        <Reveal delay={0.14}>
+        <Reveal delay={0.12} y={30}>
           <div className="mt-6 grid items-center gap-6 rounded-[3px] border border-ido-line bg-white p-5 md:grid-cols-12 sm:p-6">
             <div
               role="img"

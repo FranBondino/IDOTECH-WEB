@@ -19,6 +19,7 @@ import {
 import {
   AnimatedNumber,
   Reveal,
+  ScrollParallax,
   SpotlightSurface,
 } from "./MotionPrimitives";
 
@@ -47,7 +48,7 @@ export function FormacionLabSection({
   return (
     <section
       id="formacion"
-      className="relative overflow-hidden bg-ido-ink py-16 text-white sm:py-24"
+      className="relative overflow-x-clip bg-ido-ink py-16 text-white sm:py-24"
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showHeader && (
@@ -75,15 +76,17 @@ export function FormacionLabSection({
 
         <div className={`${showHeader ? "mt-10" : ""} grid gap-6 lg:grid-cols-12`}>
           {/* Left column: Visual + Program Overview */}
-          <Reveal delay={0.08} className="lg:col-span-5">
+          <Reveal direction="left" delay={0.06} className="lg:col-span-5">
             <SpotlightSurface className="flex h-full flex-col justify-between rounded-[4px] border border-white/15 bg-[#12313D]/60 p-5">
               <div>
                 <div className="overflow-hidden rounded-[3px] border border-white/15 bg-[#081920]">
-                  <img
-                    src="/images/visual-3d-dark.jpg"
-                    alt="Visualización modular de arquitectura e IA para IDO Tech Formación IT & IA"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-                  />
+                  <ScrollParallax offset={12}>
+                    <img
+                      src="/images/visual-3d-dark.jpg"
+                      alt="Visualización modular de arquitectura e IA para IDO Tech Formación IT & IA"
+                      className="aspect-[16/10] w-full scale-[1.05] object-cover transition-transform duration-500 hover:scale-[1.08]"
+                    />
+                  </ScrollParallax>
                 </div>
 
                 <div className="mt-5">
@@ -128,7 +131,7 @@ export function FormacionLabSection({
           </Reveal>
 
           {/* Right column: Interactive FinOps Lab */}
-          <Reveal delay={0.14} className="lg:col-span-7">
+          <Reveal direction="right" delay={0.14} className="lg:col-span-7">
             <SpotlightSurface className="flex h-full flex-col justify-between rounded-[4px] border border-white/15 bg-[#12313D]/60 p-5 sm:p-6">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">

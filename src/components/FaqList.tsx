@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import type { FaqItem } from "@/data/site-content";
-import { Reveal } from "./MotionPrimitives";
+import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
 
 export function FaqList({
   items,
@@ -47,13 +47,17 @@ export function FaqList({
           </div>
         </Reveal>
 
-        <div className="mt-10 divide-y divide-ido-line border border-ido-line bg-white">
+        <StaggerGrid
+          stagger={0.06}
+          className="mt-10 divide-y divide-ido-line border border-ido-line bg-white"
+        >
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `${id}-panel-${idx}`;
             return (
-              <div
+              <StaggerItem
                 key={item.question}
+                y={18}
                 className={isOpen ? "bg-ido-cream/55" : "bg-white"}
               >
                 <button
@@ -90,10 +94,10 @@ export function FaqList({
                     {item.answer}
                   </div>
                 </motion.div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

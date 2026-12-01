@@ -20,7 +20,7 @@ export function InteractiveShowcaseBand() {
   return (
     <section
       id="demos"
-      className="relative overflow-hidden bg-ido-ink bg-dot-grid-dark py-16 text-white sm:py-22"
+      className="relative overflow-x-clip bg-ido-ink bg-dot-grid-dark py-16 text-white sm:py-22"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -45,7 +45,7 @@ export function InteractiveShowcaseBand() {
 
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
           {/* Left: Interactive Live Architecture */}
-          <Reveal delay={0.08} className="lg:col-span-6">
+          <Reveal direction="left" delay={0.08} className="lg:col-span-6">
             <SpotlightSurface className="flex h-full flex-col justify-between rounded-[4px] border border-white/15 bg-[#12313D]/65 p-5 shadow-ido-md">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -235,7 +235,7 @@ export function InteractiveShowcaseBand() {
           </Reveal>
 
           {/* Right: Sociolinguistic Calibration Simulator */}
-          <Reveal delay={0.14} className="lg:col-span-6">
+          <Reveal direction="right" delay={0.16} className="lg:col-span-6">
             <WhatsappCalibrationLab />
           </Reveal>
         </div>

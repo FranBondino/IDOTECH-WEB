@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import type { ServiceKey } from "@/data/site-content";
+import { Reveal } from "./MotionPrimitives";
 
 export function CtaBanner({
   kicker = "Siguiente paso basado en evidencia",
@@ -21,9 +22,10 @@ export function CtaBanner({
   whatsappLabel?: string;
 }) {
   return (
-    <section className="border-t border-white/10 bg-ido-ink py-14 text-white sm:py-16">
+    <section className="overflow-x-clip border-t border-white/10 bg-ido-ink py-14 text-white sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 rounded-[4px] border border-ido-bruma/25 bg-ido-steel/40 p-7 lg:flex-row lg:items-center lg:p-10">
+        <Reveal y={30} scale={0.985}>
+          <div className="flex flex-col justify-between gap-8 rounded-[4px] border border-ido-bruma/25 bg-ido-steel/40 p-7 lg:flex-row lg:items-center lg:p-10">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.14em] text-ido-terracota-claro uppercase">
               <span
@@ -59,7 +61,8 @@ export function CtaBanner({
               <span>{whatsappLabel}</span>
             </a>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

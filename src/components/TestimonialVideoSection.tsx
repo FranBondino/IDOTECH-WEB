@@ -13,7 +13,11 @@ import {
   Volume2,
 } from "lucide-react";
 import { TESTIMONIAL_MILICIC } from "@/data/site-content";
-import { Reveal, SpotlightSurface } from "./MotionPrimitives";
+import {
+  Reveal,
+  ScrollParallax,
+  SpotlightSurface,
+} from "./MotionPrimitives";
 
 export function TestimonialVideoSection({
   tone = "dark",
@@ -49,27 +53,34 @@ export function TestimonialVideoSection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`border-b py-16 sm:py-20 ${
+      className={`overflow-x-clip border-b py-16 sm:py-20 ${
         isDark
           ? "border-white/10 bg-ido-ink bg-dot-grid-dark text-white"
           : "border-ido-line bg-ido-cream text-ido-ink"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <SpotlightSurface
-            variant={isDark ? "dark" : "light"}
-            className={`rounded-[4px] border p-6 sm:p-8 lg:p-10 ${
-              isDark
-                ? "border-ido-bruma/25 bg-[#12313D]/65"
-                : "border-ido-line bg-white"
-            }`}
-          >
-            <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-              {/* Compact 9:16 Studio Vertical Video Column */}
-              <div className="flex flex-col items-center lg:col-span-4 lg:items-start">
+        <SpotlightSurface
+          variant={isDark ? "dark" : "light"}
+          className={`rounded-[4px] border p-6 sm:p-8 lg:p-10 ${
+            isDark
+              ? "border-ido-bruma/25 bg-[#12313D]/65"
+              : "border-ido-line bg-white"
+          }`}
+        >
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Compact 9:16 Studio Vertical Video Column */}
+            <Reveal
+              direction="left"
+              delay={0.05}
+              className="flex flex-col items-center lg:col-span-4 lg:items-start"
+            >
+              <ScrollParallax
+                offset={12}
+                className="w-full max-w-[268px] sm:max-w-[282px]"
+              >
                 <div
-                  className={`relative aspect-[9/16] w-full max-w-[268px] overflow-hidden rounded-[3px] border shadow-ido-md sm:max-w-[282px] ${
+                  className={`relative aspect-[9/16] w-full overflow-hidden rounded-[3px] border shadow-ido-md ${
                     isDark
                       ? "border-ido-bruma/35 bg-[#081920]"
                       : "border-ido-line-strong bg-ido-ink"
@@ -149,10 +160,15 @@ export function TestimonialVideoSection({
                     </button>
                   )}
                 </div>
-              </div>
+              </ScrollParallax>
+            </Reveal>
 
-              {/* Editorial Quote, Context & SSR Transcript Column */}
-              <div className="space-y-5 lg:col-span-8">
+            {/* Editorial Quote, Context & SSR Transcript Column */}
+            <Reveal
+              direction="right"
+              delay={0.12}
+              className="space-y-5 lg:col-span-8"
+            >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div
                     className={`inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.14em] uppercase ${
@@ -323,10 +339,9 @@ export function TestimonialVideoSection({
                     </div>
                   </motion.div>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </SpotlightSurface>
-        </Reveal>
       </div>
     </section>
   );
