@@ -5,6 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: "/preview-hero",
     },
     sitemap: "https://idotech.ar/sitemap.xml",
   };
