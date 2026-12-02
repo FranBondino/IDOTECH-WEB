@@ -75,20 +75,20 @@ export function ServicesEditorialSection() {
   return (
     <section
       id="servicios"
-      className="border-b border-ido-ink/12 bg-ido-cream-alt/55 py-24 sm:py-32"
+      className="border-b border-ido-ink/12 bg-ido-cream-alt/55 py-16 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-6 pb-10 sm:pb-12 md:flex-row md:items-end">
             <div className="max-w-3xl">
               <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
                 02 — Servicios B2B · Método IDO
               </div>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl lg:text-[2.65rem]">
+              <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl lg:text-[2.65rem]">
                 Servicios diseñados para aumentar visibilidad, confiabilidad,
                 ventas y rentabilidad
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-ido-slate">
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ido-slate sm:text-base">
                 Cada línea de trabajo resuelve un cuello de botella real de tu
                 negocio para atraer más clientes calificados, cerrar más ventas y
                 cuidar la rentabilidad — empezando con diagnóstico con evidencia
@@ -112,8 +112,8 @@ export function ServicesEditorialSection() {
         >
           {EDITORIAL_PRACTICES.map((item) => (
             <StaggerItem key={item.step} y={16}>
-              <div className="group grid items-baseline gap-4 px-2 py-8 transition-colors hover:bg-ido-ink/[0.018] sm:py-10 md:grid-cols-12 md:px-4">
-                <div className="md:col-span-1">
+              <div className="group grid items-baseline gap-4 px-2 py-7 transition-colors hover:bg-ido-ink/[0.018] sm:py-9 lg:grid-cols-12 lg:px-4">
+                <div className="lg:col-span-1">
                   <span
                     className={`font-mono text-xs font-medium ${
                       item.highlight
@@ -125,7 +125,7 @@ export function ServicesEditorialSection() {
                   </span>
                 </div>
 
-                <div className="md:col-span-5">
+                <div className="lg:col-span-4">
                   <h3 className="text-xl font-medium tracking-[-0.02em] text-ido-ink sm:text-2xl">
                     <Link
                       href={item.href}
@@ -136,7 +136,7 @@ export function ServicesEditorialSection() {
                   </h3>
                 </div>
 
-                <div className="md:col-span-4">
+                <div className="lg:col-span-5">
                   <p className="text-sm leading-relaxed text-ido-slate">
                     {item.summary}
                   </p>
@@ -145,7 +145,7 @@ export function ServicesEditorialSection() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-5 md:col-span-2 md:justify-end">
+                <div className="flex flex-wrap items-center gap-5 pt-1 lg:col-span-2 lg:justify-end lg:pt-0">
                   <Link
                     href={item.href}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-ido-ink transition-colors hover:text-ido-steel"

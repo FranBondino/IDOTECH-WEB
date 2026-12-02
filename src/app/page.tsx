@@ -1,6 +1,6 @@
 import React from "react";
 import { FAQ_ITEMS, JSON_LD_GRAPH } from "@/data/site-content";
-import { HeroSection } from "@/components/HeroSection";
+import { HeroMonolithBridge } from "@/components/hero-variants/HeroMonolithBridge";
 import { ManifestoSection } from "@/components/ManifestoSection";
 import { ServicesEditorialSection } from "@/components/ServicesEditorialSection";
 import { TestimonialVideoSection } from "@/components/TestimonialVideoSection";
@@ -17,7 +17,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_GRAPH) }}
       />
 
-      <HeroSection />
+      <HeroMonolithBridge />
       <ManifestoSection />
       <ServicesEditorialSection />
       <TestimonialVideoSection

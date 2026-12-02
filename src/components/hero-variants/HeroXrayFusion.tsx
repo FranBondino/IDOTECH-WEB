@@ -137,7 +137,7 @@ export function HeroXrayFusion() {
                     className="h-7 w-7 rounded-full border-2 border-ido-cream object-cover object-top"
                   />
                   <img
-                    src="/images/team/jorgelina-vernuccio.jpg"
+                    src="/images/team/jorgelina-avatar.jpg"
                     alt="Lic. Jorgelina Vernuccio"
                     width={30}
                     height={30}
@@ -246,7 +246,7 @@ export function HeroXrayFusion() {
                               className="h-4 w-4 rounded-full border border-white object-cover object-top"
                             />
                             <img
-                              src="/images/team/jorgelina-vernuccio.jpg"
+                              src="/images/team/jorgelina-avatar.jpg"
                               alt=""
                               aria-hidden="true"
                               width={18}

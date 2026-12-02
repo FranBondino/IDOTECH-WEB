@@ -185,8 +185,8 @@ export default function InglesEspEquiposPage() {
                   </div>
                   <div className="flex items-center gap-3.5">
                     <img
-                      src="/images/team/jorgelina-vernuccio.jpg"
-                      alt="Retrato profesional de Lic. Jorgelina Vernuccio"
+                      src="/images/team/jorgelina-avatar.jpg"
+                      alt="Retrato de Lic. Jorgelina Vernuccio"
                       width={64}
                       height={64}
                       loading="lazy"

@@ -27,7 +27,7 @@ export function FaqList({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`border-b border-ido-ink/12 py-24 sm:py-28 ${
+      className={`border-b border-ido-ink/12 py-16 sm:py-24 ${
         surface === "white" ? "bg-white" : "bg-ido-cream"
       }`}
     >
@@ -84,7 +84,7 @@ export function FaqList({
                     aria-hidden={!isOpen}
                     className="overflow-hidden"
                   >
-                    <div className="pb-5 pr-8 text-sm leading-relaxed text-ido-slate">
+                    <div className="pr-2 pb-5 text-sm leading-relaxed text-ido-slate sm:pr-8">
                       {item.answer}
                     </div>
                   </motion.div>

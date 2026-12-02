@@ -69,9 +69,9 @@ const BRIDGE_SCENARIOS: BridgeScenario[] = [
     codeLines: [
       { value: "const program = {", highlight: "warm" },
       { indent: true, key: "vertical", value: '"IDO Tech · Formación IT & IA",', highlight: "warm" },
-      { indent: true, key: "simulators", value: '["ModelRouting", "BatchTCO", "AI Evals"],', highlight: "warm" },
-      { indent: true, key: "englishESP", value: '"Propuesta de valor (no inglés general)",', highlight: "accent" },
-      { indent: true, key: "teams", value: '"Dinámicas psicosociales productivas"', highlight: "accent" },
+      { indent: true, key: "simulators", value: '["ModelRouting", "BatchTCO", "Evals"],', highlight: "warm" },
+      { indent: true, key: "englishESP", value: '"Propuesta de valor (no general)",', highlight: "accent" },
+      { indent: true, key: "teams", value: '"Dinámicas psicosociales B2B"', highlight: "accent" },
       { value: "};", highlight: "warm" },
     ],
     quote:
@@ -85,11 +85,12 @@ export function HeroMonolithBridge() {
   const [activeId, setActiveId] = useState<string>(BRIDGE_SCENARIOS[0].id);
   const heroRef = useRef<HTMLElement>(null);
   const bridgeRef = useRef<HTMLDivElement>(null);
+  const hasSwitchedRef = useRef(false);
 
   const active =
     BRIDGE_SCENARIOS.find((s) => s.id === activeId) ?? BRIDGE_SCENARIOS[0];
 
-  // Continuous horizontal light pulse + synchronous V2 Pro acoustic bar resonance
+  // Continuous horizontal (desktop) + vertical (mobile) light pulse + synchronous V2 Pro acoustic bar resonance
   useEffect(() => {
     const root = heroRef.current;
     if (!root) return;
@@ -102,6 +103,14 @@ export function HeroMonolithBridge() {
     const scope = createScope({ root }).add(() => {
       animate(".monolith-beam-runner", {
         translateX: ["-120%", "240%"],
+        opacity: [0, 1, 1, 0],
+        duration: 2400,
+        loop: true,
+        ease: "inOutCubic",
+      });
+
+      animate(".monolith-beam-runner-v", {
+        translateY: ["-120%", "240%"],
         opacity: [0, 1, 1, 0],
         duration: 2400,
         loop: true,
@@ -122,8 +131,13 @@ export function HeroMonolithBridge() {
     };
   }, []);
 
-  // Crisp anime.js entrance choreography whenever the user switches scenario tab
+  // Crisp anime.js choreography on tab switches (first SSR render stays visible immediately)
   useEffect(() => {
+    if (!hasSwitchedRef.current) {
+      hasSwitchedRef.current = true;
+      return;
+    }
+
     const bridge = bridgeRef.current;
     if (!bridge) return;
 
@@ -146,6 +160,12 @@ export function HeroMonolithBridge() {
         translateY: [10, 0],
         duration: 460,
         delay: stagger(70, { start: 90 }),
+        ease: "outCubic",
+      });
+
+      animate(".monolith-medallion-box", {
+        scale: [1, 1.07, 1],
+        duration: 520,
         ease: "outCubic",
       });
     });
@@ -171,25 +191,25 @@ export function HeroMonolithBridge() {
         }}
       />
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-12 px-4 pt-10 pb-20 sm:px-6 sm:pt-14 sm:pb-24 lg:gap-16 lg:px-8 lg:pt-16 lg:pb-28">
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-8 pb-16 sm:gap-12 sm:px-6 sm:pt-12 sm:pb-24 lg:gap-14 lg:px-8 lg:pt-14 lg:pb-24">
         {/* Top Architectural Metadata Hairline */}
         <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.14em] uppercase">
-            <span className="text-ido-bruma/80">
-              IDO Tech — Ingeniería de Oportunidades | Rosario, Argentina ·
-              LATAM &amp; ES/EN
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[10px] leading-relaxed tracking-[0.14em] uppercase sm:text-[11px]">
+            <span className="text-ido-bruma/85">
+              IDO Tech — Ingeniería de Oportunidades · Rosario, AR · LATAM &amp;
+              ES/EN
             </span>
-            <span className="text-ido-terracota-claro/90">
-              IDO TECH // ARQUITECTURA
+            <span className="hidden text-ido-terracota-claro/90 sm:inline">
+              INGENIERÍA [ × LINGÜÍSTICA
             </span>
           </div>
           <div className="h-px w-full bg-white/12" aria-hidden="true" />
         </div>
 
         {/* Monumental Display Headline + Executive Thesis */}
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-8">
-            <h1 className="text-[2.6rem] leading-[1.01] font-semibold tracking-[-0.036em] text-[#F7F5F0] sm:text-6xl lg:text-[4.35rem] lg:leading-[1.03]">
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <h1 className="text-[2.05rem] leading-[1.07] font-semibold tracking-[-0.036em] text-[#F7F5F0] sm:text-5xl lg:text-[3.55rem] lg:leading-[1.03] xl:text-[4.15rem]">
               Sistemas que posicionan.
               <br />
               <span className="text-ido-terracota-claro">
@@ -198,32 +218,32 @@ export function HeroMonolithBridge() {
             </h1>
           </div>
 
-          <div className="flex flex-col items-start gap-6 lg:col-span-4">
-            <p className="text-base leading-relaxed text-ido-bruma/95 sm:text-[17px]">
+          <div className="flex flex-col items-start gap-6 lg:col-span-5">
+            <p className="text-[15px] leading-relaxed text-ido-bruma/95 sm:text-[17px]">
               SEO/GEO sin migraciones, automatizaciones WhatsApp 24/7, software
               a medida, Inglés ESP para equipos y Formación IT &amp; IA para
               impulsar visibilidad, confiabilidad, más clientes, más ventas y
               rentabilidad.
             </p>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex w-full flex-col items-stretch gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <Link
                 href="/contacto?servicio=diagnostico"
                 data-service="diagnostico"
-                className="inline-flex items-center gap-3 rounded-lg bg-[#E4E2DD] px-6 py-3.5 text-sm font-semibold text-ido-ink transition-colors hover:bg-white"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#E4E2DD] px-6 py-3.5 text-sm font-semibold text-ido-ink transition-colors hover:bg-white sm:w-auto"
               >
                 <span>Solicitar diagnóstico (3–5 días)</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href="#servicios"
-                className="text-sm font-medium text-ido-bruma underline decoration-white/25 underline-offset-4 transition-colors hover:text-white"
+                className="inline-flex justify-center py-1 text-sm font-medium text-ido-bruma underline decoration-white/25 underline-offset-4 transition-colors hover:text-white"
               >
-                Explorar prácticas
+                Explorar servicios
               </a>
             </div>
 
             <div className="flex items-center gap-3 pt-1">
-              <div className="flex -space-x-2">
+              <div className="flex shrink-0 -space-x-2">
                 <img
                   src="/images/team/francisco-bondino.jpg"
                   alt="Ing. Francisco Bondino"
@@ -232,16 +252,16 @@ export function HeroMonolithBridge() {
                   className="h-8 w-8 rounded-full border-2 border-ido-ink object-cover object-top"
                 />
                 <img
-                  src="/images/team/jorgelina-vernuccio.jpg"
+                  src="/images/team/jorgelina-avatar.jpg"
                   alt="Lic. Jorgelina Vernuccio"
                   width={32}
                   height={32}
                   className="h-8 w-8 rounded-full border-2 border-ido-ink object-cover object-top"
                 />
               </div>
-              <span className="font-mono text-[11px] text-ido-bruma/85">
-                Trato directo con socios (sin intermediarios) · Ing. Bondino &amp;
-                Lic. Vernuccio
+              <span className="font-mono text-[11px] leading-snug text-ido-bruma/85">
+                Trato directo con socios (sin intermediarios) · Ing. Bondino
+                &amp; Lic. Vernuccio
               </span>
             </div>
           </div>
@@ -253,11 +273,11 @@ export function HeroMonolithBridge() {
           className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#0B1215]/94 shadow-[0_24px_64px_rgba(0,0,0,0.42)] backdrop-blur-xl"
         >
           {/* Bridge Header Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/8 bg-[#0D2630]/55 px-5 py-3.5 sm:px-8 lg:px-10">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/8 bg-[#0D2630]/55 px-4 py-2 sm:px-8 lg:px-10">
             <div
               role="tablist"
               aria-label="Escenarios de arquitectura y diálogo"
-              className="flex flex-wrap items-center gap-4 sm:gap-7"
+              className="no-scrollbar -mx-1 flex w-full flex-nowrap items-center gap-5 overflow-x-auto px-1 sm:w-auto sm:gap-7"
             >
               {BRIDGE_SCENARIOS.map((sc) => {
                 const selected = sc.id === active.id;
@@ -270,7 +290,7 @@ export function HeroMonolithBridge() {
                     aria-selected={selected}
                     aria-controls={`monolith-panel-${sc.id}`}
                     onClick={() => setActiveId(sc.id)}
-                    className={`relative py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase transition-colors ${
+                    className={`relative min-h-[42px] shrink-0 py-2.5 font-mono text-[11px] tracking-[0.1em] whitespace-nowrap uppercase transition-colors ${
                       selected
                         ? "font-semibold text-[#F7F5F0]"
                         : "text-ido-bruma/70 hover:text-[#F7F5F0]"
@@ -288,24 +308,24 @@ export function HeroMonolithBridge() {
               })}
             </div>
 
-            <span className="hidden font-mono text-[10.5px] tracking-[0.14em] text-ido-bruma/70 uppercase sm:inline-block">
+            <span className="hidden font-mono text-[10.5px] tracking-[0.14em] text-ido-bruma/70 uppercase md:inline-block">
               PROGRAMACIÓN [ × DIÁLOGO
             </span>
           </div>
 
-          {/* 3-Chamber Horizontal Bridge */}
+          {/* 3-Chamber Horizontal (desktop) / Vertical (mobile/tablet) Bridge */}
           <div
             id={`monolith-panel-${active.id}`}
             role="tabpanel"
             aria-labelledby={`monolith-tab-${active.id}`}
-            className="grid grid-cols-1 items-center gap-7 p-5 sm:p-8 lg:grid-cols-12 lg:gap-8 lg:p-10"
+            className="grid grid-cols-1 items-center gap-4 p-4 sm:gap-6 sm:p-8 lg:min-h-[296px] lg:grid-cols-12 lg:gap-8 lg:p-10"
           >
             {/* Left Chamber: Authentic Code Layer */}
             <div className="flex min-w-0 flex-col gap-3 lg:col-span-5">
-              <span className="truncate font-mono text-[11px] tracking-[0.12em] text-ido-bruma/85 uppercase">
+              <span className="font-mono text-[10.5px] leading-snug tracking-[0.12em] break-words text-ido-bruma/85 uppercase sm:text-[11px]">
                 {active.codeHeader}
               </span>
-              <pre className="overflow-x-auto rounded-lg border border-white/8 bg-[#0D2630]/70 p-5 font-mono text-[12px] leading-[1.7] text-ido-bruma sm:text-[12.5px]">
+              <pre className="rounded-lg border border-white/8 bg-[#0D2630]/70 p-4 font-mono text-[11.5px] leading-[1.68] break-words whitespace-pre-wrap text-ido-bruma sm:overflow-x-auto sm:p-5 sm:text-[12.5px] sm:whitespace-pre">
                 <code>
                   {active.codeLines.map((line, i) => (
                     <span
@@ -335,16 +355,25 @@ export function HeroMonolithBridge() {
               </pre>
             </div>
 
-            {/* Center Chamber: Canonical V2 Pro Medallion + Animated Horizontal Light Beam */}
-            <div className="relative flex items-center justify-center py-5 lg:col-span-2">
+            {/* Center Chamber: Canonical V2 Pro Medallion + Directional Light Beam */}
+            <div className="relative flex items-center justify-center py-3 lg:col-span-2 lg:py-5">
+              {/* Horizontal beam for desktop row layout */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 overflow-hidden bg-gradient-to-r from-ido-bruma/15 via-ido-terracota/70 to-ido-bruma/15"
+                className="absolute inset-x-0 top-1/2 hidden h-px -translate-y-1/2 overflow-hidden bg-gradient-to-r from-ido-bruma/15 via-ido-terracota/70 to-ido-bruma/15 lg:block"
               >
                 <div className="monolith-beam-runner h-full w-1/3 bg-gradient-to-r from-transparent via-[#FAD3C8] to-transparent" />
               </div>
 
-              <div className="relative z-10 flex h-14 w-16 items-center justify-center rounded-lg border border-white/12 bg-[#0B1215] shadow-[0_0_28px_rgba(224,109,83,0.18)]">
+              {/* Vertical beam for mobile/tablet stacked layout */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 overflow-hidden bg-gradient-to-b from-ido-bruma/15 via-ido-terracota/70 to-ido-bruma/15 lg:hidden"
+              >
+                <div className="monolith-beam-runner-v h-1/2 w-full bg-gradient-to-b from-transparent via-[#FAD3C8] to-transparent" />
+              </div>
+
+              <div className="monolith-medallion-box relative z-10 flex h-14 w-16 items-center justify-center rounded-lg border border-white/12 bg-[#0B1215] shadow-[0_0_28px_rgba(224,109,83,0.18)]">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 88 88"
@@ -399,21 +428,25 @@ export function HeroMonolithBridge() {
             </div>
 
             {/* Right Chamber: Calibrated Editorial Dialogue & Verified Outcome */}
-            <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
-              <blockquote className="bridge-dialogue-reveal text-lg leading-[1.55] font-normal text-[#F7F5F0] sm:text-[1.18rem]">
+            <div className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:col-span-5">
+              <span className="font-mono text-[10.5px] leading-snug tracking-[0.12em] text-ido-terracota-claro/85 uppercase sm:text-[11px]">
+                DIÁLOGO CALIBRADO · IMPACTO B2B
+              </span>
+
+              <blockquote className="bridge-dialogue-reveal text-[1.05rem] leading-[1.58] font-normal text-[#F7F5F0] sm:text-[1.15rem]">
                 {active.quote}
               </blockquote>
 
-              <div className="bridge-dialogue-reveal flex items-center gap-4">
+              <div className="bridge-dialogue-reveal flex items-start gap-4">
                 <div
                   aria-hidden="true"
-                  className="h-[2px] w-8 shrink-0 bg-ido-terracota"
+                  className="mt-3.5 h-[2px] w-8 shrink-0 bg-ido-terracota"
                 />
-                <div className="flex flex-col">
-                  <span className="font-display text-2xl font-medium tracking-[-0.02em] text-ido-terracota-claro sm:text-[1.7rem]">
+                <div className="flex min-w-0 flex-col">
+                  <span className="font-display text-xl font-medium tracking-[-0.02em] text-ido-terracota-claro sm:text-[1.65rem]">
                     {active.metric}
                   </span>
-                  <span className="mt-0.5 font-mono text-[10.5px] tracking-[0.11em] text-ido-bruma/75 uppercase">
+                  <span className="mt-0.5 font-mono text-[10.5px] leading-relaxed tracking-[0.11em] text-ido-bruma/75 uppercase">
                     {active.meta}
                   </span>
                 </div>

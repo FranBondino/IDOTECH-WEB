@@ -19,7 +19,7 @@ export function LightCalibrationShowcase() {
   return (
     <section
       id="demos"
-      className="border-b border-ido-ink/12 bg-ido-cream py-24 sm:py-32"
+      className="border-b border-ido-ink/12 bg-ido-cream py-16 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -28,7 +28,7 @@ export function LightCalibrationShowcase() {
               <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
                 04 — Criterio conversacional · WhatsApp 24/7
               </div>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl">
+              <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl">
                 La diferencia entre automatizar respuestas y calibrar
                 conversaciones
               </h2>
@@ -37,7 +37,7 @@ export function LightCalibrationShowcase() {
             <div
               role="tablist"
               aria-label="Escenarios de calibración conversacional"
-              className="flex flex-wrap gap-6 border-b border-ido-ink/12"
+              className="no-scrollbar -mx-1 flex w-full flex-nowrap gap-5 overflow-x-auto border-b border-ido-ink/12 px-1 lg:w-auto lg:gap-6"
             >
               {CRM_SCENARIOS.map((sc) => {
                 const selected = sc.id === scenarioId;
@@ -50,7 +50,7 @@ export function LightCalibrationShowcase() {
                     aria-selected={selected}
                     aria-controls={`demo-panel-${sc.id}`}
                     onClick={() => setScenarioId(sc.id)}
-                    className={`-mb-px border-b-2 pb-3 font-mono text-xs tracking-wider uppercase transition-colors ${
+                    className={`-mb-px shrink-0 border-b-2 py-2.5 font-mono text-xs tracking-wider whitespace-nowrap uppercase transition-colors ${
                       selected
                         ? "border-ido-terracota font-semibold text-ido-ink"
                         : "border-transparent text-ido-slate hover:text-ido-ink"

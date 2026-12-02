@@ -5,7 +5,7 @@ export function ManifestoSection() {
   return (
     <section
       aria-labelledby="manifiesto-heading"
-      className="border-b border-ido-ink/12 bg-ido-cream py-24 sm:py-32"
+      className="border-b border-ido-ink/12 bg-ido-cream py-16 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -23,14 +23,14 @@ export function ManifestoSection() {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-8">
-            <p className="font-display text-2xl leading-[1.24] font-medium tracking-[-0.028em] text-ido-ink sm:text-3xl lg:text-[2.2rem]">
+            <p className="font-display text-[1.45rem] leading-[1.26] font-medium tracking-[-0.028em] text-ido-ink sm:text-3xl lg:text-[2.2rem]">
               El problema típico: las agencias técnicas arman automatizaciones
               frías o SEO mecánico que no convierten, y las agencias de
               comunicación redactan bien pero no auditan código, JSON-LD, píxeles
               ni APIs.
             </p>
 
-            <p className="mt-6 font-display text-xl leading-[1.36] font-normal tracking-[-0.02em] text-ido-slate sm:text-2xl">
+            <p className="mt-6 font-display text-lg leading-[1.42] font-normal tracking-[-0.02em] text-ido-slate sm:text-2xl sm:leading-[1.36]">
               IDO Tech (Ingeniería de Oportunidades) nace en Rosario, Santa Fe,
               Argentina uniendo ingeniería de software y lingüística aplicada en
               el mismo equipo, con trato directo con los socios fundadores (sin
@@ -39,7 +39,7 @@ export function ManifestoSection() {
               clientes, las ventas y la rentabilidad de tu negocio.
             </p>
 
-            <div className="mt-14 grid gap-8 border-t border-ido-ink/12 pt-8 sm:grid-cols-3">
+            <div className="mt-10 grid gap-8 border-t border-ido-ink/12 pt-8 sm:mt-14 sm:grid-cols-3">
               <div>
                 <div className="font-display text-2xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-3xl">
                   3–5 días

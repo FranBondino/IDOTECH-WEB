@@ -21,7 +21,7 @@ export function AboutTeamSection({
   return (
     <section
       id="equipo"
-      className="overflow-x-clip border-b border-ido-ink/12 bg-ido-cream-alt/55 py-24 sm:py-32"
+      className="overflow-x-clip border-b border-ido-ink/12 bg-ido-cream-alt/55 py-16 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showHeader ? (
@@ -94,7 +94,9 @@ export function AboutTeamSection({
                         width={1000}
                         height={1000}
                         loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] ${
+                          founder.photoObjectPosition ?? "object-top"
+                        }`}
                       />
                     </div>
                   </div>
@@ -167,11 +169,11 @@ export function AboutTeamSection({
                       height={900}
                       loading="lazy"
                       className={`h-full w-full object-cover ${
-                        idx === 0 ? "object-top" : "object-[50%_20%]"
+                        idx === 0 ? "object-top" : "object-[50%_22%]"
                       }`}
                     />
                   </div>
-                  <figcaption className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ido-slate">
+                  <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[11px] text-ido-slate">
                     <span className="font-medium text-ido-ink">
                       {founder.name}
                     </span>

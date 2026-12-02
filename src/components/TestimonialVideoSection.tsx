@@ -43,7 +43,7 @@ export function TestimonialVideoSection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`overflow-x-clip border-b py-24 sm:py-32 ${
+      className={`overflow-x-clip border-b py-16 sm:py-24 lg:py-28 ${
         isDark
           ? "border-white/12 bg-ido-ink text-white"
           : "border-ido-ink/12 bg-ido-cream text-ido-ink"
@@ -159,7 +159,7 @@ export function TestimonialVideoSection({
 
             <blockquote className="mt-6">
               <p
-                className={`font-display text-2xl leading-[1.22] font-medium tracking-[-0.025em] sm:text-3xl lg:text-[2.15rem] ${
+                className={`font-display text-xl leading-[1.26] font-medium tracking-[-0.025em] sm:text-3xl lg:text-[2.15rem] lg:leading-[1.22] ${
                   isDark ? "text-white" : "text-ido-ink"
                 }`}
               >
@@ -198,13 +198,13 @@ export function TestimonialVideoSection({
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-4">
+              <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <button
                   type="button"
                   aria-expanded={transcriptOpen}
                   aria-controls={transcriptPanelId}
                   onClick={() => setTranscriptOpen((prev) => !prev)}
-                  className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-xs font-semibold transition-colors sm:w-auto ${
                     isDark
                       ? "border-white/20 bg-white/6 text-ido-bruma hover:border-white/40 hover:text-white"
                       : "border-ido-ink/20 bg-transparent text-ido-ink hover:border-ido-ink"
@@ -227,7 +227,7 @@ export function TestimonialVideoSection({
                 {showAutomationLink && (
                   <Link
                     href="/servicios/automatizacion-whatsapp-ia"
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors ${
+                    className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors sm:w-auto ${
                       isDark
                         ? "bg-ido-cream text-ido-ink hover:bg-white"
                         : "bg-ido-ink text-ido-cream hover:bg-ido-steel"

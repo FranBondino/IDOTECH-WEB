@@ -22,7 +22,7 @@ export function CtaBanner({
   whatsappLabel?: string;
 }) {
   return (
-    <section className="overflow-x-clip border-b border-white/12 bg-ido-ink py-20 text-white sm:py-28">
+    <section className="overflow-x-clip border-b border-white/12 bg-ido-ink py-16 text-white sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal y={20}>
           <div className="grid items-end gap-10 lg:grid-cols-12">
@@ -38,11 +38,11 @@ export function CtaBanner({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 lg:col-span-5 lg:justify-end">
+            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5 lg:col-span-5 lg:justify-end">
               <Link
                 href={`/contacto?servicio=${service}`}
                 data-service={service}
-                className="inline-flex items-center gap-2 rounded-lg bg-ido-cream px-5 py-3.5 text-sm font-semibold text-ido-ink transition-colors hover:bg-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ido-cream px-5 py-3.5 text-sm font-semibold text-ido-ink transition-colors hover:bg-white sm:w-auto"
               >
                 <span>{primaryLabel}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -51,7 +51,7 @@ export function CtaBanner({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/25 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>{whatsappLabel}</span>

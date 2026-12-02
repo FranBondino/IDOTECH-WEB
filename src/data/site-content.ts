@@ -430,8 +430,10 @@ export interface TeamFounder {
   name: string;
   role: string;
   initials: string;
+  avatarSrc: string;
   photoSrc: string;
   photoAlt: string;
+  photoObjectPosition?: string;
   actionPhotoSrc: string;
   actionPhotoAlt: string;
   actionCaption: string;
@@ -446,9 +448,11 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
     name: "Ing. Francisco Bondino",
     role: "Dirección Técnica SEO/GEO, Software & IA · Líder Formación IT & IA",
     initials: "FB",
+    avatarSrc: "/images/team/francisco-bondino.jpg",
     photoSrc: "/images/team/francisco-bondino.jpg",
     photoAlt:
       "Retrato de estudio de Ing. Francisco Bondino, socio fundador de IDO Tech",
+    photoObjectPosition: "object-top",
     actionPhotoSrc: "/images/team/francisco-sistemas-ia.jpg",
     actionPhotoAlt:
       "Ing. Francisco Bondino trabajando en arquitectura de sistemas e IA",
@@ -473,12 +477,14 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
     name: "Lic. Jorgelina Vernuccio",
     role: "Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de propuesta de valor · Transformación de grupos en equipos productivos mediante team building y dinámicas psicosociales",
     initials: "JV",
+    avatarSrc: "/images/team/jorgelina-avatar.jpg",
     photoSrc: "/images/team/jorgelina-vernuccio.jpg",
     photoAlt:
-      "Retrato de estudio de Lic. Jorgelina Vernuccio, socia fundadora de IDO Tech",
+      "Lic. Jorgelina Vernuccio, socia fundadora de IDO Tech, en presentación corporativa",
+    photoObjectPosition: "object-[26%_32%]",
     actionPhotoSrc: "/images/team/jorgelina-conferencia-auditorio.jpg",
     actionPhotoAlt:
-      "Lic. Jorgelina Vernuccio en presentación corporativa de comunicación estratégica",
+      "Lic. Jorgelina Vernuccio exponiendo con micrófono en conferencia corporativa",
     actionCaption:
       "Comunicación estratégica, presentaciones ejecutivas y dinámicas de equipos",
     executiveBio:
