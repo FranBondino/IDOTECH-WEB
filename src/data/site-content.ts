@@ -388,6 +388,44 @@ export const FORMACION_SIMULATORS = [
   "Trazas y Observabilidad",
 ];
 
+export interface FormacionModule {
+  code: string;
+  title: string;
+  summary: string;
+  deliverable: string;
+}
+
+export const FORMACION_MODULES: FormacionModule[] = [
+  {
+    code: "01",
+    title: "Arquitectura & Build vs. Buy",
+    summary:
+      "Criterios concretos para decidir entre desarrollo propio, Model Gateway y SaaS sin sobredimensionar el stack.",
+    deliverable: "Entregable: Matriz de decisión y arquitectura objetivo",
+  },
+  {
+    code: "02",
+    title: "FinOps IA: Model Routing & Batch API",
+    summary:
+      "Simulación de costos por consulta, enrutamiento liviano/complejo y cargas nocturnas orientadas a rentabilidad.",
+    deliverable: "Entregable: Calculadora TCO/ROI aplicada al volumen real",
+  },
+  {
+    code: "03",
+    title: "Calidad: AI Evals & Tríada RAG",
+    summary:
+      "Evaluación sistemática de relevancia, fidelidad al contexto y control de alucinaciones antes de salir a producción.",
+    deliverable: "Entregable: Rúbrica de evaluación y set base de pruebas",
+  },
+  {
+    code: "04",
+    title: "Rollout Canary & Observabilidad",
+    summary:
+      "Despliegues Shadow/Canary, trazas por llamada y articulación con comunicación ejecutiva e inglés técnico (ESP).",
+    deliverable: "Entregable: Checklist de salida y tablero de métricas",
+  },
+];
+
 export interface TeamFounder {
   name: string;
   role: string;

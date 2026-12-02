@@ -1,8 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, Layers } from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
 import {
   FAQ_ITEMS,
+  FORMACION_MODULES,
   FORMACION_SIMULATORS,
   JSON_LD_GRAPH,
 } from "@/data/site-content";
@@ -15,8 +16,9 @@ import { FaqList } from "@/components/FaqList";
 import { CtaBanner } from "@/components/CtaBanner";
 import {
   Reveal,
-  ScrollParallax,
   SpotlightSurface,
+  StaggerGrid,
+  StaggerItem,
 } from "@/components/MotionPrimitives";
 
 export default function HomePage() {
@@ -38,7 +40,7 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SpotlightSurface className="grid items-center gap-8 rounded-[4px] border border-white/15 bg-[#12313D]/65 p-6 lg:grid-cols-12 lg:p-8">
-            <Reveal direction="left" className="space-y-4 lg:col-span-7">
+            <Reveal direction="left" className="space-y-4 lg:col-span-6">
               <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.14em] text-ido-bruma uppercase">
                 <span
                   className="h-1.5 w-1.5 bg-ido-terracota"
@@ -88,17 +90,44 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            <Reveal direction="right" delay={0.1} className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[3px] border border-white/15 bg-[#081920]">
-                <ScrollParallax offset={14}>
-                  <img
-                    src="/images/visual-3d-dark.jpg"
-                    alt="Visualización modular de arquitectura e IA para IDO Tech Formación IT & IA"
-                    className="aspect-[16/10] w-full scale-[1.06] object-cover"
-                  />
-                </ScrollParallax>
+            <div className="space-y-2.5 lg:col-span-6">
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] font-medium tracking-[0.12em] uppercase">
+                <span className="text-ido-terracota-claro">
+                  Módulos y entregables · Programa práctico
+                </span>
+                <span className="text-ido-bruma">4 ejes en vivo</span>
               </div>
-            </Reveal>
+
+              <StaggerGrid
+                stagger={0.07}
+                className="grid gap-px border border-white/15 bg-white/15 sm:grid-cols-2"
+              >
+                {FORMACION_MODULES.map((mod) => (
+                  <StaggerItem
+                    key={mod.code}
+                    y={18}
+                    className="flex flex-col justify-between bg-[#081920] p-4 sm:p-5"
+                  >
+                    <div>
+                      <div className="flex items-center gap-2 font-mono text-[11px] font-medium text-ido-terracota-claro">
+                        <span>{mod.code}</span>
+                        <span className="h-px flex-1 bg-white/15" />
+                      </div>
+                      <h3 className="mt-2.5 text-sm font-semibold text-white sm:text-[15px]">
+                        {mod.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ido-bruma/85">
+                        {mod.summary}
+                      </p>
+                    </div>
+
+                    <div className="mt-3 border-t border-white/10 pt-2.5 font-mono text-[11px] text-ido-terracota-claro">
+                      {mod.deliverable}
+                    </div>
+                  </StaggerItem>
+                ))}
+              </StaggerGrid>
+            </div>
           </SpotlightSurface>
         </div>
       </section>

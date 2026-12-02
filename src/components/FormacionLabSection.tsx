@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
-  GraduationCap,
   Layers,
   Pause,
   Play,
@@ -13,13 +12,13 @@ import {
 } from "lucide-react";
 import {
   calcFinOps,
+  FORMACION_MODULES,
   FORMACION_SIMULATORS,
   formatUsd,
 } from "@/data/site-content";
 import {
   AnimatedNumber,
   Reveal,
-  ScrollParallax,
   SpotlightSurface,
 } from "./MotionPrimitives";
 
@@ -79,14 +78,30 @@ export function FormacionLabSection({
           <Reveal direction="left" delay={0.06} className="lg:col-span-5">
             <SpotlightSurface className="flex h-full flex-col justify-between rounded-[4px] border border-white/15 bg-[#12313D]/60 p-5">
               <div>
-                <div className="overflow-hidden rounded-[3px] border border-white/15 bg-[#081920]">
-                  <ScrollParallax offset={12}>
-                    <img
-                      src="/images/visual-3d-dark.jpg"
-                      alt="Visualización modular de arquitectura e IA para IDO Tech Formación IT & IA"
-                      className="aspect-[16/10] w-full scale-[1.05] object-cover transition-transform duration-500 hover:scale-[1.08]"
-                    />
-                  </ScrollParallax>
+                <div className="rounded-[3px] border border-white/15 bg-[#081920]">
+                  <div className="flex items-center justify-between border-b border-white/12 px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.1em] uppercase">
+                    <span className="text-ido-terracota-claro">
+                      Módulos y entregables
+                    </span>
+                    <span className="text-ido-bruma">In-company · 1-a-1</span>
+                  </div>
+                  <div className="divide-y divide-white/10">
+                    {FORMACION_MODULES.map((mod) => (
+                      <div key={mod.code} className="px-4 py-3">
+                        <div className="flex items-baseline gap-2.5">
+                          <span className="font-mono text-[11px] font-semibold text-ido-terracota-claro">
+                            {mod.code}
+                          </span>
+                          <strong className="text-sm font-semibold text-white">
+                            {mod.title}
+                          </strong>
+                        </div>
+                        <span className="mt-1 block font-mono text-[11px] text-ido-bruma/90">
+                          {mod.deliverable}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="mt-5">
