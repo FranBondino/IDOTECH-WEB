@@ -435,6 +435,7 @@ export interface TeamFounder {
   actionPhotoSrc: string;
   actionPhotoAlt: string;
   actionCaption: string;
+  executiveBio: string;
   bullets: string[];
   primaryLink: { label: string; href: string };
   whatsapp: { label: string; href: string };
@@ -452,6 +453,8 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
     actionPhotoAlt:
       "Ing. Francisco Bondino trabajando en arquitectura de sistemas e IA",
     actionCaption: "Arquitectura de sistemas, SEO/GEO e IA aplicada",
+    executiveBio:
+      "Ingeniero en Sistemas Informáticos (UAI, Rosario), idiomas ES/EN C2/JP N3; creador del sistema de captación WhatsApp 24/7 + CRM en IGA Red Internacional para LATAM, Líder en área de Sistemas y Automatización en Clave Consultora, especialista en saneamiento SEO/GEO, analítica (GA4, GTM, Ads, LinkedIn), Node.js/Python/AWS e IA aplicada, y creador de los simuladores interactivos de IDO Tech · Formación IT & IA.",
     bullets: [
       "Ingeniero en Sistemas Informáticos (UAI, Rosario). Idiomas: ES nativo · EN C2 · JP JLPT N3. Creador del sistema de captación WhatsApp 24/7 + CRM en IGA Red Internacional para LATAM.",
       "Líder en área de Sistemas y Automatización en Clave Consultora; especialista en saneamiento SEO/GEO, analítica (GA4, GTM, Ads, LinkedIn), Node.js, TypeScript, NestJS, Python, SQL, AWS e IA aplicada.",
@@ -468,7 +471,7 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
   },
   {
     name: "Lic. Jorgelina Vernuccio",
-    role: "Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de Propuesta de Valor · Transformación de Grupos en Equipos Productivos (Team Building y Dinámicas Psicosociales)",
+    role: "Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de propuesta de valor · Transformación de grupos en equipos productivos mediante team building y dinámicas psicosociales",
     initials: "JV",
     photoSrc: "/images/team/jorgelina-vernuccio.jpg",
     photoAlt:
@@ -478,6 +481,8 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
       "Lic. Jorgelina Vernuccio en presentación corporativa de comunicación estratégica",
     actionCaption:
       "Comunicación estratégica, presentaciones ejecutivas y dinámicas de equipos",
+    executiveBio:
+      "Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado/Diplomaturas en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro) y Marketing Aplicado a la Salud (UADE); ex Gerente de Comunicación en Zellart (+20% de conversión comercial medible en CRM), Prof. Titular de Sociolingüística y formadora corporativa. Dirige la arquitectura semántica ES/EN, la calibración humana de cada asistente, los programas de Inglés con Fines Específicos (ESP) y las dinámicas psicosociales de equipos.",
     bullets: [
       "Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado y Diplomaturas en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro) y Marketing Aplicado a la Salud (UADE).",
       "Ex Gerente de Comunicación en Zellart (+20% de conversión comercial medible en CRM), Prof. Titular de Sociolingüística y formadora corporativa.",

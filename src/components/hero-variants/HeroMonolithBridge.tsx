@@ -75,7 +75,7 @@ const BRIDGE_SCENARIOS: BridgeScenario[] = [
       { value: "};", highlight: "warm" },
     ],
     quote:
-      "“Preparamos a PMs y mandos medios para decidir sobre sistemas e IA y defender su propuesta de valor frente a clientes ES/EN.”",
+      "“No son clases particulares de inglés general: entrenamos a gerentes, supervisores y mandos medios en presentaciones de propuesta de valor, dinámicas psicosociales de equipos productivos y decisiones IT/IA con simuladores en vivo.”",
     metric: "In-company & Mentorías",
     meta: "SIMULADORES INTERACTIVOS EN VIVO + COHESIÓN DE EQUIPOS",
   },
@@ -200,8 +200,10 @@ export function HeroMonolithBridge() {
 
           <div className="flex flex-col items-start gap-6 lg:col-span-4">
             <p className="text-base leading-relaxed text-ido-bruma/95 sm:text-[17px]">
-              Arquitectura SEO/GEO sin migraciones forzadas y agentes de
-              WhatsApp calibrados para operación B2B de alta exigencia.
+              SEO/GEO sin migraciones, automatizaciones WhatsApp 24/7, software
+              a medida, Inglés ESP para equipos y Formación IT &amp; IA para
+              impulsar visibilidad, confiabilidad, más clientes, más ventas y
+              rentabilidad.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
@@ -238,7 +240,8 @@ export function HeroMonolithBridge() {
                 />
               </div>
               <span className="font-mono text-[11px] text-ido-bruma/85">
-                Trato directo · Ing. Bondino &amp; Lic. Vernuccio
+                Trato directo con socios (sin intermediarios) · Ing. Bondino &amp;
+                Lic. Vernuccio
               </span>
             </div>
           </div>

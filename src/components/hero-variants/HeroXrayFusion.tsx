@@ -109,9 +109,10 @@ export function HeroXrayFusion() {
             </h1>
 
             <p className="xray-hero-reveal mt-6 max-w-xl text-base leading-[1.65] text-ido-slate sm:text-[17px]">
-              Arquitectura SEO/GEO sin migraciones forzadas, agentes de WhatsApp
-              calibrados con rigor lingüístico y formación in-company en IT e
-              IA.
+              SEO/GEO sin migraciones, automatizaciones WhatsApp 24/7,
+              desarrollo a medida, Inglés ESP para mandos y equipos productivos,
+              y Formación IT &amp; IA para aumentar visibilidad, confiabilidad,
+              más clientes, más ventas y rentabilidad.
             </p>
 
             <div className="xray-hero-reveal mt-9 flex flex-wrap items-center gap-4">
@@ -144,7 +145,7 @@ export function HeroXrayFusion() {
                   />
                 </span>
                 <span className="font-mono text-[11px]">
-                  Trato directo · Rosario, AR
+                  Trato directo con socios · sin intermediarios
                 </span>
               </a>
             </div>

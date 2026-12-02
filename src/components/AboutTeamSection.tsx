@@ -35,9 +35,11 @@ export function AboutTeamSection({
                   Ingeniería y lingüística bajo conducción directa
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-ido-slate sm:text-lg">
-                  <strong>IDO Tech (Ingeniería de Oportunidades)</strong> opera
-                  con trato directo con sus dos socios fundadores desde Rosario,
-                  Santa Fe hacia Argentina, LATAM y cuentas ES/EN.
+                  <strong>IDO Tech (Ingeniería de Oportunidades)</strong> nace
+                  en Rosario, Santa Fe, Argentina uniendo ingeniería de software
+                  y lingüística aplicada en el mismo equipo, con trato directo
+                  con los socios fundadores (sin ejecutivos de cuenta
+                  intermedios) y decisiones basadas en evidencia verificable.
                 </p>
               </div>
               {showDirectoryLink && (
@@ -55,13 +57,14 @@ export function AboutTeamSection({
           <Reveal>
             <div className="grid gap-6 border-b border-ido-ink/12 pb-10 lg:grid-cols-12">
               <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase lg:col-span-4">
-                Tesis · Ingeniería de Oportunidades
+                Por qué IDO Tech · Ingeniería de Oportunidades
               </div>
               <p className="font-display text-xl leading-snug font-medium tracking-[-0.02em] text-ido-ink sm:text-2xl lg:col-span-8">
-                IDO Tech (Ingeniería de Oportunidades) une ingeniería de
-                software y lingüística aplicada en el mismo equipo directivo:
-                auditamos con evidencia antes de presupuestar, respetamos tu
-                plataforma vigente y calibramos cada interacción comercial.
+                IDO Tech (Ingeniería de Oportunidades) nace en Rosario, Santa
+                Fe, Argentina uniendo ingeniería de software y lingüística
+                aplicada en el mismo equipo, con trato directo con los socios
+                fundadores (sin ejecutivos de cuenta intermedios) y decisiones
+                basadas en evidencia verificable.
               </p>
             </div>
           </Reveal>
@@ -108,13 +111,9 @@ export function AboutTeamSection({
                     {founder.role}
                   </div>
 
-                  <ul className="mt-6 divide-y divide-ido-ink/10 border-t border-b border-ido-ink/10 text-sm leading-relaxed text-ido-slate">
-                    {founder.bullets.map((bullet) => (
-                      <li key={bullet} className="py-3">
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mt-5 border-t border-ido-ink/10 pt-5 text-sm leading-[1.7] text-ido-slate">
+                    {founder.executiveBio}
+                  </p>
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-6 text-xs font-semibold">

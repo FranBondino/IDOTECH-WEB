@@ -14,25 +14,29 @@ export function ManifestoSection() {
               id="manifiesto-heading"
               className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase"
             >
-              01 — Tesis · Ingeniería de Oportunidades
+              01 — Por qué IDO Tech · Ingeniería de Oportunidades
             </h2>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ido-slate">
-              Ingeniería de software y lingüística aplicada integradas bajo
-              dirección directa de socios.
+              Rosario, Santa Fe, Argentina · Trato directo con los socios
+              fundadores, sin ejecutivos de cuenta intermedios.
             </p>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-8">
             <p className="font-display text-2xl leading-[1.24] font-medium tracking-[-0.028em] text-ido-ink sm:text-3xl lg:text-[2.2rem]">
-              Las agencias técnicas construyen sistemas precisos que conversan
-              como máquinas. Las consultoras de comunicación cuidan el tono,
-              pero no auditan código, datos estructurados ni integraciones.
+              El problema típico: las agencias técnicas arman automatizaciones
+              frías o SEO mecánico que no convierten, y las agencias de
+              comunicación redactan bien pero no auditan código, JSON-LD, píxeles
+              ni APIs.
             </p>
 
             <p className="mt-6 font-display text-xl leading-[1.36] font-normal tracking-[-0.02em] text-ido-slate sm:text-2xl">
-              IDO significa Ingeniería de Oportunidades: intervenir con evidencia
-              técnica y regulación lingüística los puntos exactos donde hoy se
-              pierden consultas B2B.
+              IDO Tech (Ingeniería de Oportunidades) nace en Rosario, Santa Fe,
+              Argentina uniendo ingeniería de software y lingüística aplicada en
+              el mismo equipo, con trato directo con los socios fundadores (sin
+              ejecutivos de cuenta intermedios) y decisiones basadas en evidencia
+              verificable para aumentar la visibilidad, la confiabilidad, los
+              clientes, las ventas y la rentabilidad de tu negocio.
             </p>
 
             <div className="mt-14 grid gap-8 border-t border-ido-ink/12 pt-8 sm:grid-cols-3">

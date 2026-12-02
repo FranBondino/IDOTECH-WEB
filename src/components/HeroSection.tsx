@@ -51,9 +51,11 @@ export function HeroSection() {
               transition={{ duration: 0.52, delay: 0.16, ease: EDITORIAL_EASE }}
               className="mt-7 max-w-xl text-base leading-[1.65] text-ido-slate sm:text-[1.15rem]"
             >
-              Detectamos con evidencia dónde tu organización pierde oportunidades
-              en Google, motores de IA y WhatsApp, y las convertimos en ventas
-              medibles sin migrar tu plataforma.
+              Unimos ingeniería de software y lingüística aplicada en Rosario
+              para aumentar la visibilidad, la confiabilidad, los clientes, las
+              ventas y la rentabilidad de tu negocio — con SEO/GEO sin
+              migraciones, automatizaciones WhatsApp 24/7, desarrollo a medida,
+              Inglés ESP y Formación IT &amp; IA.
             </motion.p>
 
             <motion.div

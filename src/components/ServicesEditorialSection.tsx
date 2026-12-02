@@ -10,6 +10,7 @@ interface EditorialPractice {
   step: string;
   title: string;
   summary: string;
+  impact: string;
   href: string;
   serviceKey: ServiceKey;
   highlight?: boolean;
@@ -18,9 +19,11 @@ interface EditorialPractice {
 const EDITORIAL_PRACTICES: EditorialPractice[] = [
   {
     step: "01",
-    title: "Diagnóstico (3–5 días) & Core SEO + GEO",
+    title: "Diagnóstico (3–5 días) & Core SEO + GEO sin Migraciones",
     summary:
-      "Auditoría en vivo y saneamiento orgánico en Google, ChatGPT, Gemini y Perplexity sobre tu plataforma vigente.",
+      "Auditoría en vivo en 3–5 días antes de cotizar desarrollos grandes y saneamiento SEO + GEO directo sobre tu web vigente (Wix, WordPress o sitio propio), respetando LMS, turneros o ERP.",
+    impact:
+      "Impacto: protege tu rentabilidad inicial y aumenta la visibilidad orgánica y la confiabilidad en Google, ChatGPT, Gemini y Perplexity para atraer más clientes.",
     href: "/servicios/seo-geo",
     serviceKey: "seo-geo",
     highlight: true,
@@ -29,7 +32,9 @@ const EDITORIAL_PRACTICES: EditorialPractice[] = [
     step: "02",
     title: "Automatizaciones Calibradas 24/7",
     summary:
-      "Asistentes en WhatsApp Cloud API y Whisper con regulación sociolingüística para calificar leads y agendar en CRM.",
+      "Asistentes en WhatsApp Cloud API, OpenAI y Whisper (audios) conectados a CRM y Google Calendar, regulados lingüísticamente para responder con criterio humano real.",
+    impact:
+      "Impacto: convierte consultas y notas de voz fuera de horario en reuniones agendadas, generando más ventas y menor carga operativa.",
     href: "/servicios/automatizacion-whatsapp-ia",
     serviceKey: "automatizacion",
   },
@@ -37,15 +42,20 @@ const EDITORIAL_PRACTICES: EditorialPractice[] = [
     step: "03",
     title: "Desarrollo Web SEO/GEO & Software a Medida",
     summary:
-      "Sitios con arquitectura SEO/GEO nativa e integraciones a medida entre web, CRM, ERP y APIs.",
+      "Creación desde cero de sitios y landings con arquitectura SEO/GEO nativa e integraciones o software a medida entre web, CRM, ERP, turneros y APIs.",
+    impact:
+      "Impacto: activos digitales rápidos, confiables y escalables que sostienen el crecimiento en clientes, ventas y rentabilidad.",
     href: "/servicios/desarrollo-software",
     serviceKey: "desarrollo-software",
   },
   {
     step: "04",
-    title: "Inglés ESP, Propuesta de Valor & Equipos Productivos",
+    title:
+      "Inglés con Fines Específicos (ESP), Propuesta de Valor & Equipos Productivos",
     summary:
-      "Entrenamiento ejecutivo en presentaciones de propuesta de valor (no son clases generales) y cohesión de equipos.",
+      "No son clases particulares de inglés general: entrenamos a gerentes, supervisores y mandos medios en realizar presentaciones para comunicar la propuesta de valor de su negocio y necesidades a definir, junto con transformación de grupos en equipos productivos mediante team building y dinámicas psicosociales.",
+    impact:
+      "Impacto: mandos que defienden con solvencia tu propuesta comercial y equipos cohesionados que elevan la confiabilidad, las ventas y la rentabilidad.",
     href: "/servicios/ingles-esp-equipos",
     serviceKey: "ingles-esp-equipos",
   },
@@ -53,7 +63,9 @@ const EDITORIAL_PRACTICES: EditorialPractice[] = [
     step: "05",
     title: "IDO Tech · Formación IT & IA",
     summary:
-      "Programas in-company y mentorías con simuladores propios en vivo para equipos de producto, PMs y negocio.",
+      "Capacitaciones B2B in-company y mentorías 1-a-1 o cohortes para equipos de producto, PMs y perfiles no técnicos, con diagramas y simuladores interactivos propios en vivo.",
+    impact:
+      "Impacto: decisiones técnicas y de IA más rentables y menos riesgo operativo, articulable con comunicación ejecutiva e inglés técnico (ESP).",
     href: "/formacion-it-ia",
     serviceKey: "formacion",
   },
@@ -70,11 +82,18 @@ export function ServicesEditorialSection() {
           <div className="flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end">
             <div className="max-w-3xl">
               <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
-                02 — Prácticas · Método IDO
+                02 — Servicios B2B · Método IDO
               </div>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl lg:text-[2.65rem]">
-                Cinco prácticas conectadas de punta a punta
+                Servicios diseñados para aumentar visibilidad, confiabilidad,
+                ventas y rentabilidad
               </h2>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-ido-slate">
+                Cada línea de trabajo resuelve un cuello de botella real de tu
+                negocio para atraer más clientes calificados, cerrar más ventas y
+                cuidar la rentabilidad — empezando con diagnóstico con evidencia
+                en 3–5 días y sin migraciones forzadas.
+              </p>
             </div>
 
             <Link
@@ -117,9 +136,14 @@ export function ServicesEditorialSection() {
                   </h3>
                 </div>
 
-                <p className="text-sm leading-relaxed text-ido-slate md:col-span-4">
-                  {item.summary}
-                </p>
+                <div className="md:col-span-4">
+                  <p className="text-sm leading-relaxed text-ido-slate">
+                    {item.summary}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed font-medium text-ido-steel">
+                    {item.impact}
+                  </p>
+                </div>
 
                 <div className="flex flex-wrap items-center gap-5 md:col-span-2 md:justify-end">
                   <Link
