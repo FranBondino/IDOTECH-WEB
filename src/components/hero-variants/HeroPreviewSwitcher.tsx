@@ -12,8 +12,8 @@ type VariantId = "kinetic" | "timeline" | "editorial";
 const OPTIONS: Array<{ id: VariantId; label: string; hint: string }> = [
   {
     id: "kinetic",
-    label: "01 · Escultura Cinética (Canvas + anime.js)",
-    hint: "Onda matemática Retina sin texto interno",
+    label: "01 · Órbita IDO Tech (Canvas 3D + anime.js)",
+    hint: "Monolito #0D2630 con captura orbital de oportunidades y núcleo V2 Pro",
   },
   {
     id: "timeline",
