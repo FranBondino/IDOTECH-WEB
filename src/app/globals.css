@@ -43,7 +43,7 @@ html {
 }
 
 body {
-  background-color: #ffffff;
+  background-color: var(--color-ido-cream);
   color: var(--color-ido-ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -59,14 +59,4 @@ h3 {
 :focus-visible {
   outline: 2px solid var(--color-ido-steel);
   outline-offset: 2px;
-}
-
-.hero-daylight-mesh {
-  background-color: #ffffff;
-  background-image: radial-gradient(
-    62% 72% at 86% 24%,
-    rgba(250, 211, 200, 0.34) 0%,
-    rgba(230, 239, 239, 0.55) 45%,
-    rgba(255, 255, 255, 0) 78%
-  );
 }

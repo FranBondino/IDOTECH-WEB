@@ -68,7 +68,7 @@ export default function RootLayout({
       lang="es-AR"
       className={`${plusJakartaDisplay.variable} ${interBody.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-white text-ido-ink antialiased selection:bg-ido-steel selection:text-white">
+      <body className="min-h-screen bg-ido-cream text-ido-ink antialiased selection:bg-ido-steel selection:text-white">
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

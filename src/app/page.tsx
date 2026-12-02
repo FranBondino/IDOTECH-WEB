@@ -1,6 +1,7 @@
 import React from "react";
 import { FAQ_ITEMS, JSON_LD_GRAPH } from "@/data/site-content";
 import { HeroSection } from "@/components/HeroSection";
+import { ManifestoSection } from "@/components/ManifestoSection";
 import { ServicesEditorialSection } from "@/components/ServicesEditorialSection";
 import { TestimonialVideoSection } from "@/components/TestimonialVideoSection";
 import { LightCalibrationShowcase } from "@/components/LightCalibrationShowcase";
@@ -17,15 +18,22 @@ export default function HomePage() {
       />
 
       <HeroSection />
+      <ManifestoSection />
       <ServicesEditorialSection />
-      <TestimonialVideoSection tone="dark" id="testimonio" showAutomationLink />
+      <TestimonialVideoSection
+        tone="dark"
+        id="testimonio"
+        kicker="03 — Evidencia documental · Caso verificado"
+        showAutomationLink
+      />
       <LightCalibrationShowcase />
       <AboutTeamSection showDirectoryLink />
 
       <FaqList
         items={FAQ_ITEMS}
-        kicker="Claridad operativa"
+        kicker="06 — Alcances y criterio"
         heading="Preguntas frecuentes"
+        surface="cream"
       />
 
       <CtaBanner

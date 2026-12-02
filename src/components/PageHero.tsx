@@ -43,7 +43,7 @@ export function PageHero({
       className={`overflow-x-clip border-b py-14 sm:py-18 lg:py-20 ${
         isDark
           ? "border-white/12 bg-ido-ink text-white"
-          : "hero-daylight-mesh border-ido-line/80 text-ido-ink"
+          : "border-ido-ink/12 bg-ido-cream text-ido-ink"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -10,7 +10,7 @@ export function FaqList({
   items,
   kicker = "Preguntas frecuentes",
   heading = "Alcances y criterio de trabajo",
-  surface = "white",
+  surface = "cream",
   id = "faq",
 }: {
   items: FaqItem[];
@@ -27,77 +27,72 @@ export function FaqList({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`border-b border-ido-line/80 py-18 sm:py-22 ${
-        surface === "cream" ? "bg-ido-cream" : "bg-white"
+      className={`border-b border-ido-ink/12 py-24 sm:py-28 ${
+        surface === "white" ? "bg-white" : "bg-ido-cream"
       }`}
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="text-center">
-            <div className="text-xs font-semibold tracking-[0.14em] text-ido-steel uppercase">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
               {kicker}
             </div>
             <h2
               id={headingId}
-              className="mt-2.5 text-3xl font-semibold tracking-[-0.02em] text-ido-ink sm:text-4xl"
+              className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-ido-ink sm:text-3xl"
             >
               {heading}
             </h2>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        <StaggerGrid stagger={0.06} className="mt-10 space-y-3">
-          {items.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            const panelId = `${id}-panel-${idx}`;
-            return (
-              <StaggerItem
-                key={item.question}
-                y={16}
-                className={`overflow-hidden rounded-xl border transition-colors ${
-                  isOpen
-                    ? "border-ido-steel/30 bg-ido-cream/55 shadow-ido-sm"
-                    : "border-ido-line/90 bg-white"
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-ido-ink transition-colors hover:bg-ido-cream/40 sm:text-base"
-                >
-                  <span className="faq-question-text">{item.question}</span>
-                  <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-ido-steel transition-transform duration-200 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
+          <StaggerGrid
+            stagger={0.05}
+            className="divide-y divide-ido-ink/12 border-t border-b border-ido-ink/12 lg:col-span-8"
+          >
+            {items.map((item, idx) => {
+              const isOpen = openIndex === idx;
+              const panelId = `${id}-panel-${idx}`;
+              return (
+                <StaggerItem key={item.question} y={14}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-medium text-ido-ink transition-colors hover:text-ido-steel sm:text-[17px]"
+                  >
+                    <span className="faq-question-text">{item.question}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-ido-steel transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
 
-                <motion.div
-                  id={panelId}
-                  initial={false}
-                  animate={{
-                    height: isOpen ? "auto" : 0,
-                    opacity: isOpen ? 1 : 0,
-                  }}
-                  transition={{
-                    duration: reduced ? 0 : 0.22,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  aria-hidden={!isOpen}
-                  className="overflow-hidden"
-                >
-                  <div className="border-t border-ido-line/80 px-5 pt-3.5 pb-4 text-sm leading-relaxed text-ido-slate">
-                    {item.answer}
-                  </div>
-                </motion.div>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGrid>
+                  <motion.div
+                    id={panelId}
+                    initial={false}
+                    animate={{
+                      height: isOpen ? "auto" : 0,
+                      opacity: isOpen ? 1 : 0,
+                    }}
+                    transition={{
+                      duration: reduced ? 0 : 0.22,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    aria-hidden={!isOpen}
+                    className="overflow-hidden"
+                  >
+                    <div className="pb-5 pr-8 text-sm leading-relaxed text-ido-slate">
+                      {item.answer}
+                    </div>
+                  </motion.div>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGrid>
+        </div>
       </div>
     </section>
   );

@@ -22,27 +22,27 @@ export function CtaBanner({
   whatsappLabel?: string;
 }) {
   return (
-    <section className="overflow-x-clip bg-ido-cream py-14 sm:py-16">
+    <section className="overflow-x-clip border-b border-white/12 bg-ido-ink py-20 text-white sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal y={24} scale={0.99}>
-          <div className="flex flex-col justify-between gap-8 rounded-2xl bg-ido-ink p-8 text-white shadow-ido-lg lg:flex-row lg:items-center lg:p-12">
-            <div className="max-w-2xl">
-              <div className="text-xs font-semibold tracking-[0.14em] text-ido-terracota-claro uppercase">
+        <Reveal y={20}>
+          <div className="grid items-end gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-claro uppercase">
                 {kicker}
               </div>
-              <h2 className="mt-2.5 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
+              <h2 className="mt-3 text-3xl leading-[1.08] font-semibold tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.75rem]">
                 {title}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-ido-cream/90 sm:text-base">
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ido-bruma/85 sm:text-base">
                 {description}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3.5 lg:col-span-5 lg:justify-end">
               <Link
                 href={`/contacto?servicio=${service}`}
                 data-service={service}
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ido-ink shadow-ido-sm transition-colors hover:bg-ido-mist"
+                className="inline-flex items-center gap-2 rounded-lg bg-ido-cream px-5 py-3.5 text-sm font-semibold text-ido-ink transition-colors hover:bg-white"
               >
                 <span>{primaryLabel}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -51,7 +51,7 @@ export function CtaBanner({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-ido-bruma/40 bg-white/8 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>{whatsappLabel}</span>

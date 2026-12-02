@@ -5,7 +5,7 @@ import { StaggerGrid, StaggerItem } from "./MotionPrimitives";
 
 export function Footer() {
   return (
-    <footer className="overflow-x-clip border-t border-white/10 bg-ido-ink py-14 text-white">
+    <footer className="overflow-x-clip bg-ido-ink py-16 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <StaggerGrid
           stagger={0.08}
