@@ -21,7 +21,7 @@ const EDITORIAL_PRACTICES: EditorialPractice[] = [
     step: "01",
     title: "Diagnóstico (3–5 días) & Core SEO + GEO sin Migraciones",
     summary:
-      "Auditoría en vivo en 3–5 días antes de cotizar desarrollos grandes y saneamiento SEO + GEO directo sobre tu web vigente (Wix, WordPress o sitio propio), respetando LMS, turneros o ERP.",
+      "Auditoría en vivo en 3–5 días antes de cotizar desarrollos grandes y saneamiento SEO + GEO directo sobre tu sitio web vigente, respetando tus herramientas operativas (LMS, turneros o ERP).",
     impact:
       "Impacto: protege tu rentabilidad inicial y aumenta la visibilidad orgánica y la confiabilidad en Google, ChatGPT, Gemini y Perplexity para atraer más clientes.",
     href: "/servicios/seo-geo",

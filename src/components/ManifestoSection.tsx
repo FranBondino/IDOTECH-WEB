@@ -38,38 +38,6 @@ export function ManifestoSection() {
               verificable para aumentar la visibilidad, la confiabilidad, los
               clientes, las ventas y la rentabilidad de tu negocio.
             </p>
-
-            <div className="mt-10 grid gap-8 border-t border-ido-ink/12 pt-8 sm:mt-14 sm:grid-cols-3">
-              <div>
-                <div className="font-display text-2xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-3xl">
-                  3–5 días
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-ido-slate sm:text-sm">
-                  Diagnóstico técnico y conversacional con evidencia en vivo
-                  antes de cotizar desarrollos.
-                </p>
-              </div>
-
-              <div>
-                <div className="font-display text-2xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-3xl">
-                  0 migraciones
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-ido-slate sm:text-sm">
-                  Saneamiento SEO y visibilidad en IA ejecutados sobre tu Wix,
-                  WordPress o sitio actual.
-                </p>
-              </div>
-
-              <div>
-                <div className="font-display text-2xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-3xl">
-                  +20% en CRM
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-ido-slate sm:text-sm">
-                  Mejora comercial verificada al regular lingüísticamente la
-                  atención (caso Zellart).
-                </p>
-              </div>
-            </div>
           </Reveal>
         </div>
       </div>

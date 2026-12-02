@@ -63,7 +63,7 @@ const METHODOLOGY_STEPS = [
   {
     step: "Paso 02 · Sin migraciones",
     title: "Saneamiento SEO + GEO sobre tu web actual",
-    desc: "Ordenamos HTML, JSON-LD, arquitectura ES/EN y analítica sobre Wix, WordPress o desarrollo propio sin frenar LMS, turneros ni ERP.",
+    desc: "Ordenamos HTML, JSON-LD, arquitectura ES/EN y analítica sobre tu plataforma web vigente sin frenar LMS, turneros ni ERP.",
   },
   {
     step: "Paso 03 · Expansión 24/7",

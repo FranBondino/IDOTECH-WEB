@@ -386,7 +386,7 @@ export function ContactSection({
                     required
                     value={mensaje}
                     onChange={(e) => setMensaje(e.target.value)}
-                    placeholder="Contanos qué plataforma usás hoy (Wix, WordPress, sistema propio), desafío comercial o qué necesita tu equipo..."
+                    placeholder="Contanos qué plataforma o sitio usás hoy, cuál es tu desafío comercial o qué necesita tu equipo..."
                     aria-invalid={Boolean(errors.mensaje)}
                     aria-describedby={errors.mensaje ? "error-mensaje" : undefined}
                     className="mt-1.5 w-full rounded-xl border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm text-ido-ink placeholder:text-ido-slate/65 focus:border-ido-steel focus:bg-white focus:outline-none"

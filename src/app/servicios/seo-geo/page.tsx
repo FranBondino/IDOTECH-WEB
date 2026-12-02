@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title:
     "Diagnóstico Digital (3–5 días) & Posicionamiento SEO + GEO sin Migraciones | IDO Tech",
   description:
-    "Auditoría técnica y de visibilidad en 3–5 días y posicionamiento SEO + GEO directo sobre Wix, WordPress o sitio propio en Rosario, Santa Fe, Argentina y LATAM. Cero migraciones traumáticas.",
+    "Auditoría técnica y de visibilidad en 3–5 días y posicionamiento SEO + GEO directo sobre tu plataforma web vigente en Rosario, Santa Fe, Argentina y LATAM. Cero migraciones traumáticas.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Diagnóstico Digital & SEO + GEO sin Migraciones | IDO Tech",
@@ -43,7 +43,7 @@ const SCHEMA = buildServicePageSchema({
       id: "https://idotech.ar/#service-seo-geo",
       name: "Posicionamiento SEO + GEO sin Migraciones",
       description:
-        "Saneamiento técnico, Schema JSON-LD, arquitectura semántica ES/EN y analítica GA4/GTM directo sobre Wix, WordPress o sitio propio.",
+        "Saneamiento técnico, Schema JSON-LD, arquitectura semántica ES/EN y analítica GA4/GTM directo sobre tu plataforma web vigente.",
     },
   ],
   faqs: SEO_GEO_FAQS,
@@ -57,7 +57,7 @@ const AUDIT_CHECKS = [
 ];
 
 const CORE_DELIVERABLES = [
-  "Saneamiento directo sobre Wix, WordPress o desarrollo propio sin interrumpir LMS, turneros ni ERP.",
+  "Saneamiento directo sobre tu plataforma web vigente sin interrumpir LMS, turneros ni ERP.",
   "Grafo JSON-LD validado (Organization, Service, Course, FAQPage) con identidad Rosario, Santa Fe, Argentina.",
   "Arquitectura semántica bilingüe ES/EN y bloques de respuesta citables con señales E-E-A-T.",
   "Medición limpia de clics a WhatsApp, formularios y conversiones calificadas.",
@@ -155,9 +155,9 @@ export default function SeoGeoPage() {
                     Core SEO + GEO sobre tu plataforma vigente
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-ido-cream/90">
-                    Si tu web actual en Wix, WordPress o código propio cumple su
-                    función operativa, no la tiramos: la ordenamos técnica y
-                    semánticamente para atraer más clientes calificados.
+                    Si tu sitio web actual cumple su función operativa, no lo
+                    tiramos: lo ordenamos técnica y semánticamente para atraer
+                    más clientes calificados.
                   </p>
                   <ul className="mt-4 space-y-2.5 text-sm text-white/95">
                     {CORE_DELIVERABLES.map((item) => (

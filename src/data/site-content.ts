@@ -6,7 +6,7 @@ export type ServiceKey =
   | "ingles-esp-equipos"
   | "formacion";
 
-export type SeoStackKey = "wix" | "wordpress" | "custom";
+export type SeoStackKey = "cms-lms" | "web-turnero" | "custom";
 
 export interface SeoStackItem {
   key: SeoStackKey;
@@ -18,12 +18,12 @@ export interface SeoStackItem {
 }
 
 export const SEO_STACKS: Record<SeoStackKey, SeoStackItem> = {
-  wix: {
-    key: "wix",
-    label: "Wix + LMS",
-    platform: "Wix + Campus / LMS externo",
+  "cms-lms": {
+    key: "cms-lms",
+    label: "Web + Campus / LMS",
+    platform: "Sitio web vigente + Campus / LMS externo",
     findings: [
-      "Jerarquía H1/H2, canonical y sitemap depurados directo en Wix",
+      "Jerarquía H1/H2, canonical y sitemap depurados directo en tu sitio actual",
       "Campus LMS operativo intacto, cero migración traumática",
       "GTM, GA4, Google Ads y LinkedIn Insight Tag trazando consultas",
     ],
@@ -31,10 +31,10 @@ export const SEO_STACKS: Record<SeoStackKey, SeoStackItem> = {
     citation:
       "ChatGPT / Gemini: identifica oferta académica verificada, ciudad base y respuestas citables FAQPage.",
   },
-  wordpress: {
-    key: "wordpress",
-    label: "WordPress + Turnero",
-    platform: "WordPress + Turnero externo",
+  "web-turnero": {
+    key: "web-turnero",
+    label: "Web + Turnero",
+    platform: "Sitio web vigente + Turnero externo",
     findings: [
       "Optimización técnica de URLs y Schema sin tocar el turnero vigente",
       "Arquitectura semántica bilingüe ES/EN con respaldo E-E-A-T",
@@ -47,7 +47,7 @@ export const SEO_STACKS: Record<SeoStackKey, SeoStackItem> = {
   custom: {
     key: "custom",
     label: "Sitio Propio",
-    platform: "HTML / App propia",
+    platform: "Desarrollo / App propia",
     findings: [
       "Grafo JSON-LD nativo (Organization, Service, Course, FAQPage)",
       "Velocidad limpia y bloques de respuesta directa para LLMs",
@@ -75,7 +75,7 @@ export const WHATSAPP_DEMO: Record<"before" | "after", WhatsappMessageState> = {
     channel: "Sin Whisper · Sin CRM",
     userSender: "Prospecto B2B · Audio 0:18",
     userText:
-      "“Hola, usamos WordPress y un turnero propio. ¿Para mejorar Google tenemos que rehacer toda la web?”",
+      "“Hola, ya tenemos web y un turnero propio. ¿Para mejorar Google tenemos que rehacer toda la web?”",
     botSender: "Respuesta rígida estándar",
     botText:
       "“Disculpe, no puedo procesar audios. Por favor complete el formulario web de lunes a viernes de 9 a 18 hs.”",
@@ -87,10 +87,10 @@ export const WHATSAPP_DEMO: Record<"before" | "after", WhatsappMessageState> = {
     channel: "WhatsApp Cloud API + Whisper + Calendar",
     userSender: "Prospecto B2B · Audio 0:18 (Whisper)",
     userText:
-      "“Hola, usamos WordPress y un turnero propio. ¿Para mejorar Google tenemos que rehacer toda la web?”",
+      "“Hola, ya tenemos web y un turnero propio. ¿Para mejorar Google tenemos que rehacer toda la web?”",
     botSender: "Asistente calibrado · IDO Tech",
     botText:
-      "“Hola. No hace falta migrar WordPress ni tocar tu turnero: optimizamos SEO y GEO sobre tu sitio actual y conectamos WhatsApp directo a tu agenda. ¿Coordinamos una revisión de 20 min esta semana?”",
+      "“Hola. No hace falta migrar tu web ni tocar tu turnero: optimizamos SEO y GEO sobre tu sitio actual y conectamos WhatsApp directo a tu agenda. ¿Coordinamos una revisión de 20 min esta semana?”",
     trace:
       "Whisper transcripción OK → Registro validado → CRM calificado → Google Calendar",
   },
@@ -127,14 +127,14 @@ export const CRM_SCENARIOS: CrmScenario[] = [
   },
   {
     id: "migracion",
-    tab: "Objeción Wix/WP",
+    tab: "Objeción migración",
     context: "Gerencia teme tener que tirar su sitio actual",
     userQuote:
       "“Otra agencia nos presupuestó rehacer toda la web en otro CMS y perdimos meses sin avanzar.”",
     coldBot:
       "“Ofrecemos desarrollo web completo a medida. Solicite cotización para nuevo sitio.”",
     calibratedBot:
-      "“Si tu plataforma actual funciona para operar, no la tiramos: primero auditamos HTML, JSON-LD y píxeles en 3 a 5 días y saneamos sobre Wix o WordPress sin frenar tu operación.”",
+      "“Si tu plataforma actual funciona para operar, no la tiramos: primero auditamos HTML, JSON-LD y píxeles en 3 a 5 días y saneamos directo sobre tu sitio actual sin frenar tu operación.”",
     linguisticNotes: [
       "Desactiva el miedo al costo hundido",
       "Propone entrada de bajo riesgo",
@@ -177,7 +177,7 @@ export const ARCHITECTURE_NODES: ArchitectureNode[] = [
   {
     id: "web-actual",
     label: "Web Actual",
-    sub: "Wix · WP · Custom",
+    sub: "Tu sitio vigente",
     x: 92,
     y: 170,
     tone: "bruma",
@@ -307,13 +307,13 @@ export const SERVICES_BENTO: BentoServiceCard[] = [
     colSpanClass: "lg:col-span-7",
     title: "Core SEO + GEO sin Migraciones",
     summary:
-      "Saneamos y posicionamos directamente sobre tu web vigente (Wix, WordPress o desarrollo propio) sin tocar tus herramientas operativas.",
+      "Saneamos y posicionamos directamente sobre tu plataforma web vigente sin tocar tus herramientas operativas.",
     bullets: [
       "Implementación de Schema JSON-LD (Organization, Service, Course, FAQPage) e identidad local verificable.",
       "Arquitectura semántica bilingüe ES/EN y bloques citables E-E-A-T.",
       "Respeto absoluto por tu LMS, turnero, carrito o ERP actuales.",
     ],
-    tags: ["Wix", "WordPress", "Sitio Propio", "JSON-LD", "E-E-A-T"],
+    tags: ["Sin migraciones", "Sitio vigente", "JSON-LD", "E-E-A-T"],
     impact:
       "Impacto en negocio: aumenta visibilidad orgánica y confiabilidad para atraer más clientes calificados sin rehacer tu web.",
     cta: "Ver Core SEO + GEO",
@@ -513,9 +513,9 @@ export interface FaqItem {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question:
-      "¿Necesito migrar mi sitio web actual (Wix o WordPress) para mejorar el posicionamiento SEO y GEO?",
+      "¿Necesito migrar mi sitio web actual para mejorar el posicionamiento SEO y GEO?",
     answer:
-      "No. En IDO Tech saneamos y optimizamos directamente sobre la plataforma vigente del cliente (Wix, WordPress o desarrollo propio), respetando sus herramientas operativas como LMS, sistemas de turnos o ERP para evitar migraciones costosas.",
+      "No. En IDO Tech saneamos y optimizamos directamente sobre la plataforma web vigente del cliente, respetando sus herramientas operativas como LMS, sistemas de turnos o ERP para evitar migraciones costosas.",
   },
   {
     question:
@@ -724,9 +724,9 @@ export const SEO_GEO_FAQS: FaqItem[] = [
       "Revisamos en vivo tu sitio actual (indexación, HTML, canonical, sitemaps, velocidad y píxeles en GA4, GTM, Google Ads y LinkedIn Insight Tag) junto con pruebas reales de cómo aparece o se omite tu marca en Google, ChatGPT, Gemini y Perplexity.",
   },
   {
-    question: "¿Pueden mejorar nuestro SEO y GEO sin migrar Wix o WordPress?",
+    question: "¿Pueden mejorar nuestro SEO y GEO sin migrar nuestro sitio web actual?",
     answer:
-      "Sí. Trabajamos directamente sobre la plataforma vigente (Wix, WordPress o sitio propio), respetando campus LMS, turneros, ecommerce o ERP para evitar migraciones costosas.",
+      "Sí. Trabajamos directamente sobre tu plataforma web vigente, respetando campus LMS, turneros, ecommerce o ERP para evitar migraciones costosas.",
   },
   {
     question: "¿Qué diferencia a una web optimizada para IA (GEO) de una con SEO básico?",
@@ -775,7 +775,7 @@ export const DEV_SOFTWARE_FAQS: FaqItem[] = [
       "Trabajamos con Next.js, TypeScript, Node.js, NestJS, Python, SQL, AWS y conectores oficiales sobre APIs REST, webhooks, CRMs, ERPs y sistemas de turnos.",
   },
   {
-    question: "¿Pueden integrar software a medida con una web que ya existe en WordPress o Wix?",
+    question: "¿Pueden integrar software a medida con una web que ya existe?",
     answer:
       "Sí. Desarrollamos microservicios, APIs puente, paneles internos o sincronizaciones entre tu plataforma web actual y tus sistemas internos de gestión, CRM o facturación.",
   },

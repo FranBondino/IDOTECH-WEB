@@ -145,45 +145,6 @@ export function AboutTeamSection({
             </Reveal>
           ))}
         </div>
-
-        {/* Editorial Field Proof Strip — Founders in Real Practice */}
-        <Reveal delay={0.12}>
-          <div className="mt-16 border-t border-ido-ink/12 pt-10">
-            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-steel uppercase">
-                En acción · Sistemas, capacitaciones y conferencias
-              </span>
-              <span className="font-mono text-[11px] text-ido-slate">
-                Rosario, Santa Fe · Presencial y Remoto
-              </span>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2">
-              {TEAM_FOUNDERS.map((founder, idx) => (
-                <figure key={founder.actionPhotoSrc} className="space-y-2.5">
-                  <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-ido-ink/12 bg-[#DDDAD6]">
-                    <img
-                      src={founder.actionPhotoSrc}
-                      alt={founder.actionPhotoAlt}
-                      width={1200}
-                      height={900}
-                      loading="lazy"
-                      className={`h-full w-full object-cover ${
-                        idx === 0 ? "object-top" : "object-[50%_22%]"
-                      }`}
-                    />
-                  </div>
-                  <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[11px] text-ido-slate">
-                    <span className="font-medium text-ido-ink">
-                      {founder.name}
-                    </span>
-                    <span>{founder.actionCaption}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

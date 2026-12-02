@@ -19,8 +19,7 @@ interface BridgeScenario {
   systemsRows: SystemRow[];
   languageEyebrow: string;
   languageBody: string;
-  metric: string;
-  metricBadge: string;
+  outcomeTitle: string;
   impactLine: string;
 }
 
@@ -33,7 +32,7 @@ const BRIDGE_SCENARIOS: BridgeScenario[] = [
     systemsRows: [
       {
         label: "Plataforma actual",
-        detail: "Wix, WordPress o sitio propio intacto",
+        detail: "Tu sitio web y herramientas operativas intactos",
       },
       {
         label: "Google e IA (GEO)",
@@ -47,10 +46,9 @@ const BRIDGE_SCENARIOS: BridgeScenario[] = [
     languageEyebrow: "LENGUAJE · VISIBILIDAD Y CONFIABILIDAD",
     languageBody:
       "Ordenamos tu mensaje comercial en español e inglés para que tus clientes, Google, ChatGPT, Gemini y Perplexity entiendan exactamente qué hacés y por qué elegirte.",
-    metric: "0 migraciones",
-    metricBadge: "Diagnóstico en 3–5 días",
+    outcomeTitle: "Sin migraciones forzadas · Diagnóstico inicial en 3–5 días",
     impactLine:
-      "Más visibilidad, confiabilidad y consultas calificadas sin rehacer tu web.",
+      "Más visibilidad, confiabilidad y consultas calificadas directo sobre tu sitio actual.",
   },
   {
     id: "whatsapp",
@@ -74,8 +72,7 @@ const BRIDGE_SCENARIOS: BridgeScenario[] = [
     languageEyebrow: "LENGUAJE · REGULACIÓN CONVERSACIONAL",
     languageBody:
       "Cada respuesta está calibrada por Lic. Jorgelina Vernuccio: tono cercano, manejo de objeciones reales y derivación humana en el momento justo.",
-    metric: "+20% conversión CRM",
-    metricBadge: "Caso Zellart",
+    outcomeTitle: "Atención continua 24/7 · Caso Zellart (+20% en CRM)",
     impactLine:
       "Más ventas fuera de horario sin sonar como un bot frío ni perder leads.",
   },
@@ -101,10 +98,9 @@ const BRIDGE_SCENARIOS: BridgeScenario[] = [
     languageEyebrow: "LENGUAJE · INGLÉS ESP Y EQUIPOS PRODUCTIVOS",
     languageBody:
       "No son clases particulares de inglés general: entrenamos a gerentes, supervisores y mandos medios en presentaciones de propuesta de valor y dinámicas psicosociales de equipos.",
-    metric: "Equipos alineados",
-    metricBadge: "In-company & 1-a-1",
+    outcomeTitle: "Modalidad in-company y mentorías 1-a-1",
     impactLine:
-      "Comunicación ejecutiva ES/EN, cohesión operativa y mayor rentabilidad.",
+      "Comunicación ejecutiva ES/EN, cohesión operativa y decisiones más rentables.",
   },
 ];
 
@@ -343,20 +339,15 @@ export function HeroMonolithBridge() {
                 {active.languageBody}
               </p>
 
-              <div className="bridge-panel-item flex items-start gap-4 border-t border-white/10 pt-4">
+              <div className="bridge-panel-item flex items-start gap-3.5 border-t border-white/10 pt-4">
                 <div
                   aria-hidden="true"
-                  className="mt-3 h-[2px] w-7 shrink-0 bg-ido-terracota"
+                  className="mt-2 h-[2px] w-6 shrink-0 bg-ido-terracota"
                 />
-                <div className="flex min-w-0 flex-col gap-1.5">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-display text-xl font-medium tracking-[-0.02em] text-ido-terracota-claro sm:text-[1.55rem]">
-                      {active.metric}
-                    </span>
-                    <span className="rounded-md border border-white/12 bg-white/5 px-2 py-0.5 font-mono text-[10.5px] text-ido-bruma">
-                      {active.metricBadge}
-                    </span>
-                  </div>
+                <div className="flex min-w-0 flex-col gap-1">
+                  <span className="text-sm font-semibold tracking-[-0.01em] text-ido-terracota-claro">
+                    {active.outcomeTitle}
+                  </span>
                   <p className="text-xs leading-relaxed text-ido-bruma/85 sm:text-[13px]">
                     {active.impactLine}
                   </p>

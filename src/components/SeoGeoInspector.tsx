@@ -5,10 +5,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Code2, Sparkles } from "lucide-react";
 import { SEO_STACKS, type SeoStackKey } from "@/data/site-content";
 
-const STACK_KEYS: SeoStackKey[] = ["wix", "wordpress", "custom"];
+const STACK_KEYS: SeoStackKey[] = ["cms-lms", "web-turnero", "custom"];
 
 export function SeoGeoInspector() {
-  const [stackKey, setStackKey] = useState<SeoStackKey>("wix");
+  const [stackKey, setStackKey] = useState<SeoStackKey>("cms-lms");
   const current = SEO_STACKS[stackKey];
 
   return (
