@@ -2,38 +2,54 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { animate } from "animejs";
-import { ArrowRight } from "lucide-react";
+import { animate, createScope, stagger } from "animejs";
+import { ArrowRight, CalendarDays, CheckCircle2, GripVertical } from "lucide-react";
 import { BrandIsotype } from "../BrandLogo";
 
 const PRESETS = [
-  { label: "Código", target: 86 },
-  { label: "Fusión 50/50", target: 50 },
-  { label: "Diálogo", target: 14 },
+  { id: "code", label: "Código", target: 88 },
+  { id: "fusion", label: "Fusión 50/50", target: 50 },
+  { id: "dialogue", label: "Diálogo", target: 12 },
 ] as const;
 
 export function HeroXrayFusion() {
   const [split, setSplit] = useState<number>(50);
   const [sliderFocused, setSliderFocused] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const splitRef = useRef<number>(50);
   const tweenRef = useRef<ReturnType<typeof animate> | null>(null);
+  const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     splitRef.current = split;
   }, [split]);
 
+  // Tactile anime.js entrance + introductory prism sweep demonstrating X-Ray fusion
   useEffect(() => {
+    const root = heroRef.current;
+    if (!root) return;
+
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (reducedMotion) return;
 
-    const proxy = { value: 70 };
-    setSplit(70);
+    const scope = createScope({ root }).add(() => {
+      animate(".xray-hero-reveal", {
+        opacity: [0, 1],
+        translateY: [14, 0],
+        duration: 540,
+        delay: stagger(65),
+        ease: "outExpo",
+      });
+    });
+
+    const proxy = { value: 68 };
+    setSplit(68);
     tweenRef.current = animate(proxy, {
       value: 50,
-      duration: 1350,
-      delay: 240,
+      duration: 1250,
+      delay: 260,
       ease: "inOutCubic",
       onUpdate: () => {
         setSplit(proxy.value);
@@ -41,6 +57,7 @@ export function HeroXrayFusion() {
     });
 
     return () => {
+      scope.revert();
       tweenRef.current?.revert();
     };
   }, []);
@@ -59,7 +76,7 @@ export function HeroXrayFusion() {
     const proxy = { value: splitRef.current };
     tweenRef.current = animate(proxy, {
       value: target,
-      duration: 580,
+      duration: 560,
       ease: "outExpo",
       onUpdate: () => {
         setSplit(proxy.value);
@@ -70,242 +87,277 @@ export function HeroXrayFusion() {
   return (
     <section
       id="inicio"
+      ref={heroRef}
       className="relative overflow-x-clip border-b border-ido-ink/12 bg-ido-cream"
     >
-      <div className="mx-auto max-w-7xl px-4 pt-10 pb-20 sm:px-6 sm:pt-14 sm:pb-28 lg:px-8 lg:pt-16 lg:pb-32">
-        <div className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-ido-ink/10 pb-4 font-mono text-[11px] tracking-[0.15em] uppercase">
-          <span className="font-medium text-ido-terracota-text">
-            IDO Tech — Ingeniería de Oportunidades
-          </span>
-          <span className="text-ido-slate">
-            Rosario, Santa Fe · Argentina, LATAM &amp; ES/EN
-          </span>
-        </div>
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left 5 Columns: Monumental Quiet Editorial Power */}
+          <div className="flex min-w-0 flex-col items-start lg:col-span-5">
+            <div className="xray-hero-reveal mb-6 inline-flex items-center gap-2.5 rounded-full bg-[#EFECE5] px-3.5 py-1.5">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-ido-terracota"
+              />
+              <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-steel uppercase">
+                IDO Tech — Ingeniería de Oportunidades
+              </span>
+            </div>
 
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: High-Hierarchy Editorial Copy */}
-          <div className="lg:col-span-5">
-            <h1 className="text-[2.55rem] leading-[1.01] font-semibold tracking-[-0.04em] text-ido-ink sm:text-5xl lg:text-[3.85rem]">
-              Sistemas que posicionan.
-              <br />
-              <span className="text-ido-steel">Lenguaje que convierte.</span>
+            <h1 className="xray-hero-reveal text-[2.6rem] leading-[1.03] font-bold tracking-[-0.035em] text-ido-ink sm:text-5xl lg:text-[4.15rem]">
+              Sistemas que posicionan. Lenguaje que convierte.
             </h1>
 
-            <p className="mt-6 text-base leading-[1.65] text-ido-slate sm:text-lg">
-              Detrás de cada conversación que cierra una venta existe
-              arquitectura técnica real. Deslizá el prisma para ver cómo
-              fusionamos código e ingeniería con diálogo calibrado.
+            <p className="xray-hero-reveal mt-6 max-w-xl text-base leading-[1.65] text-ido-slate sm:text-[17px]">
+              Arquitectura SEO/GEO sin migraciones forzadas, agentes de WhatsApp
+              calibrados con rigor lingüístico y formación in-company en IT e
+              IA.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="xray-hero-reveal mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href="/contacto?servicio=diagnostico"
                 data-service="diagnostico"
-                className="inline-flex items-center gap-2.5 rounded-lg bg-ido-ink px-6 py-3.5 text-sm font-semibold text-ido-cream transition-colors hover:bg-ido-steel"
+                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-ido-ink px-6 py-3.5 text-sm font-semibold text-white shadow-ido-md transition-colors hover:bg-ido-steel"
               >
                 <span>Solicitar diagnóstico (3–5 días)</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
                 href="#servicios"
-                className="inline-flex items-center gap-2 rounded-lg border border-ido-ink/20 px-6 py-3.5 text-sm font-semibold text-ido-ink transition-colors hover:border-ido-ink hover:bg-ido-ink/[0.03]"
+                className="font-mono text-xs font-medium text-ido-slate underline-offset-4 transition-colors hover:text-ido-ink hover:underline"
               >
-                <span>Explorar prácticas</span>
+                Rosario, AR · B2B
               </a>
             </div>
           </div>
 
-          {/* Right Column: Interactive X-Ray Fusion Plaque */}
-          <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-ido-ink/15 bg-white">
-              {/* Top Controls Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-ido-ink px-4 py-3 text-ido-cream sm:px-5">
-                <span className="font-mono text-[10.5px] font-medium tracking-[0.14em] text-ido-bruma uppercase">
-                  Rayos X · Deslizá el prisma
-                </span>
-
-                <div
-                  role="group"
-                  aria-label="Posiciones rápidas del deslizador de fusión"
-                  className="flex items-center gap-1.5"
-                >
-                  {PRESETS.map((preset) => {
-                    const isNear = Math.abs(split - preset.target) < 8;
-                    return (
+          {/* Right 7 Columns: Tactile Interactive X-Ray Fusion Lens */}
+          <div className="xray-hero-reveal flex w-full min-w-0 flex-col lg:col-span-7">
+            {/* Top Pill Preset Selector + Drag Hint */}
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
+              <div
+                role="group"
+                aria-label="Modo de visualización del lente"
+                className="inline-flex items-center gap-1 rounded-full bg-[#EFECE5] p-1"
+              >
+                {PRESETS.map((preset, idx) => {
+                  const isActive = Math.abs(split - preset.target) < 8;
+                  return (
+                    <React.Fragment key={preset.id}>
+                      {idx > 0 && (
+                        <span
+                          aria-hidden="true"
+                          className="text-xs text-ido-ink/25 select-none"
+                        >
+                          ·
+                        </span>
+                      )}
                       <button
-                        key={preset.label}
                         type="button"
                         onClick={() => animateSplitTo(preset.target)}
-                        aria-pressed={isNear}
-                        className={`rounded-md px-2.5 py-1 font-mono text-[10.5px] font-medium transition-colors ${
-                          isNear
-                            ? "bg-ido-cream font-semibold text-ido-ink"
-                            : "bg-white/8 text-ido-bruma hover:bg-white/16 hover:text-white"
+                        aria-pressed={isActive}
+                        className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                          isActive
+                            ? "bg-white text-ido-ink shadow-ido-sm"
+                            : "text-ido-slate hover:text-ido-ink"
                         }`}
                       >
                         {preset.label}
                       </button>
-                    );
-                  })}
-                </div>
+                    </React.Fragment>
+                  );
+                })}
               </div>
 
-              {/* Dual-Layer X-Ray Stage */}
-              <div className="relative min-h-[350px] touch-pan-y select-none sm:min-h-[375px]">
-                {/* BASE LAYER: Human Calibrated Dialogue (White Surface) */}
-                <div className="relative z-0 flex min-h-[350px] flex-col justify-between bg-white p-6 sm:min-h-[375px] sm:p-8">
-                  <div className="flex items-center justify-between gap-2 border-b border-ido-ink/10 pb-3">
-                    <span className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
-                      Capa visible · Diálogo humano calibrado
-                    </span>
-                    <span className="font-mono text-[10.5px] text-ido-slate">
-                      WhatsApp &amp; IA
-                    </span>
-                  </div>
-
-                  <div className="my-5 space-y-4">
-                    <div className="border-l-2 border-ido-ink/20 pl-4">
-                      <div className="font-mono text-[10.5px] font-semibold tracking-wider text-ido-slate uppercase">
-                        Consulta entrante (Nota de voz 0:14)
-                      </div>
-                      <p className="mt-1 text-sm leading-relaxed text-ido-ink sm:text-[15px]">
-                        “Necesitamos aparecer en Google e IA sin tirar nuestra
-                        web en Wix y responder consultas de WhatsApp con nivel.”
-                      </p>
-                    </div>
-
-                    <div className="border-l-2 border-ido-terracota pl-4">
-                      <div className="font-mono text-[10.5px] font-semibold tracking-wider text-ido-steel uppercase">
-                        Respuesta calibrada · IDO Tech
-                      </div>
-                      <p className="mt-1 font-display text-base leading-snug font-medium text-ido-ink sm:text-lg">
-                        “Auditamos tu Wix actual en 3–5 días sin migraciones y
-                        calibramos el canal 24/7 para agendar directo con tus
-                        decisores.”
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ido-ink/10 pt-3 font-mono text-[11px] font-medium text-ido-steel">
-                    <span>Reunión agendada en Google Calendar</span>
-                    <span>+20% CRM (Zellart)</span>
-                  </div>
-                </div>
-
-                {/* CLIPPED OVERLAY LAYER: Structured Programming & Architecture (#0D2630) */}
-                <div
+              <span className="hidden items-center gap-1.5 font-mono text-[10.5px] font-medium tracking-[0.14em] text-ido-slate uppercase sm:inline-flex">
+                <GripVertical
+                  className="h-3.5 w-3.5 text-ido-terracota-text"
                   aria-hidden="true"
-                  style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
-                  className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between bg-ido-ink p-6 text-white sm:p-8"
-                >
-                  <div className="flex items-center justify-between gap-2 border-b border-white/12 pb-3">
-                    <span className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-ido-bruma uppercase">
-                      [ Capa técnica · Ingeniería IDO Tech
-                    </span>
-                    <span className="font-mono text-[10.5px] text-ido-terracota-claro">
-                      pipeline.ts
-                    </span>
-                  </div>
-
-                  <div className="my-5 space-y-2 font-mono text-[11.5px] leading-relaxed sm:text-[12.5px]">
-                    <div className="text-ido-bruma/60">
-                      {"export const idoOpportunityEngine = {"}
-                    </div>
-                    <div className="pl-3">
-                      <span className="text-ido-terracota-claro">schema</span>
-                      <span className="text-ido-bruma/70">: </span>
-                      <span className="text-white">
-                        &quot;JSON-LD + FAQPage + llms.txt&quot;
-                      </span>
-                      <span className="text-ido-bruma/70">,</span>
-                    </div>
-                    <div className="pl-3">
-                      <span className="text-ido-terracota-claro">
-                        cmsMigration
-                      </span>
-                      <span className="text-ido-bruma/70">: </span>
-                      <span className="text-white">false</span>
-                      <span className="text-ido-bruma/60">
-                        {" "}
-                        // Wix / WP nativo
-                      </span>
-                    </div>
-                    <div className="pl-3">
-                      <span className="text-ido-terracota-claro">audio</span>
-                      <span className="text-ido-bruma/70">: </span>
-                      <span className="text-white">
-                        whisper.transcribe(&quot;es-AR&quot;)
-                      </span>
-                      <span className="text-ido-bruma/70">,</span>
-                    </div>
-                    <div className="pl-3">
-                      <span className="text-ido-terracota-claro">
-                        linguistics
-                      </span>
-                      <span className="text-ido-bruma/70">: </span>
-                      <span className="text-white">
-                        calibrateTone(&quot;B2B_consultivo&quot;)
-                      </span>
-                      <span className="text-ido-bruma/70">,</span>
-                    </div>
-                    <div className="pl-3">
-                      <span className="text-ido-terracota-claro">crmSync</span>
-                      <span className="text-ido-bruma/70">: </span>
-                      <span className="text-white">
-                        calendar.bookDirect(&quot;socios&quot;)
-                      </span>
-                    </div>
-                    <div className="text-ido-bruma/60">{"};"}</div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-3 font-mono text-[11px] text-ido-bruma">
-                    <span>0 migraciones forzadas</span>
-                    <span className="text-ido-terracota-claro">
-                      Diagnóstico: 3–5 días
-                    </span>
-                  </div>
-                </div>
-
-                {/* Vertical Terracota Prism Divider + Canonical V2 Pro Knob */}
-                <div
-                  aria-hidden="true"
-                  style={{ left: `${split}%` }}
-                  className="pointer-events-none absolute inset-y-0 z-20 -ml-px w-[2px] bg-ido-terracota"
-                >
-                  <div
-                    className={`absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-ido-terracota bg-ido-cream shadow-ido-md transition-transform ${
-                      sliderFocused ? "scale-110 ring-2 ring-ido-steel ring-offset-2" : ""
-                    }`}
-                  >
-                    <BrandIsotype variant="light" size={24} />
-                  </div>
-                </div>
-
-                {/* Accessible Full-Stage Range Control (Drag + Touch + Keyboard) */}
-                <input
-                  type="range"
-                  min={10}
-                  max={90}
-                  step={1}
-                  value={Math.round(split)}
-                  aria-label="Deslizador de fusión entre capa de programación y capa de diálogo humano"
-                  onFocus={() => setSliderFocused(true)}
-                  onBlur={() => setSliderFocused(false)}
-                  onChange={(e) => {
-                    tweenRef.current?.revert();
-                    setSplit(Number(e.target.value));
-                  }}
-                  className="absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0"
                 />
+                <span>Arrastrar lente</span>
+              </span>
+            </div>
+
+            {/* X-Ray Fusion Lens Plaque */}
+            <div className="relative h-[435px] w-full overflow-hidden rounded-2xl border border-ido-ink/10 bg-white shadow-ido-lg touch-pan-y select-none sm:h-[470px]">
+              {/* BASE LAYER (RIGHT SIDE): Pristine Warm White — Calibrated Human Dialogue */}
+              <div className="absolute inset-0 flex flex-col justify-between bg-white p-5 sm:p-8">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="h-2.5 w-2.5 rounded-full bg-ido-terracota"
+                    />
+                    <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ido-steel uppercase">
+                      Capa Humana · WhatsApp B2B
+                    </span>
+                  </div>
+                  <span className="rounded-full bg-ido-warm-bg px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-ido-terracota-text uppercase">
+                    Calibrado
+                  </span>
+                </div>
+
+                <div className="my-auto ml-auto flex w-full max-w-[420px] flex-col gap-3.5">
+                  <div className="rounded-xl border border-ido-ink/6 bg-[#F5F3EE] p-4 sm:p-5">
+                    <p className="text-[13.5px] leading-relaxed text-ido-ink sm:text-[15px]">
+                      “Escuché tu audio: trabajamos directo sobre tu sitio
+                      actual sin migraciones forzadas. Empezamos con un
+                      diagnóstico con evidencia en 3–5 días.”
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 rounded-xl border border-ido-ink/8 bg-white p-3.5 shadow-ido-md sm:p-4">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ido-mist text-ido-ink sm:h-10 sm:w-10">
+                        <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-semibold text-ido-ink sm:text-sm">
+                          Reunión confirmada · Google Calendar
+                        </p>
+                        <p className="truncate text-[11.5px] text-ido-slate sm:text-xs">
+                          Diagnóstico técnico con socios · IDO Tech
+                        </p>
+                      </div>
+                    </div>
+                    <CheckCircle2
+                      className="h-5 w-5 shrink-0 text-ido-terracota-text"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+                  <div className="inline-flex items-center rounded-lg bg-ido-mist px-3 py-1.5 font-mono text-xs font-bold text-ido-ink">
+                    +20% CRM · Zellart
+                  </div>
+                  <span className="font-mono text-[11px] text-ido-slate">
+                    Atención 24/7 · 0 migraciones
+                  </span>
+                </div>
               </div>
 
-              {/* Bottom Hairline Legend */}
-              <div className="flex items-center justify-between border-t border-ido-ink/12 bg-[#ECEAE3]/70 px-4 py-2.5 font-mono text-[10.5px] font-medium sm:px-5">
-                <span className="text-ido-ink">← [ Capa de Código</span>
-                <span className="text-ido-terracota-text">
-                  Capa de Diálogo →
-                </span>
+              {/* CLIPPED OVERLAY LAYER (LEFT SIDE): Deep Petroleum #0D2630 X-Ray Architecture */}
+              <div
+                aria-hidden="true"
+                style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
+                className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between bg-ido-ink p-5 text-white sm:p-8"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-ido-terracota" />
+                    <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-ido-bruma uppercase">
+                      X-Ray · Arquitectura
+                    </span>
+                  </div>
+                  <span className="rounded-full bg-ido-steel/55 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#F7F5F0] uppercase">
+                    JSON-LD + Whisper
+                  </span>
+                </div>
+
+                <div className="my-auto overflow-hidden font-mono text-[11.5px] leading-[1.68] text-ido-bruma sm:text-[13px]">
+                  <div className="mb-1 text-ido-bruma/65">
+                    {"// Schema.org & GEO Indexing"}
+                  </div>
+                  <div>
+                    <span className="text-ido-terracota-claro">
+                      &quot;@context&quot;
+                    </span>
+                    :{" "}
+                    <span className="text-white">
+                      &quot;https://schema.org&quot;
+                    </span>
+                    ,
+                  </div>
+                  <div>
+                    <span className="text-ido-terracota-claro">
+                      &quot;cmsMigration&quot;
+                    </span>
+                    :{" "}
+                    <span className="font-semibold text-ido-terracota-claro">
+                      false
+                    </span>
+                    ,
+                  </div>
+
+                  <div className="mt-3 text-ido-bruma/65">
+                    {"// Audio-to-Intent Pipeline"}
+                  </div>
+                  <div>
+                    <span className="text-ido-bruma">whisper</span>.
+                    <span className="text-white">transcribe</span>(audio, {"{"}
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-ido-terracota-claro">lang</span>:{" "}
+                    <span className="text-white">&quot;es-AR&quot;</span>
+                  </div>
+                  <div>{"});"}</div>
+
+                  <div className="mt-3 text-ido-bruma/65">
+                    {"// Linguistic Calibration"}
+                  </div>
+                  <div>
+                    <span className="text-ido-bruma">calibrateTone</span>({"{"}
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-ido-terracota-claro">rigor</span>:{" "}
+                    <span className="text-white">&quot;B2B&quot;</span>,
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-ido-terracota-claro">crm</span>:{" "}
+                    <span className="text-white">&quot;Zellart&quot;</span>
+                  </div>
+                  <div>{"});"}</div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 font-mono text-[11px]">
+                  <span className="text-ido-bruma/75">
+                    index_status: 200 OK
+                  </span>
+                  <span className="text-ido-terracota-claro">
+                    Diagnóstico: 3–5 días
+                  </span>
+                </div>
               </div>
+
+              {/* Vertical Terracota Prism Divider + Canonical V2 Pro Tactile Handle */}
+              <div
+                aria-hidden="true"
+                style={{ left: `${split}%` }}
+                className="pointer-events-none absolute inset-y-0 z-20 -ml-px w-[2px] bg-ido-terracota"
+              >
+                <div
+                  className={`absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ido-ink/10 bg-white shadow-ido-lg transition-transform duration-150 ${
+                    dragging || sliderFocused
+                      ? "scale-110 ring-2 ring-ido-steel ring-offset-2"
+                      : ""
+                  }`}
+                >
+                  <BrandIsotype variant="light" size={24} />
+                </div>
+              </div>
+
+              {/* Accessible Full-Stage Drag, Touch & Keyboard Slider */}
+              <input
+                type="range"
+                min={8}
+                max={92}
+                step={1}
+                value={Math.round(split)}
+                aria-label="Deslizador de fusión entre capa de código y capa de diálogo humano"
+                aria-valuetext={`${Math.round(split)}% código y ${Math.round(100 - split)}% diálogo`}
+                onFocus={() => setSliderFocused(true)}
+                onBlur={() => setSliderFocused(false)}
+                onPointerDown={() => setDragging(true)}
+                onPointerUp={() => setDragging(false)}
+                onPointerCancel={() => setDragging(false)}
+                onChange={(e) => {
+                  tweenRef.current?.revert();
+                  setSplit(Number(e.target.value));
+                }}
+                className="absolute inset-0 z-30 h-full w-full cursor-ew-resize opacity-0"
+              />
             </div>
           </div>
         </div>

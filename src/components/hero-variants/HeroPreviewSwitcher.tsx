@@ -2,53 +2,34 @@
 
 import React, { useEffect, useState } from "react";
 import { Monitor, Smartphone } from "lucide-react";
-import { HeroFusionSplit } from "./HeroFusionSplit";
 import { HeroMonolithBridge } from "./HeroMonolithBridge";
-import { HeroAnthropicEditorial } from "./HeroAnthropicEditorial";
 import { HeroXrayFusion } from "./HeroXrayFusion";
 import { ManifestoSection } from "../ManifestoSection";
 
-type VariantId = "split" | "monolith" | "editorial" | "xray";
-
-const VALID_VARIANTS = new Set<VariantId>([
-  "split",
-  "monolith",
-  "editorial",
-  "xray",
-]);
+type VariantId = "b" | "d";
 
 const OPTIONS: Array<{ id: VariantId; label: string; hint: string }> = [
   {
-    id: "split",
-    label: "01 · Split 50/50 (Código × Diálogo)",
-    hint: "Contraste arquitectónico #0D2630 vs #F7F5F0 con fusión en vivo",
+    id: "b",
+    label: "Opción B · Monolito Oscuro #0D2630 (Puente V2 Pro)",
+    hint: "Portada DeepMind/Neuralink + haz horizontal animado + 3 escenarios interactivos",
   },
   {
-    id: "monolith",
-    label: "02 · Monolito Oscuro (Puente V2 Pro)",
-    hint: "Portada full-bleed #0D2630 + puente horizontal de 12 columnas",
-  },
-  {
-    id: "editorial",
-    label: "03 · Editorial Monumental (Anthropic)",
-    hint: "Tipografía 5.15rem sobre papel cálido con [ y V2 Pro integrados",
-  },
-  {
-    id: "xray",
-    label: "04 · Lente Rayos-X (Código ↔ Diálogo)",
-    hint: "Deslizá el prisma IDO Tech para comparar ingeniería y diálogo",
+    id: "d",
+    label: "Opción D · Lente Rayos-X Interactivo (Código ↔ Diálogo)",
+    hint: "Deslizá el prisma IDO Tech para comparar código real y diálogo calibrado",
   },
 ];
 
 export function HeroPreviewSwitcher() {
-  const [selected, setSelected] = useState<VariantId>("split");
+  const [selected, setSelected] = useState<VariantId>("b");
   const [mobileSim, setMobileSim] = useState(false);
   const [isEmbed, setIsEmbed] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const v = params.get("v") as VariantId | null;
-    if (v && VALID_VARIANTS.has(v)) {
+    const v = params.get("v");
+    if (v === "b" || v === "d") {
       setSelected(v);
     }
     if (params.get("embed") === "1") {
@@ -59,17 +40,7 @@ export function HeroPreviewSwitcher() {
   const activeOption = OPTIONS.find((o) => o.id === selected) ?? OPTIONS[0];
 
   const renderHero = () => {
-    switch (selected) {
-      case "monolith":
-        return <HeroMonolithBridge />;
-      case "editorial":
-        return <HeroAnthropicEditorial />;
-      case "xray":
-        return <HeroXrayFusion />;
-      case "split":
-      default:
-        return <HeroFusionSplit />;
-    }
+    return selected === "d" ? <HeroXrayFusion /> : <HeroMonolithBridge />;
   };
 
   if (isEmbed) {
@@ -88,11 +59,11 @@ export function HeroPreviewSwitcher() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
             <span className="shrink-0 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-ido-terracota-claro uppercase">
-              4 Conceptos Hero:
+              Finalistas Stitch + anime.js:
             </span>
             <div
               role="tablist"
-              aria-label="Conceptos de Hero para IDO Tech"
+              aria-label="Comparativa finalista entre Opción B y Opción D"
               className="flex items-center gap-1.5"
             >
               {OPTIONS.map((opt) => {
@@ -158,8 +129,9 @@ export function HeroPreviewSwitcher() {
         className="w-full"
       >
         <div className="border-b border-ido-ink/10 bg-[#ECEAE3]/70 px-4 py-2 text-center font-mono text-[11px] text-ido-slate">
-          Concepto activo: <strong className="text-ido-ink">{activeOption.label}</strong>{" "}
-          — {activeOption.hint}
+          Finalista activo:{" "}
+          <strong className="text-ido-ink">{activeOption.label}</strong> —{" "}
+          {activeOption.hint}
         </div>
 
         {mobileSim ? (

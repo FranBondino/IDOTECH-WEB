@@ -3,9 +3,9 @@ import React from "react";
 import { HeroPreviewSwitcher } from "@/components/hero-variants/HeroPreviewSwitcher";
 
 export const metadata: Metadata = {
-  title: "Comparativa de Hero (4 Conceptos) | IDO Tech",
+  title: "Comparativa Finalista: Opción B vs Opción D | IDO Tech",
   description:
-    "Laboratorio interno de comparación responsive con 4 conceptos de alto impacto que fusionan programación y diálogo calibrado.",
+    "Laboratorio interno de comparación responsive entre los finalistas de Stitch + anime.js v5 (Monolito Oscuro vs Lente Rayos-X).",
   robots: {
     index: false,
     follow: false,
