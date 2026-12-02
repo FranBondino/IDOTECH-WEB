@@ -7,13 +7,6 @@ import { ArrowDownRight, ArrowRight, ShieldCheck } from "lucide-react";
 import { HeroStoryStage } from "./HeroStoryStage";
 import { EDITORIAL_EASE, useIntroReady } from "./MotionPrimitives";
 
-const HERO_KPIS = [
-  { value: "0 migraciones", label: "Optimizamos sobre tu Wix, WP o web actual" },
-  { value: "+20%", label: "Conversión medible en CRM (Zellart)" },
-  { value: "24/7", label: "WhatsApp + Whisper calibrado" },
-  { value: "3–5 días", label: "Diagnóstico con evidencia verificable" },
-];
-
 export function HeroSection() {
   const reduced = useReducedMotion();
   const introReady = useIntroReady();
@@ -24,7 +17,7 @@ export function HeroSection() {
       id="inicio"
       className="relative overflow-x-clip border-b border-ido-line bg-ido-cream bg-dot-grid"
     >
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-18 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-24">
         <div className="lg:col-span-6">
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 14 }}
@@ -121,32 +114,6 @@ export function HeroSection() {
         >
           <HeroStoryStage />
         </motion.div>
-      </div>
-
-      {/* Full-Width 4-KPI Hairline Strip Below Hero */}
-      <div className="border-t border-ido-line bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-ido-line sm:grid-cols-4 sm:divide-y-0">
-          {HERO_KPIS.map((kpi, idx) => (
-            <motion.div
-              key={kpi.value}
-              initial={reduced ? false : { opacity: 0, y: 16 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{
-                duration: 0.45,
-                delay: 0.28 + idx * 0.06,
-                ease: EDITORIAL_EASE,
-              }}
-              className="px-4 py-4 sm:px-6"
-            >
-              <strong className="block font-mono text-sm font-semibold text-ido-ink">
-                {kpi.value}
-              </strong>
-              <span className="mt-0.5 block text-xs leading-snug text-ido-slate">
-                {kpi.label}
-              </span>
-            </motion.div>
-          ))}
-        </div>
       </div>
     </section>
   );
