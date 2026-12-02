@@ -29,10 +29,10 @@ export function AboutTeamSection({
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-3xl">
                 <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
-                  05 — Dirección · Socios Fundadores
+                  05 — Quiénes somos · Socios Fundadores
                 </div>
                 <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl lg:text-[2.65rem]">
-                  Ingeniería y lingüística bajo conducción directa
+                  Trato directo con los socios fundadores
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-ido-slate sm:text-lg">
                   <strong>IDO Tech (Ingeniería de Oportunidades)</strong> nace
@@ -47,7 +47,7 @@ export function AboutTeamSection({
                   href="/nosotros"
                   className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-ido-ink transition-colors hover:text-ido-steel"
                 >
-                  <span>Conocer la firma</span>
+                  <span>Conocer al equipo</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               )}
@@ -151,7 +151,7 @@ export function AboutTeamSection({
           <div className="mt-16 border-t border-ido-ink/12 pt-10">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-steel uppercase">
-                Práctica en vivo · Ingeniería &amp; Dirección Comunicacional
+                En acción · Sistemas, capacitaciones y conferencias
               </span>
               <span className="font-mono text-[11px] text-ido-slate">
                 Rosario, Santa Fe · Presencial y Remoto

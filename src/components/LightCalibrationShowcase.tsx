@@ -26,7 +26,7 @@ export function LightCalibrationShowcase() {
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
-                04 — Criterio conversacional · WhatsApp 24/7
+                04 — Ejemplo real · WhatsApp 24/7
               </div>
               <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl">
                 La diferencia entre automatizar respuestas y calibrar
@@ -92,7 +92,7 @@ export function LightCalibrationShowcase() {
 
               <div className="py-8 lg:col-span-4 lg:px-8">
                 <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
-                  Bot estándar · Fuga comercial
+                  Bot genérico (pierde la consulta)
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-ido-slate">
                   {activeScenario.coldBot}
@@ -117,7 +117,7 @@ export function LightCalibrationShowcase() {
                 href="/servicios/automatizacion-whatsapp-ia"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-ido-ink transition-colors hover:text-ido-steel sm:text-sm"
               >
-                <span>Ver laboratorio y arquitectura de WhatsApp</span>
+                <span>Ver cómo funciona la automatización en WhatsApp</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

@@ -10,7 +10,7 @@ import { Reveal, ScrollParallax } from "./MotionPrimitives";
 export function TestimonialVideoSection({
   tone = "dark",
   id = "testimonio",
-  kicker = "Evidencia documental · Caso verificado",
+  kicker = "Testimonio · Caso real",
   showAutomationLink = false,
 }: {
   tone?: "dark" | "light";

@@ -82,7 +82,7 @@ export function ServicesEditorialSection() {
           <div className="flex flex-col justify-between gap-6 pb-10 sm:pb-12 md:flex-row md:items-end">
             <div className="max-w-3xl">
               <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
-                02 — Servicios B2B · Método IDO
+                02 — Servicios B2B · Qué hacemos
               </div>
               <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl lg:text-[2.65rem]">
                 Servicios diseñados para aumentar visibilidad, confiabilidad,
@@ -100,7 +100,7 @@ export function ServicesEditorialSection() {
               href="/servicios"
               className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-ido-ink transition-colors hover:text-ido-steel"
             >
-              <span>Arquitectura completa de servicios</span>
+              <span>Ver todos los servicios</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

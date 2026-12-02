@@ -14,7 +14,7 @@ export function ManifestoSection() {
               id="manifiesto-heading"
               className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase"
             >
-              01 — Por qué IDO Tech · Ingeniería de Oportunidades
+              01 — Por qué IDO Tech
             </h2>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ido-slate">
               Rosario, Santa Fe, Argentina · Trato directo con los socios

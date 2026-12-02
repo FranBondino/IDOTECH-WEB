@@ -23,7 +23,7 @@ export default function HomePage() {
       <TestimonialVideoSection
         tone="dark"
         id="testimonio"
-        kicker="03 — Evidencia documental · Caso verificado"
+        kicker="03 — Testimonio · Caso real"
         showAutomationLink
       />
       <LightCalibrationShowcase />
@@ -31,12 +31,13 @@ export default function HomePage() {
 
       <FaqList
         items={FAQ_ITEMS}
-        kicker="06 — Alcances y criterio"
-        heading="Preguntas frecuentes"
+        kicker="06 — Preguntas frecuentes"
+        heading="Dudas habituales antes de empezar"
         surface="cream"
       />
 
       <CtaBanner
+        kicker="Primer paso · Diagnóstico inicial"
         title="Empecemos detectando las oportunidades reales de tu ecosistema"
         description="Hablá directamente con los socios fundadores desde Rosario, Santa Fe hacia Argentina, LATAM y cuentas ES/EN. Diagnóstico inicial en 3–5 días."
         primaryLabel="Solicitar diagnóstico (3–5 días)"

@@ -5,7 +5,7 @@ import type { ServiceKey } from "@/data/site-content";
 import { Reveal } from "./MotionPrimitives";
 
 export function CtaBanner({
-  kicker = "Siguiente paso basado en evidencia",
+  kicker = "Primer paso · Diagnóstico inicial",
   title,
   description,
   primaryLabel,

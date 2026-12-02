@@ -9,7 +9,7 @@ import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
 export function FaqList({
   items,
   kicker = "Preguntas frecuentes",
-  heading = "Alcances y criterio de trabajo",
+  heading = "Dudas habituales antes de empezar",
   surface = "cream",
   id = "faq",
 }: {

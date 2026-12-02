@@ -33,11 +33,22 @@ export function Navbar() {
 
   useEffect(() => {
     const updateScroll = () => {
-      setScrolled(window.scrollY > 480);
+      const heroEl =
+        document.getElementById("inicio") ??
+        document.querySelector("main section");
+      if (heroEl) {
+        setScrolled(heroEl.getBoundingClientRect().bottom <= 68);
+      } else {
+        setScrolled(window.scrollY > 480);
+      }
     };
     updateScroll();
     window.addEventListener("scroll", updateScroll, { passive: true });
-    return () => window.removeEventListener("scroll", updateScroll);
+    window.addEventListener("resize", updateScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+    };
   }, [pathname]);
 
   const isDarkNav = hasDarkHero && !scrolled;
