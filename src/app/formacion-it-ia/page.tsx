@@ -96,6 +96,39 @@ export default function FormacionItIaPage() {
 
       <section className="border-b border-ido-line bg-ido-cream py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="mb-10 grid items-center gap-8 rounded-2xl border border-ido-ink/12 bg-white p-6 sm:p-8 lg:grid-cols-12">
+              <div className="overflow-hidden rounded-xl border border-ido-ink/10 bg-[#DDDAD6] lg:col-span-5">
+                <div className="aspect-[16/11] w-full overflow-hidden">
+                  <img
+                    src="/images/team/francisco-sistemas-ia.jpg"
+                    alt="Ing. Francisco Bondino dirigiendo IDO Tech Formación IT e IA"
+                    width={1176}
+                    height={1000}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+              <div className="space-y-3 lg:col-span-7">
+                <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
+                  Dirección Académica y Técnica
+                </div>
+                <h2 className="text-2xl font-semibold tracking-[-0.025em] text-ido-ink sm:text-3xl">
+                  Dictado directamente por Ing. Francisco Bondino
+                </h2>
+                <p className="text-sm leading-relaxed text-ido-slate sm:text-base">
+                  Ingeniero en Sistemas Informáticos (UAI, Rosario) con
+                  experiencia en producción en arquitecturas WhatsApp 24/7 +
+                  CRM, automatización e IA aplicada. Cada sesión trabaja sobre
+                  simuladores vivos de arquitectura, costos TCO y evaluación de
+                  modelos, articulable con comunicación ejecutiva e inglés ESP
+                  junto a Lic. Jorgelina Vernuccio.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
           <div className="grid gap-6 lg:grid-cols-2">
             {MODALITIES.map((mod, idx) => (
               <Reveal key={mod.tag} delay={0.06 * idx}>

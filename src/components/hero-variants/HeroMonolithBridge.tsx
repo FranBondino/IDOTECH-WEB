@@ -219,6 +219,28 @@ export function HeroMonolithBridge() {
                 Explorar prácticas
               </a>
             </div>
+
+            <div className="flex items-center gap-3 pt-1">
+              <div className="flex -space-x-2">
+                <img
+                  src="/images/team/francisco-bondino.jpg"
+                  alt="Ing. Francisco Bondino"
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 rounded-full border-2 border-ido-ink object-cover object-top"
+                />
+                <img
+                  src="/images/team/jorgelina-vernuccio.jpg"
+                  alt="Lic. Jorgelina Vernuccio"
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 rounded-full border-2 border-ido-ink object-cover object-top"
+                />
+              </div>
+              <span className="font-mono text-[11px] text-ido-bruma/85">
+                Trato directo · Ing. Bondino &amp; Lic. Vernuccio
+              </span>
+            </div>
           </div>
         </div>
 

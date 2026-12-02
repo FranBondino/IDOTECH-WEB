@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
-import { Award, Check, Presentation, ShieldCheck, Users } from "lucide-react";
+import { Check, ShieldCheck } from "lucide-react";
 import { ESP_EQUIPOS_FAQS } from "@/data/site-content";
 import { buildServicePageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
@@ -176,19 +176,26 @@ export default function InglesEspEquiposPage() {
           </div>
 
           <Reveal delay={0.12}>
-            <div className="mt-8 rounded-xl border border-ido-line bg-ido-cream p-6">
-              <div className="flex flex-wrap items-start gap-4">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-ido-line-strong bg-white text-ido-steel">
-                  <Award className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="max-w-3xl space-y-1.5">
+            <div className="mt-8 rounded-2xl border border-ido-ink/12 bg-ido-cream p-6 sm:p-8">
+              <div className="grid items-center gap-8 lg:grid-cols-12">
+                <div className="space-y-3 lg:col-span-6">
                   <div className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-terracota-text uppercase">
                     <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                     Dirección del programa
                   </div>
-                  <h3 className="text-lg font-semibold text-ido-ink">
-                    Dirigido por Lic. Jorgelina Vernuccio
-                  </h3>
+                  <div className="flex items-center gap-3.5">
+                    <img
+                      src="/images/team/jorgelina-vernuccio.jpg"
+                      alt="Retrato profesional de Lic. Jorgelina Vernuccio"
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      className="h-14 w-14 shrink-0 rounded-xl border border-ido-ink/12 object-cover object-top"
+                    />
+                    <h3 className="text-xl font-semibold tracking-[-0.02em] text-ido-ink">
+                      Dirigido por Lic. Jorgelina Vernuccio
+                    </h3>
+                  </div>
                   <p className="text-sm leading-relaxed text-ido-slate">
                     Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado y
                     Diplomaturas en Educación (UCA), Liderazgo y Negociación (UTN),
@@ -197,6 +204,40 @@ export default function InglesEspEquiposPage() {
                     <strong>Zellart (+20% conversión comercial medible en CRM)</strong>{" "}
                     y Prof. Titular de Sociolingüística.
                   </p>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+                  <figure className="space-y-1.5">
+                    <div className="aspect-[4/3] overflow-hidden rounded-xl border border-ido-ink/12 bg-[#DDDAD6]">
+                      <img
+                        src="/images/team/jorgelina-conferencia-auditorio.jpg"
+                        alt="Lic. Jorgelina Vernuccio en presentación corporativa en auditorio"
+                        width={1050}
+                        height={749}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-[50%_20%]"
+                      />
+                    </div>
+                    <figcaption className="font-mono text-[10.5px] text-ido-slate">
+                      Conferencias &amp; comunicación estratégica
+                    </figcaption>
+                  </figure>
+
+                  <figure className="space-y-1.5">
+                    <div className="aspect-[4/3] overflow-hidden rounded-xl border border-ido-ink/12 bg-[#DDDAD6]">
+                      <img
+                        src="/images/team/jorgelina-ingles-psicosocial.jpg"
+                        alt="Lic. Jorgelina Vernuccio dictando seminario en inglés y psicología social"
+                        width={773}
+                        height={799}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
+                    <figcaption className="font-mono text-[10.5px] text-ido-slate">
+                      Inglés ESP &amp; Psicología Social aplicada
+                    </figcaption>
+                  </figure>
                 </div>
               </div>
             </div>

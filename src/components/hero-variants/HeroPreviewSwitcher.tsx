@@ -5,6 +5,7 @@ import { Monitor, Smartphone } from "lucide-react";
 import { HeroMonolithBridge } from "./HeroMonolithBridge";
 import { HeroXrayFusion } from "./HeroXrayFusion";
 import { ManifestoSection } from "../ManifestoSection";
+import { AboutTeamSection } from "../AboutTeamSection";
 
 type VariantId = "b" | "d";
 
@@ -48,6 +49,7 @@ export function HeroPreviewSwitcher() {
       <div className="bg-ido-cream">
         {renderHero()}
         <ManifestoSection />
+        <AboutTeamSection showDirectoryLink />
       </div>
     );
   }
@@ -149,6 +151,7 @@ export function HeroPreviewSwitcher() {
           <>
             {renderHero()}
             <ManifestoSection />
+            <AboutTeamSection showDirectoryLink />
           </>
         )}
       </div>

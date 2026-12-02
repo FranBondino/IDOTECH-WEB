@@ -67,7 +67,7 @@ export function AboutTeamSection({
           </Reveal>
         )}
 
-        {/* Sculptural Partner Dossier Columns */}
+        {/* Sculptural Partner Dossier Columns with Matching Studio Portraits */}
         <div
           className={`${showHeader ? "mt-14" : "mt-12"} grid gap-12 border-t border-ido-ink/15 pt-12 lg:grid-cols-2 lg:gap-16`}
         >
@@ -80,8 +80,22 @@ export function AboutTeamSection({
                 idx === 1 ? "lg:border-l lg:border-ido-ink/12 lg:pl-12" : ""
               }
             >
-              <article className="flex h-full flex-col justify-between">
+              <article className="group flex h-full flex-col justify-between">
                 <div>
+                  {/* Matching Editorial Studio Portrait */}
+                  <div className="mb-7 overflow-hidden rounded-xl border border-ido-ink/12 bg-[#DDDAD6]">
+                    <div className="aspect-[4/3.8] w-full overflow-hidden sm:aspect-[5/4.4]">
+                      <img
+                        src={founder.photoSrc}
+                        alt={founder.photoAlt}
+                        width={1000}
+                        height={1000}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  </div>
+
                   <div className="font-mono text-[10.5px] font-semibold tracking-[0.15em] text-ido-terracota-text uppercase">
                     {PARTNER_INDICES[idx] ?? `0${idx + 1} · SOCIO FUNDADOR`}
                   </div>
@@ -130,6 +144,45 @@ export function AboutTeamSection({
             </Reveal>
           ))}
         </div>
+
+        {/* Editorial Field Proof Strip — Founders in Real Practice */}
+        <Reveal delay={0.12}>
+          <div className="mt-16 border-t border-ido-ink/12 pt-10">
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+              <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-steel uppercase">
+                Práctica en vivo · Ingeniería &amp; Dirección Comunicacional
+              </span>
+              <span className="font-mono text-[11px] text-ido-slate">
+                Rosario, Santa Fe · Presencial y Remoto
+              </span>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              {TEAM_FOUNDERS.map((founder, idx) => (
+                <figure key={founder.actionPhotoSrc} className="space-y-2.5">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-ido-ink/12 bg-[#DDDAD6]">
+                    <img
+                      src={founder.actionPhotoSrc}
+                      alt={founder.actionPhotoAlt}
+                      width={1200}
+                      height={900}
+                      loading="lazy"
+                      className={`h-full w-full object-cover ${
+                        idx === 0 ? "object-top" : "object-[50%_20%]"
+                      }`}
+                    />
+                  </div>
+                  <figcaption className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ido-slate">
+                    <span className="font-medium text-ido-ink">
+                      {founder.name}
+                    </span>
+                    <span>{founder.actionCaption}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

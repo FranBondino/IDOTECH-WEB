@@ -430,6 +430,11 @@ export interface TeamFounder {
   name: string;
   role: string;
   initials: string;
+  photoSrc: string;
+  photoAlt: string;
+  actionPhotoSrc: string;
+  actionPhotoAlt: string;
+  actionCaption: string;
   bullets: string[];
   primaryLink: { label: string; href: string };
   whatsapp: { label: string; href: string };
@@ -440,6 +445,13 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
     name: "Ing. Francisco Bondino",
     role: "Dirección Técnica SEO/GEO, Software & IA · Líder Formación IT & IA",
     initials: "FB",
+    photoSrc: "/images/team/francisco-bondino.jpg",
+    photoAlt:
+      "Retrato de estudio de Ing. Francisco Bondino, socio fundador de IDO Tech",
+    actionPhotoSrc: "/images/team/francisco-sistemas-ia.jpg",
+    actionPhotoAlt:
+      "Ing. Francisco Bondino trabajando en arquitectura de sistemas e IA",
+    actionCaption: "Arquitectura de sistemas, SEO/GEO e IA aplicada",
     bullets: [
       "Ingeniero en Sistemas Informáticos (UAI, Rosario). Idiomas: ES nativo · EN C2 · JP JLPT N3. Creador del sistema de captación WhatsApp 24/7 + CRM en IGA Red Internacional para LATAM.",
       "Líder en área de Sistemas y Automatización en Clave Consultora; especialista en saneamiento SEO/GEO, analítica (GA4, GTM, Ads, LinkedIn), Node.js, TypeScript, NestJS, Python, SQL, AWS e IA aplicada.",
@@ -458,6 +470,14 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
     name: "Lic. Jorgelina Vernuccio",
     role: "Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de Propuesta de Valor · Transformación de Grupos en Equipos Productivos (Team Building y Dinámicas Psicosociales)",
     initials: "JV",
+    photoSrc: "/images/team/jorgelina-vernuccio.jpg",
+    photoAlt:
+      "Retrato de estudio de Lic. Jorgelina Vernuccio, socia fundadora de IDO Tech",
+    actionPhotoSrc: "/images/team/jorgelina-conferencia-auditorio.jpg",
+    actionPhotoAlt:
+      "Lic. Jorgelina Vernuccio en presentación corporativa de comunicación estratégica",
+    actionCaption:
+      "Comunicación estratégica, presentaciones ejecutivas y dinámicas de equipos",
     bullets: [
       "Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado y Diplomaturas en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro) y Marketing Aplicado a la Salud (UADE).",
       "Ex Gerente de Comunicación en Zellart (+20% de conversión comercial medible en CRM), Prof. Titular de Sociolingüística y formadora corporativa.",

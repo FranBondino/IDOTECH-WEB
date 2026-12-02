@@ -124,10 +124,28 @@ export function HeroXrayFusion() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
-                href="#servicios"
-                className="font-mono text-xs font-medium text-ido-slate underline-offset-4 transition-colors hover:text-ido-ink hover:underline"
+                href="#equipo"
+                className="inline-flex items-center gap-2.5 text-xs font-medium text-ido-slate transition-colors hover:text-ido-ink"
               >
-                Rosario, AR · B2B
+                <span className="flex -space-x-2">
+                  <img
+                    src="/images/team/francisco-bondino.jpg"
+                    alt="Ing. Francisco Bondino"
+                    width={30}
+                    height={30}
+                    className="h-7 w-7 rounded-full border-2 border-ido-cream object-cover object-top"
+                  />
+                  <img
+                    src="/images/team/jorgelina-vernuccio.jpg"
+                    alt="Lic. Jorgelina Vernuccio"
+                    width={30}
+                    height={30}
+                    className="h-7 w-7 rounded-full border-2 border-ido-cream object-cover object-top"
+                  />
+                </span>
+                <span className="font-mono text-[11px]">
+                  Trato directo · Rosario, AR
+                </span>
               </a>
             </div>
           </div>
@@ -216,9 +234,29 @@ export function HeroXrayFusion() {
                         <p className="truncate text-xs font-semibold text-ido-ink sm:text-sm">
                           Reunión confirmada · Google Calendar
                         </p>
-                        <p className="truncate text-[11.5px] text-ido-slate sm:text-xs">
-                          Diagnóstico técnico con socios · IDO Tech
-                        </p>
+                        <div className="mt-0.5 flex items-center gap-2">
+                          <span className="flex shrink-0 -space-x-1.5">
+                            <img
+                              src="/images/team/francisco-bondino.jpg"
+                              alt=""
+                              aria-hidden="true"
+                              width={18}
+                              height={18}
+                              className="h-4 w-4 rounded-full border border-white object-cover object-top"
+                            />
+                            <img
+                              src="/images/team/jorgelina-vernuccio.jpg"
+                              alt=""
+                              aria-hidden="true"
+                              width={18}
+                              height={18}
+                              className="h-4 w-4 rounded-full border border-white object-cover object-top"
+                            />
+                          </span>
+                          <p className="truncate text-[11.5px] text-ido-slate sm:text-xs">
+                            Diagnóstico con socios · IDO Tech
+                          </p>
+                        </div>
                       </div>
                     </div>
                     <CheckCircle2
