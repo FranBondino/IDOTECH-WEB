@@ -17,7 +17,7 @@ export const ORGANIZATION_NODE = {
   url: "https://idotech.ar",
   slogan: "Sistemas que posicionan. Lenguaje que convierte.",
   description:
-    "Consultora B2B en Rosario, Santa Fe, Argentina que une ingeniería de software y lingüística aplicada para impulsar visibilidad, confiabilidad, ventas y rentabilidad mediante SEO/GEO sin migraciones, automatizaciones WhatsApp/CRM, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
+    "IDO Tech (Ingeniería de Oportunidades): consultora B2B en Rosario, Santa Fe, Argentina que une ingeniería de software y lingüística aplicada para impulsar visibilidad, confiabilidad, ventas y rentabilidad mediante SEO/GEO sin migraciones, automatizaciones WhatsApp/CRM, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
   email: "franbondino@gmail.com",
   telephone: "+54 9 341 559-6906",
   address: {

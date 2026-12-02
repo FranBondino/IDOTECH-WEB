@@ -101,7 +101,7 @@ export default function DesarrolloSoftwarePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal>
-              <div className="flex h-full flex-col justify-between rounded-[3px] border border-ido-line bg-ido-cream/55 p-6">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-ido-line bg-ido-cream/55 p-6">
                 <div>
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-steel uppercase">
                     <span
@@ -139,7 +139,7 @@ export default function DesarrolloSoftwarePage() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="flex h-full flex-col justify-between rounded-[3px] border border-ido-line bg-ido-cream/55 p-6">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-ido-line bg-ido-cream/55 p-6">
                 <div>
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-terracota-text uppercase">
                     <span
@@ -179,7 +179,7 @@ export default function DesarrolloSoftwarePage() {
           </div>
 
           <Reveal delay={0.12}>
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[3px] border border-ido-line bg-ido-cream p-5">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ido-line bg-ido-cream p-5">
               <div className="flex items-center gap-2.5">
                 <Database className="h-5 w-5 text-ido-steel" aria-hidden="true" />
                 <span className="text-sm font-semibold text-ido-ink">
@@ -190,7 +190,7 @@ export default function DesarrolloSoftwarePage() {
                 {STACK_CHIPS.map((tech) => (
                   <span
                     key={tech}
-                    className="inline-flex items-center gap-1 rounded-[2px] border border-ido-line-strong bg-white px-2.5 py-1 font-mono text-xs font-medium text-ido-steel"
+                    className="inline-flex items-center gap-1 rounded-lg border border-ido-line-strong bg-white px-2.5 py-1 font-mono text-xs font-medium text-ido-steel"
                   >
                     <Cpu className="h-3 w-3" aria-hidden="true" />
                     {tech}

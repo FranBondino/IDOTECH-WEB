@@ -144,14 +144,14 @@ export default function ServiciosHubPage() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[3px] border border-[#C3D6D5] bg-ido-mist/65 p-5">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#C3D6D5] bg-ido-mist/65 p-5">
             <p className="text-sm font-medium text-ido-ink">
               ¿Buscás capacitación práctica para equipos de producto, PMs o
               mandos no técnicos?
             </p>
             <Link
               href="/formacion-it-ia"
-              className="inline-flex items-center gap-2 rounded-[3px] bg-ido-steel px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ido-steel-hover"
+              className="inline-flex items-center gap-2 rounded-lg bg-ido-steel px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ido-steel-hover"
             >
               <span>Ver vertical Formación IT &amp; IA</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

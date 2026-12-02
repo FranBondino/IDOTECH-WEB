@@ -17,18 +17,19 @@
   --color-ido-warm-bg: #FCEEEB;
   --color-ido-warm-border: #EFC9BF;
 
-  --font-sans: var(--font-ibm-plex), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-sans-body), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-brand: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
-  --font-brand: var(--font-brand), "Plus Jakarta Sans", sans-serif;
 
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 
-  --shadow-ido-sm: 0 1px 2px rgba(13, 38, 48, 0.04);
-  --shadow-ido-md: 0 4px 14px rgba(13, 38, 48, 0.06);
-  --shadow-ido-lg: 0 10px 26px rgba(13, 38, 48, 0.09);
+  --shadow-ido-sm: 0 2px 10px rgba(13, 38, 48, 0.04);
+  --shadow-ido-md: 0 8px 26px rgba(13, 38, 48, 0.07);
+  --shadow-ido-lg: 0 18px 46px rgba(13, 38, 48, 0.09);
 }
 
 html {
@@ -42,11 +43,17 @@ html {
 }
 
 body {
-  background-color: var(--color-ido-cream);
+  background-color: #ffffff;
   color: var(--color-ido-ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 :focus-visible {
@@ -54,43 +61,12 @@ body {
   outline-offset: 2px;
 }
 
-.bg-dot-grid {
-  background-image: radial-gradient(circle, rgba(27, 67, 83, 0.09) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.bg-dot-grid-dark {
-  background-image: radial-gradient(circle, rgba(191, 212, 210, 0.09) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.spotlight-surface {
-  position: relative;
-  overflow: hidden;
-}
-
-.spotlight-surface::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 220ms ease;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(191, 212, 210, 0.13),
-    transparent 65%
-  );
-}
-
-.spotlight-surface:hover::before {
-  opacity: 1;
-}
-
-.spotlight-surface--light::before {
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(27, 67, 83, 0.065),
-    transparent 68%
+.hero-daylight-mesh {
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    62% 72% at 86% 24%,
+    rgba(250, 211, 200, 0.34) 0%,
+    rgba(230, 239, 239, 0.55) 45%,
+    rgba(255, 255, 255, 0) 78%
   );
 }

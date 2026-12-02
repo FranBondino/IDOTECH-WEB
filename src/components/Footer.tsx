@@ -16,7 +16,8 @@ export function Footer() {
             <BrandLogo variant="dark" height={38} />
             <p className="text-xs leading-relaxed text-ido-bruma/85 sm:text-sm">
               <strong className="text-white">
-                IDO Tech · Rosario, Santa Fe, Argentina
+                IDO Tech · Ingeniería de Oportunidades · Rosario, Santa Fe,
+                Argentina
               </strong>{" "}
               — SEO, GEO &amp; Automatización con Calibración Lingüística.
               Ingeniería de software y comunicación estratégica aplicada para

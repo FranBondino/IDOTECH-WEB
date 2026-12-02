@@ -99,7 +99,7 @@ export default function FormacionItIaPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             {MODALITIES.map((mod, idx) => (
               <Reveal key={mod.tag} delay={0.06 * idx}>
-                <div className="h-full rounded-[3px] border border-ido-line bg-white p-6">
+                <div className="h-full rounded-xl border border-ido-line bg-white p-6">
                   <div className="flex items-center justify-between gap-2">
                     <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-steel uppercase">
                       <span
@@ -108,7 +108,7 @@ export default function FormacionItIaPage() {
                       />
                       <span>{mod.tag}</span>
                     </div>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-ido-line bg-ido-cream">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-ido-line bg-ido-cream">
                       {mod.icon}
                     </span>
                   </div>

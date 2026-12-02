@@ -146,7 +146,7 @@ export function ContactSection({
         <div className={`${showHeader ? "mt-10" : ""} grid gap-6 lg:grid-cols-12`}>
           {/* Left direct channels */}
           <Reveal delay={0.06} className="space-y-4 lg:col-span-5">
-            <div className="rounded-[3px] border border-ido-line bg-white p-5">
+            <div className="rounded-xl border border-ido-line bg-white p-5">
               <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-ido-terracota-text uppercase">
                 Dirección Técnica &amp; Formación IT/IA
               </span>
@@ -168,7 +168,7 @@ export function ContactSection({
               </p>
             </div>
 
-            <div className="rounded-[3px] border border-ido-line bg-white p-5">
+            <div className="rounded-xl border border-ido-line bg-white p-5">
               <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-ido-terracota-text uppercase">
                 Dirección Lingüística &amp; Comunicación
               </span>
@@ -190,7 +190,7 @@ export function ContactSection({
               </p>
             </div>
 
-            <div className="rounded-[3px] border border-ido-line bg-white p-5">
+            <div className="rounded-xl border border-ido-line bg-white p-5">
               <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-ido-steel uppercase">
                 Correo &amp; Plaza Base
               </span>
@@ -218,7 +218,7 @@ export function ContactSection({
 
           {/* Right Form */}
           <Reveal delay={0.12} className="lg:col-span-7">
-            <div className="rounded-[3px] border border-ido-line bg-white p-6 sm:p-7">
+            <div className="rounded-xl border border-ido-line bg-white p-6 sm:p-7">
               <form id="contact-form" onSubmit={handleSubmit} noValidate>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
@@ -238,7 +238,7 @@ export function ContactSection({
                       placeholder="Ej. Carolina Méndez"
                       aria-invalid={Boolean(errors.nombre)}
                       aria-describedby={errors.nombre ? "error-nombre" : undefined}
-                      className="mt-1.5 w-full rounded-[3px] border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm text-ido-ink placeholder:text-ido-slate/65 focus:border-ido-steel focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm text-ido-ink placeholder:text-ido-slate/65 focus:border-ido-steel focus:bg-white focus:outline-none"
                     />
                     {errors.nombre && (
                       <p
@@ -266,7 +266,7 @@ export function ContactSection({
                       value={empresa}
                       onChange={(e) => setEmpresa(e.target.value)}
                       placeholder="Opcional para mentoría 1-a-1"
-                      className="mt-1.5 w-full rounded-[3px] border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm text-ido-ink placeholder:text-ido-slate/65 focus:border-ido-steel focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm text-ido-ink placeholder:text-ido-slate/65 focus:border-ido-steel focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -289,7 +289,7 @@ export function ContactSection({
                       placeholder="nombre@empresa.com.ar"
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? "error-email" : undefined}
-                      className="mt-1.5 w-full rounded-[3px] border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm text-ido-ink placeholder:text-ido-slate/65 focus:border-ido-steel focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm text-ido-ink placeholder:text-ido-slate/65 focus:border-ido-steel focus:bg-white focus:outline-none"
                     />
                     {errors.email && (
                       <p
@@ -319,7 +319,7 @@ export function ContactSection({
                       placeholder="https://tuempresa.com.ar"
                       aria-invalid={Boolean(errors.sitio)}
                       aria-describedby={errors.sitio ? "error-sitio" : undefined}
-                      className="mt-1.5 w-full rounded-[3px] border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm text-ido-ink placeholder:text-ido-slate/65 focus:border-ido-steel focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm text-ido-ink placeholder:text-ido-slate/65 focus:border-ido-steel focus:bg-white focus:outline-none"
                     />
                     {errors.sitio && (
                       <p
@@ -351,7 +351,7 @@ export function ContactSection({
                     }
                     aria-invalid={Boolean(errors.servicio)}
                     aria-describedby={errors.servicio ? "error-servicio" : undefined}
-                    className="mt-1.5 w-full rounded-[3px] border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm font-medium text-ido-ink focus:border-ido-steel focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm font-medium text-ido-ink focus:border-ido-steel focus:bg-white focus:outline-none"
                   >
                     <option value="">Seleccioná una opción...</option>
                     {SERVICE_OPTIONS.map((opt) => (
@@ -389,7 +389,7 @@ export function ContactSection({
                     placeholder="Contanos qué plataforma usás hoy (Wix, WordPress, sistema propio), desafío comercial o qué necesita tu equipo..."
                     aria-invalid={Boolean(errors.mensaje)}
                     aria-describedby={errors.mensaje ? "error-mensaje" : undefined}
-                    className="mt-1.5 w-full rounded-[3px] border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm text-ido-ink placeholder:text-ido-slate/65 focus:border-ido-steel focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-ido-line-strong bg-ido-cream/50 px-3.5 py-2.5 text-sm text-ido-ink placeholder:text-ido-slate/65 focus:border-ido-steel focus:bg-white focus:outline-none"
                   />
                   {errors.mensaje && (
                     <p
@@ -410,7 +410,7 @@ export function ContactSection({
                   </span>
                   <button
                     type="submit"
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-[3px] bg-ido-steel px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ido-steel-hover"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-ido-steel px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ido-steel-hover"
                   >
                     <span>Preparar consulta</span>
                     <Send className="h-4 w-4" aria-hidden="true" />
@@ -428,7 +428,7 @@ export function ContactSection({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.22 }}
-                    className="mt-6 rounded-[3px] border border-[#C3D6D5] bg-ido-mist/70 p-4 focus:outline-none"
+                    className="mt-6 rounded-xl border border-[#C3D6D5] bg-ido-mist/70 p-4 focus:outline-none"
                   >
                     <h3 className="text-sm font-semibold text-ido-ink">
                       Consulta lista para enviar a IDO Tech

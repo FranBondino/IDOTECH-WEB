@@ -103,7 +103,7 @@ export default function SeoGeoPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal>
-              <div className="flex h-full flex-col justify-between rounded-[3px] border border-ido-line-strong bg-ido-cream/55 p-6">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-ido-line-strong bg-ido-cream/55 p-6">
                 <div>
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-terracota-text uppercase">
                     <span
@@ -142,7 +142,7 @@ export default function SeoGeoPage() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="flex h-full flex-col justify-between rounded-[3px] border border-ido-steel bg-ido-steel p-6 text-white">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-ido-steel bg-ido-steel p-6 text-white">
                 <div>
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-bruma uppercase">
                     <span
@@ -189,7 +189,7 @@ export default function SeoGeoPage() {
             <SeoGeoInspector />
           </Reveal>
 
-          <div className="mt-6 flex items-start gap-3 rounded-[3px] border border-ido-warm-border bg-ido-warm-bg/80 p-4 text-xs leading-relaxed text-ido-ink sm:text-sm">
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-ido-warm-border bg-ido-warm-bg/80 p-4 text-xs leading-relaxed text-ido-ink sm:text-sm">
             <ShieldAlert
               className="mt-0.5 h-5 w-5 shrink-0 text-ido-terracota-text"
               aria-hidden="true"

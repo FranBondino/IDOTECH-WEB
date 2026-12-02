@@ -33,9 +33,9 @@ export function Reveal({
   delay = 0,
   y,
   direction = "up",
-  distance = 32,
-  scale = 0.985,
-  duration = 0.64,
+  distance = 24,
+  scale = 0.99,
+  duration = 0.56,
   amount = 0.1,
 }: {
   children: React.ReactNode;
@@ -133,8 +133,8 @@ export function StaggerGrid({
 export function StaggerItem({
   children,
   className = "",
-  y = 26,
-  scale = 0.98,
+  y = 22,
+  scale = 0.99,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -155,7 +155,7 @@ export function StaggerItem({
           opacity: 1,
           y: 0,
           scale: 1,
-          transition: { duration: 0.56, ease: EDITORIAL_EASE },
+          transition: { duration: 0.54, ease: EDITORIAL_EASE },
         },
       }}
       className={className}
@@ -212,38 +212,6 @@ export function ScrollParallax({
   return (
     <div ref={ref} className={className}>
       <motion.div style={{ y }}>{children}</motion.div>
-    </div>
-  );
-}
-
-export function SpotlightSurface({
-  children,
-  className = "",
-  variant = "dark",
-}: {
-  children: React.ReactNode;
-  className?: string;
-  variant?: "dark" | "light";
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reduced || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    ref.current.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    ref.current.style.setProperty("--my", `${e.clientY - rect.top}px`);
-  };
-
-  return (
-    <div
-      ref={ref}
-      onMouseMove={handleMove}
-      className={`spotlight-surface ${
-        variant === "light" ? "spotlight-surface--light" : ""
-      } ${className}`}
-    >
-      {children}
     </div>
   );
 }

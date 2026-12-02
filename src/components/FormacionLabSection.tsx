@@ -19,7 +19,6 @@ import {
 import {
   AnimatedNumber,
   Reveal,
-  SpotlightSurface,
 } from "./MotionPrimitives";
 
 const PRESETS = [
@@ -74,11 +73,11 @@ export function FormacionLabSection({
         )}
 
         <div className={`${showHeader ? "mt-10" : ""} grid gap-6 lg:grid-cols-12`}>
-          {/* Left column: Visual + Program Overview */}
+          {/* Left column: Program Overview */}
           <Reveal direction="left" delay={0.06} className="lg:col-span-5">
-            <SpotlightSurface className="flex h-full flex-col justify-between rounded-[4px] border border-white/15 bg-[#12313D]/60 p-5">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/12 bg-[#12313D]/65 p-6">
               <div>
-                <div className="rounded-[3px] border border-white/15 bg-[#081920]">
+                <div className="rounded-xl border border-white/15 bg-[#081920]">
                   <div className="flex items-center justify-between border-b border-white/12 px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.1em] uppercase">
                     <span className="text-ido-terracota-claro">
                       Módulos y entregables
@@ -124,7 +123,7 @@ export function FormacionLabSection({
                   {FORMACION_SIMULATORS.map((sim) => (
                     <span
                       key={sim}
-                      className="rounded-[2px] border border-ido-bruma/30 bg-black/25 px-2.5 py-0.5 font-mono text-[11px] font-medium text-ido-bruma"
+                      className="rounded-lg border border-ido-bruma/30 bg-black/25 px-2.5 py-0.5 font-mono text-[11px] font-medium text-ido-bruma"
                     >
                       {sim}
                     </span>
@@ -136,18 +135,18 @@ export function FormacionLabSection({
                 <Link
                   href="/contacto?servicio=formacion"
                   data-service="formacion"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-[3px] bg-ido-bruma px-5 py-3 text-sm font-semibold text-ido-ink transition-colors hover:bg-white"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ido-bruma px-5 py-3 text-sm font-semibold text-ido-ink transition-colors hover:bg-white"
                 >
                   <span>Consultar Formación In-Company o 1-a-1</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
-            </SpotlightSurface>
+            </div>
           </Reveal>
 
           {/* Right column: Interactive FinOps Lab */}
           <Reveal direction="right" delay={0.14} className="lg:col-span-7">
-            <SpotlightSurface className="flex h-full flex-col justify-between rounded-[4px] border border-white/15 bg-[#12313D]/60 p-5 sm:p-6">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/12 bg-[#12313D]/65 p-6 sm:p-7">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
@@ -168,7 +167,7 @@ export function FormacionLabSection({
                     id="toggle-flow-btn"
                     onClick={() => setFlowPaused((p) => !p)}
                     aria-pressed={flowPaused}
-                    className="inline-flex items-center gap-1.5 rounded-[3px] border border-white/20 bg-black/25 px-3 py-1.5 font-mono text-xs font-medium text-ido-bruma transition-colors hover:border-white/40 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-black/25 px-3 py-1.5 font-mono text-xs font-medium text-ido-bruma transition-colors hover:border-white/40 hover:text-white"
                   >
                     {flowPaused ? (
                       <>
@@ -198,7 +197,7 @@ export function FormacionLabSection({
                         type="button"
                         aria-pressed={selected}
                         onClick={() => setPctLight(preset.pct)}
-                        className={`rounded-[2px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                           selected
                             ? "border-ido-cream bg-ido-cream text-ido-ink"
                             : "border-white/15 bg-white/5 text-ido-bruma hover:border-white/30 hover:text-white"
@@ -211,7 +210,7 @@ export function FormacionLabSection({
                 </div>
 
                 {/* Slider + Value */}
-                <div className="mt-5 rounded-[3px] border border-white/12 bg-black/25 p-4">
+                <div className="mt-5 rounded-xl border border-white/12 bg-black/25 p-4">
                   <div className="flex items-center justify-between gap-2">
                     <label
                       htmlFor="routing-slider"
@@ -254,7 +253,7 @@ export function FormacionLabSection({
                 </div>
 
                 {/* Reactive SVG Diagram */}
-                <div className="mt-4 overflow-hidden rounded-[3px] border border-white/12 bg-[#081920] p-3">
+                <div className="mt-4 overflow-hidden rounded-xl border border-white/12 bg-[#081920] p-3">
                   <svg
                     id="routing-svg"
                     viewBox="0 0 640 210"
@@ -463,7 +462,7 @@ export function FormacionLabSection({
                   className="grid grid-cols-3 gap-3"
                   aria-live="polite"
                 >
-                  <div className="rounded-[3px] border border-white/12 bg-black/25 p-3.5">
+                  <div className="rounded-xl border border-white/12 bg-black/25 p-3.5">
                     <span className="block text-[11px] text-ido-bruma">
                       Sin routing
                     </span>
@@ -471,7 +470,7 @@ export function FormacionLabSection({
                       $1.200 USD
                     </strong>
                   </div>
-                  <div className="rounded-[3px] border border-ido-bruma/35 bg-ido-steel/50 p-3.5">
+                  <div className="rounded-xl border border-ido-bruma/35 bg-ido-steel/50 p-3.5">
                     <span className="block text-[11px] text-ido-bruma">
                       Con routing
                     </span>
@@ -481,7 +480,7 @@ export function FormacionLabSection({
                       className="mt-1 block font-mono text-base font-semibold text-white sm:text-xl"
                     />
                   </div>
-                  <div className="rounded-[3px] border border-ido-terracota/45 bg-ido-terracota/15 p-3.5">
+                  <div className="rounded-xl border border-ido-terracota/45 bg-ido-terracota/15 p-3.5">
                     <span className="block text-[11px] text-ido-terracota-claro">
                       Ahorro mensual
                     </span>
@@ -493,12 +492,12 @@ export function FormacionLabSection({
                   </div>
                 </div>
 
-                <div className="space-y-2 rounded-[3px] border border-white/12 bg-black/25 p-3.5">
+                <div className="space-y-2 rounded-xl border border-white/12 bg-black/25 p-3.5">
                   <div className="flex items-center justify-between text-xs font-mono text-ido-bruma">
                     <span>Sin routing</span>
                     <span>$1.200 USD</span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-[2px] bg-white/10">
+                  <div className="h-2 w-full overflow-hidden rounded-lg bg-white/10">
                     <div className="h-full w-full bg-white/40" />
                   </div>
 
@@ -506,7 +505,7 @@ export function FormacionLabSection({
                     <span>Con estrategia IDO Tech</span>
                     <span>{formatUsd(res.total)}</span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-[2px] bg-white/10">
+                  <div className="h-2 w-full overflow-hidden rounded-lg bg-white/10">
                     <motion.div
                       animate={{ scaleX: barRatio }}
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -515,7 +514,7 @@ export function FormacionLabSection({
                   </div>
                 </div>
               </div>
-            </SpotlightSurface>
+            </div>
           </Reveal>
         </div>
       </div>

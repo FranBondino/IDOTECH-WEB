@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Bot, MessageSquareText, Sparkles } from "lucide-react";
 import { CRM_SCENARIOS } from "@/data/site-content";
-import { SpotlightSurface } from "./MotionPrimitives";
 
 export function WhatsappCalibrationLab() {
   const [scenarioId, setScenarioId] = useState<"audio" | "migracion" | "b2b">(
@@ -15,7 +14,7 @@ export function WhatsappCalibrationLab() {
     CRM_SCENARIOS.find((s) => s.id === scenarioId) ?? CRM_SCENARIOS[0];
 
   return (
-    <SpotlightSurface className="flex h-full flex-col justify-between rounded-[4px] border border-white/15 bg-[#12313D]/65 p-5 text-white shadow-ido-md">
+    <div className="flex h-full flex-col justify-between rounded-2xl border border-white/12 bg-[#12313D]/70 p-6 text-white shadow-ido-lg">
       <div>
         <div>
           <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-ido-terracota-claro uppercase">
@@ -42,7 +41,7 @@ export function WhatsappCalibrationLab() {
                 aria-selected={active}
                 aria-controls={`crm-panel-${sc.id}`}
                 onClick={() => setScenarioId(sc.id)}
-                className={`relative rounded-[2px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`relative rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
                     ? "border-ido-cream bg-ido-cream text-ido-ink"
                     : "border-white/15 bg-white/5 text-ido-bruma hover:border-white/30 hover:text-white"
@@ -66,7 +65,7 @@ export function WhatsappCalibrationLab() {
             transition={{ duration: 0.18 }}
             className="mt-4 space-y-3"
           >
-            <div className="rounded-[3px] border border-white/12 bg-black/25 p-3.5">
+            <div className="rounded-xl border border-white/12 bg-black/25 p-3.5">
               <div className="mb-1 flex items-center gap-1.5 font-mono text-[11px] font-medium text-ido-bruma">
                 <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{activeScenario.context}</span>
@@ -76,7 +75,7 @@ export function WhatsappCalibrationLab() {
               </p>
             </div>
 
-            <div className="rounded-[3px] border border-ido-terracota/45 bg-ido-terracota/12 p-3.5">
+            <div className="rounded-xl border border-ido-terracota/45 bg-ido-terracota/12 p-3.5">
               <div className="mb-1 font-mono text-[11px] font-semibold text-ido-terracota-claro">
                 Bot estándar sin calibración (fuga de lead)
               </div>
@@ -85,7 +84,7 @@ export function WhatsappCalibrationLab() {
               </p>
             </div>
 
-            <div className="rounded-[3px] border border-ido-bruma/45 bg-ido-steel/50 p-3.5">
+            <div className="rounded-xl border border-ido-bruma/45 bg-ido-steel/50 p-3.5">
               <div className="mb-1 flex items-center gap-1.5 font-mono text-[11px] font-semibold text-ido-bruma">
                 <Bot className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Respuesta calibrada · IDO Tech</span>
@@ -97,7 +96,7 @@ export function WhatsappCalibrationLab() {
                 {activeScenario.linguisticNotes.map((note) => (
                   <span
                     key={note}
-                    className="rounded-[2px] border border-ido-bruma/30 bg-black/25 px-2 py-0.5 font-mono text-[10.5px] font-medium text-ido-bruma"
+                    className="rounded-lg border border-ido-bruma/30 bg-black/25 px-2 py-0.5 font-mono text-[10.5px] font-medium text-ido-bruma"
                   >
                     {note}
                   </span>
@@ -108,13 +107,13 @@ export function WhatsappCalibrationLab() {
         </AnimatePresence>
       </div>
 
-      <div className="mt-4 flex items-center gap-2 rounded-[3px] border border-white/12 bg-[#081920] px-3.5 py-2.5 text-xs font-medium text-ido-cream">
+      <div className="mt-4 flex items-center gap-2 rounded-xl border border-white/12 bg-[#081920] px-3.5 py-2.5 text-xs font-medium text-ido-cream">
         <Sparkles
           className="h-4 w-4 shrink-0 text-ido-terracota-claro"
           aria-hidden="true"
         />
         <span>Resultado en CRM: {activeScenario.outcome}</span>
       </div>
-    </SpotlightSurface>
+    </div>
   );
 }

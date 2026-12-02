@@ -8,7 +8,7 @@ import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
 
 export function FaqList({
   items,
-  kicker = "Preguntas Frecuentes",
+  kicker = "Preguntas frecuentes",
   heading = "Alcances y criterio de trabajo",
   surface = "white",
   id = "faq",
@@ -27,38 +27,38 @@ export function FaqList({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`border-b border-ido-line py-16 sm:py-20 ${
+      className={`border-b border-ido-line/80 py-18 sm:py-22 ${
         surface === "cream" ? "bg-ido-cream" : "bg-white"
       }`}
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.14em] text-ido-steel uppercase">
-              <span className="h-1.5 w-1.5 bg-ido-steel" aria-hidden="true" />
-              <span>{kicker}</span>
+            <div className="text-xs font-semibold tracking-[0.14em] text-ido-steel uppercase">
+              {kicker}
             </div>
             <h2
               id={headingId}
-              className="mt-3 text-3xl font-semibold tracking-[-0.02em] text-ido-ink sm:text-4xl"
+              className="mt-2.5 text-3xl font-semibold tracking-[-0.02em] text-ido-ink sm:text-4xl"
             >
               {heading}
             </h2>
           </div>
         </Reveal>
 
-        <StaggerGrid
-          stagger={0.06}
-          className="mt-10 divide-y divide-ido-line border border-ido-line bg-white"
-        >
+        <StaggerGrid stagger={0.06} className="mt-10 space-y-3">
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `${id}-panel-${idx}`;
             return (
               <StaggerItem
                 key={item.question}
-                y={18}
-                className={isOpen ? "bg-ido-cream/55" : "bg-white"}
+                y={16}
+                className={`overflow-hidden rounded-xl border transition-colors ${
+                  isOpen
+                    ? "border-ido-steel/30 bg-ido-cream/55 shadow-ido-sm"
+                    : "border-ido-line/90 bg-white"
+                }`}
               >
                 <button
                   type="button"

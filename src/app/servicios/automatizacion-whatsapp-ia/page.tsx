@@ -49,7 +49,7 @@ const STACK_PILLARS = [
   {
     icon: <AudioLines className="h-5 w-5 text-ido-steel" aria-hidden="true" />,
     title: "Audios reales con Whisper",
-    body: "El 40%+ de los mensajes en LATAM llegan como nota de voz. El asistente los transcribe y responde con precisión contextual sin mandar a completar formularios.",
+    body: "Gran parte de las consultas comerciales en LATAM llegan como nota de voz. El asistente las transcribe y responde con precisión contextual sin mandar a completar formularios.",
   },
   {
     icon: <Languages className="h-5 w-5 text-ido-steel" aria-hidden="true" />,
@@ -106,7 +106,7 @@ export default function AutomatizacionWhatsappPage() {
           <div className="grid gap-px border border-ido-line bg-ido-line md:grid-cols-3">
             {STACK_PILLARS.map((pillar) => (
               <div key={pillar.title} className="h-full bg-white p-6">
-                <div className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-ido-line bg-ido-cream">
+                <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-ido-line bg-ido-cream">
                   {pillar.icon}
                 </div>
                 <h2 className="mt-4 text-lg font-semibold text-ido-ink">
@@ -121,7 +121,7 @@ export default function AutomatizacionWhatsappPage() {
         </div>
       </section>
 
-      <section className="border-b border-white/10 bg-ido-ink bg-dot-grid-dark py-16 text-white sm:py-20">
+      <section className="border-b border-white/10 bg-ido-ink py-16 text-white sm:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <Reveal className="space-y-5 lg:col-span-5">
             <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.14em] text-ido-terracota-claro uppercase">

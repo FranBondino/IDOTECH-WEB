@@ -40,10 +40,10 @@ export function PageHero({
 
   return (
     <section
-      className={`overflow-x-clip border-b py-12 sm:py-16 lg:py-20 ${
+      className={`overflow-x-clip border-b py-14 sm:py-18 lg:py-20 ${
         isDark
-          ? "border-white/12 bg-ido-ink bg-dot-grid-dark text-white"
-          : "border-ido-line bg-ido-cream bg-dot-grid text-ido-ink"
+          ? "border-white/12 bg-ido-ink text-white"
+          : "hero-daylight-mesh border-ido-line/80 text-ido-ink"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -54,7 +54,7 @@ export function PageHero({
           transition={{ duration: 0.4, delay: 0.02, ease: EDITORIAL_EASE }}
           className="mb-5"
         >
-          <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+          <ol className="flex flex-wrap items-center gap-1.5 text-xs">
             {breadcrumbs.map((crumb, idx) => {
               const isLast = idx === breadcrumbs.length - 1;
               return (
@@ -104,22 +104,18 @@ export function PageHero({
             initial={reduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.42, delay: 0.07, ease: EDITORIAL_EASE }}
-            className={`inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.14em] uppercase ${
+            className={`text-xs font-semibold tracking-[0.14em] uppercase ${
               isDark ? "text-ido-terracota-claro" : "text-ido-terracota-text"
             }`}
           >
-            <span
-              className="h-1.5 w-1.5 bg-ido-terracota"
-              aria-hidden="true"
-            />
-            <span>{kicker}</span>
+            {kicker}
           </motion.div>
 
           <motion.h1
-            initial={reduced ? false : { opacity: 0, y: 22 }}
+            initial={reduced ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.54, delay: 0.13, ease: EDITORIAL_EASE }}
-            className={`mt-4 text-3xl leading-[1.08] font-semibold tracking-[-0.028em] sm:text-5xl ${
+            transition={{ duration: 0.52, delay: 0.13, ease: EDITORIAL_EASE }}
+            className={`mt-4 text-3xl leading-[1.08] font-bold tracking-[-0.028em] sm:text-5xl ${
               isDark ? "text-white" : "text-ido-ink"
             }`}
           >
@@ -135,9 +131,9 @@ export function PageHero({
           </motion.h1>
 
           <motion.p
-            initial={reduced ? false : { opacity: 0, y: 16 }}
+            initial={reduced ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.2, ease: EDITORIAL_EASE }}
+            transition={{ duration: 0.46, delay: 0.2, ease: EDITORIAL_EASE }}
             className={`mt-4 text-base leading-relaxed sm:text-lg ${
               isDark ? "text-ido-bruma/90" : "text-ido-slate"
             }`}
@@ -147,27 +143,27 @@ export function PageHero({
 
           {actions.length > 0 && (
             <motion.div
-              initial={reduced ? false : { opacity: 0, y: 14 }}
+              initial={reduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.46, delay: 0.26, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.44, delay: 0.26, ease: EDITORIAL_EASE }}
               className="mt-7 flex flex-wrap items-center gap-3"
             >
               {actions.map((action) => {
                 const isPrimary = action.variant !== "secondary";
                 const cls = isDark
                   ? isPrimary
-                    ? "bg-ido-bruma text-ido-ink hover:bg-white"
+                    ? "bg-ido-bruma text-ido-ink hover:bg-white shadow-ido-sm"
                     : "border border-white/25 bg-transparent text-white hover:bg-white/10"
                   : isPrimary
-                    ? "bg-ido-steel text-white hover:bg-ido-steel-hover"
-                    : "border border-ido-line-strong bg-white text-ido-ink hover:border-ido-steel";
+                    ? "bg-ido-steel text-white hover:bg-ido-steel-hover shadow-ido-sm"
+                    : "border border-ido-line-strong bg-white text-ido-ink hover:border-ido-steel shadow-ido-sm";
 
                 return (
                   <Link
                     key={`${action.href}-${action.label}`}
                     href={action.href}
                     data-service={action.dataService}
-                    className={`inline-flex items-center gap-2 rounded-[3px] px-5 py-3 text-sm font-semibold transition-colors ${cls}`}
+                    className={`inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors ${cls}`}
                   >
                     <span>{action.label}</span>
                     {isPrimary && (

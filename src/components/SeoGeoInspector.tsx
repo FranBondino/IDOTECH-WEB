@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Code2, Sparkles } from "lucide-react";
 import { SEO_STACKS, type SeoStackKey } from "@/data/site-content";
-import { SpotlightSurface } from "./MotionPrimitives";
 
 const STACK_KEYS: SeoStackKey[] = ["wix", "wordpress", "custom"];
 
@@ -13,7 +12,7 @@ export function SeoGeoInspector() {
   const current = SEO_STACKS[stackKey];
 
   return (
-    <SpotlightSurface className="rounded-[4px] border border-ido-bruma/25 bg-ido-ink p-5 text-white shadow-ido-md sm:p-6">
+    <div className="rounded-2xl border border-ido-bruma/25 bg-ido-ink p-6 text-white shadow-ido-lg sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.1em] text-ido-terracota-claro uppercase">
@@ -38,7 +37,7 @@ export function SeoGeoInspector() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setStackKey(key)}
-                className={`rounded-[2px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   selected
                     ? "border-ido-cream bg-ido-cream text-ido-ink"
                     : "border-white/20 bg-white/5 text-ido-bruma hover:border-white/40 hover:text-white"
@@ -61,7 +60,7 @@ export function SeoGeoInspector() {
           className="mt-5 grid gap-4 lg:grid-cols-12"
         >
           <div className="space-y-3 lg:col-span-6">
-            <div className="rounded-[3px] border border-white/12 bg-white/5 p-4">
+            <div className="rounded-xl border border-white/12 bg-white/5 p-4">
               <div className="font-mono text-[11px] font-medium tracking-[0.1em] text-ido-bruma uppercase">
                 Plataforma: {current.platform}
               </div>
@@ -78,7 +77,7 @@ export function SeoGeoInspector() {
               </ul>
             </div>
 
-            <div className="flex items-start gap-2 rounded-[3px] border border-ido-bruma/30 bg-ido-steel/45 p-3.5 text-xs leading-relaxed text-ido-cream sm:text-[13px]">
+            <div className="flex items-start gap-2 rounded-xl border border-ido-bruma/30 bg-ido-steel/45 p-3.5 text-xs leading-relaxed text-ido-cream sm:text-[13px]">
               <Sparkles
                 className="mt-0.5 h-4 w-4 shrink-0 text-ido-terracota-claro"
                 aria-hidden="true"
@@ -88,7 +87,7 @@ export function SeoGeoInspector() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="h-full rounded-[3px] border border-white/12 bg-[#081920] p-4">
+            <div className="h-full rounded-xl border border-white/12 bg-[#081920] p-4">
               <div className="mb-2 font-mono text-[11px] font-medium text-ido-terracota-claro">
                 Schema JSON-LD sugerido
               </div>
@@ -99,6 +98,6 @@ export function SeoGeoInspector() {
           </div>
         </motion.div>
       </AnimatePresence>
-    </SpotlightSurface>
+    </div>
   );
 }

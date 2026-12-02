@@ -98,7 +98,7 @@ export default function InglesEspEquiposPage() {
 
           <div className="grid gap-6 lg:grid-cols-2">
             <Reveal>
-              <div className="flex h-full flex-col justify-between rounded-[3px] border border-ido-line bg-ido-cream/55 p-6">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-ido-line bg-ido-cream/55 p-6">
                 <div>
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-steel uppercase">
                     <span
@@ -137,7 +137,7 @@ export default function InglesEspEquiposPage() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="flex h-full flex-col justify-between rounded-[3px] border border-ido-line bg-ido-cream/55 p-6">
+              <div className="flex h-full flex-col justify-between rounded-xl border border-ido-line bg-ido-cream/55 p-6">
                 <div>
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-terracota-text uppercase">
                     <span
@@ -176,9 +176,9 @@ export default function InglesEspEquiposPage() {
           </div>
 
           <Reveal delay={0.12}>
-            <div className="mt-8 rounded-[3px] border border-ido-line bg-ido-cream p-6">
+            <div className="mt-8 rounded-xl border border-ido-line bg-ido-cream p-6">
               <div className="flex flex-wrap items-start gap-4">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-ido-line-strong bg-white text-ido-steel">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-ido-line-strong bg-white text-ido-steel">
                   <Award className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="max-w-3xl space-y-1.5">

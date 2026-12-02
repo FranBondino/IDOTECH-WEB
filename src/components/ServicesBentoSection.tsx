@@ -21,7 +21,6 @@ import {
 import {
   Reveal,
   ScrollRule,
-  SpotlightSurface,
   StaggerGrid,
   StaggerItem,
 } from "./MotionPrimitives";
@@ -69,7 +68,7 @@ export function ServicesBentoSection({
               </div>
               <Link
                 href="/servicios"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-[3px] border border-ido-line-strong bg-white px-4 py-2.5 text-sm font-semibold text-ido-steel transition-colors hover:border-ido-steel hover:bg-ido-mist/60"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-ido-line-strong bg-white px-4 py-2.5 text-sm font-semibold text-ido-steel transition-colors hover:border-ido-steel hover:bg-ido-mist/60"
               >
                 <span>Ver mapa completo</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -114,9 +113,8 @@ export function ServicesBentoSection({
                 y={34}
                 className={card.colSpanClass}
               >
-                <SpotlightSurface
-                  variant={isFeatured ? "dark" : "light"}
-                  className={`flex h-full flex-col justify-between rounded-[3px] border p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-ido-sm ${
+                <div
+                  className={`flex h-full flex-col justify-between rounded-xl border p-6 shadow-ido-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-ido-md ${
                     isFeatured
                       ? "border-ido-steel bg-ido-steel text-white"
                       : "border-ido-line bg-white text-ido-ink hover:border-ido-line-strong"
@@ -147,7 +145,7 @@ export function ServicesBentoSection({
                       </span>
 
                       <span
-                        className={`inline-flex h-8 w-8 items-center justify-center rounded-[2px] border ${
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${
                           isFeatured
                             ? "border-white/20 bg-white/10 text-ido-terracota-claro"
                             : "border-ido-line bg-ido-cream text-ido-steel"
@@ -198,7 +196,7 @@ export function ServicesBentoSection({
                       {card.tags.map((tag) => (
                         <span
                           key={tag}
-                          className={`rounded-[2px] border px-2 py-0.5 font-mono text-[11px] font-medium ${
+                          className={`rounded-lg border px-2 py-0.5 font-mono text-[11px] font-medium ${
                             isFeatured
                               ? "border-white/15 bg-black/20 text-ido-bruma"
                               : "border-ido-line bg-ido-cream text-ido-slate"
@@ -224,7 +222,7 @@ export function ServicesBentoSection({
                     <div className="flex flex-wrap items-center gap-2.5">
                       <Link
                         href={card.href}
-                        className={`inline-flex items-center gap-2 rounded-[3px] px-4 py-2.5 text-sm font-semibold transition-colors ${
+                        className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
                           isFeatured
                             ? "bg-white text-ido-ink hover:bg-ido-mist"
                             : "bg-ido-steel text-white hover:bg-ido-steel-hover"
@@ -236,7 +234,7 @@ export function ServicesBentoSection({
                       <Link
                         href={`/contacto?servicio=${card.key}`}
                         data-service={card.key}
-                        className={`inline-flex items-center rounded-[3px] border px-3.5 py-2.5 text-xs font-semibold transition-colors ${
+                        className={`inline-flex items-center rounded-lg border px-3.5 py-2.5 text-xs font-semibold transition-colors ${
                           isFeatured
                             ? "border-white/25 text-white hover:bg-white/10"
                             : "border-ido-line-strong text-ido-steel hover:border-ido-steel hover:bg-ido-mist/60"
@@ -246,17 +244,14 @@ export function ServicesBentoSection({
                       </Link>
                     </div>
                   </div>
-                </SpotlightSurface>
+                </div>
               </Reveal>
             );
           })}
 
           {/* Full-width Corporate ESP & Team Building Service Card */}
           <Reveal delay={0.16} className="lg:col-span-12">
-            <SpotlightSurface
-              variant="light"
-              className="rounded-[3px] border border-ido-line-strong bg-white p-6 sm:p-7"
-            >
+            <div className="rounded-xl border border-ido-line-strong bg-white p-6 shadow-ido-sm sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ido-line pb-5">
                 <div className="max-w-3xl">
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-terracota-text uppercase">
@@ -274,7 +269,7 @@ export function ServicesBentoSection({
                   </p>
                 </div>
 
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-ido-line bg-ido-cream text-ido-steel">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-ido-line bg-ido-cream text-ido-steel">
                   <Users className="h-5 w-5" aria-hidden="true" />
                 </span>
               </div>
@@ -299,7 +294,7 @@ export function ServicesBentoSection({
                 <div className="flex flex-wrap items-center gap-2.5">
                   <Link
                     href={ESP_CORPORATE_SERVICE.href}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-[3px] bg-ido-steel px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ido-steel-hover"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-ido-steel px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ido-steel-hover"
                   >
                     <span>{ESP_CORPORATE_SERVICE.cta}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -307,13 +302,13 @@ export function ServicesBentoSection({
                   <Link
                     href={`/contacto?servicio=${ESP_CORPORATE_SERVICE.key}`}
                     data-service={ESP_CORPORATE_SERVICE.key}
-                    className="inline-flex shrink-0 items-center rounded-[3px] border border-ido-line-strong bg-white px-4 py-3 text-xs font-semibold text-ido-steel transition-colors hover:border-ido-steel hover:bg-ido-mist/60"
+                    className="inline-flex shrink-0 items-center rounded-lg border border-ido-line-strong bg-white px-4 py-3 text-xs font-semibold text-ido-steel transition-colors hover:border-ido-steel hover:bg-ido-mist/60"
                   >
                     Consultar
                   </Link>
                 </div>
               </div>
-            </SpotlightSurface>
+            </div>
           </Reveal>
         </div>
       </div>

@@ -429,7 +429,7 @@ export const FORMACION_MODULES: FormacionModule[] = [
 export interface TeamFounder {
   name: string;
   role: string;
-  photoLabel: string;
+  initials: string;
   bullets: string[];
   primaryLink: { label: string; href: string };
   whatsapp: { label: string; href: string };
@@ -439,7 +439,7 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
   {
     name: "Ing. Francisco Bondino",
     role: "Dirección Técnica SEO/GEO, Software & IA · Líder Formación IT & IA",
-    photoLabel: "MARCO RETRATO · 1:1",
+    initials: "FB",
     bullets: [
       "Ingeniero en Sistemas Informáticos (UAI, Rosario). Idiomas: ES nativo · EN C2 · JP JLPT N3. Creador del sistema de captación WhatsApp 24/7 + CRM en IGA Red Internacional para LATAM.",
       "Líder en área de Sistemas y Automatización en Clave Consultora; especialista en saneamiento SEO/GEO, analítica (GA4, GTM, Ads, LinkedIn), Node.js, TypeScript, NestJS, Python, SQL, AWS e IA aplicada.",
@@ -457,7 +457,7 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
   {
     name: "Lic. Jorgelina Vernuccio",
     role: "Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de Propuesta de Valor · Transformación de Grupos en Equipos Productivos (Team Building y Dinámicas Psicosociales)",
-    photoLabel: "MARCO RETRATO · 1:1",
+    initials: "JV",
     bullets: [
       "Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado y Diplomaturas en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro) y Marketing Aplicado a la Salud (UADE).",
       "Ex Gerente de Comunicación en Zellart (+20% de conversión comercial medible en CRM), Prof. Titular de Sociolingüística y formadora corporativa.",
@@ -584,7 +584,7 @@ export const JSON_LD_GRAPH = {
       url: "https://idotech.ar",
       slogan: "Sistemas que posicionan. Lenguaje que convierte.",
       description:
-        "Consultora B2B en Rosario, Santa Fe, Argentina que une ingeniería de software y lingüística aplicada para impulsar visibilidad, confiabilidad, ventas y rentabilidad mediante SEO/GEO sin migraciones, automatizaciones WhatsApp/CRM, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
+        "IDO Tech (Ingeniería de Oportunidades): consultora B2B en Rosario, Santa Fe, Argentina que une ingeniería de software y lingüística aplicada para detectar, capturar y convertir oportunidades mediante SEO/GEO sin migraciones, automatizaciones WhatsApp/CRM, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
       email: "franbondino@gmail.com",
       telephone: "+54 9 341 559-6906",
       address: {
