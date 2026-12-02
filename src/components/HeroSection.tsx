@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDownRight, ArrowRight, ShieldCheck } from "lucide-react";
-import { LiveConsole } from "./LiveConsole";
+import { HeroStoryStage } from "./HeroStoryStage";
 import { EDITORIAL_EASE, useIntroReady } from "./MotionPrimitives";
 
 const HERO_KPIS = [
@@ -22,9 +22,9 @@ export function HeroSection() {
   return (
     <section
       id="inicio"
-      className="relative overflow-x-clip border-b border-ido-line bg-ido-cream bg-dot-grid py-14 sm:py-20 lg:py-24"
+      className="relative overflow-x-clip border-b border-ido-line bg-ido-cream bg-dot-grid"
     >
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-18 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
         <div className="lg:col-span-6">
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 14 }}
@@ -66,14 +66,11 @@ export function HeroSection() {
             initial={reduced ? false : { opacity: 0, y: 18 }}
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ duration: 0.5, delay: 0.18, ease: EDITORIAL_EASE }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-ido-slate sm:text-lg"
+            className="mt-6 max-w-lg text-base leading-relaxed text-ido-slate sm:text-lg"
           >
-            Unimos ingeniería de software, SEO/GEO, automatización en WhatsApp e
-            IA con sociolingüística aplicada para multiplicar{" "}
-            <strong className="font-semibold text-ido-ink">
-              visibilidad, confiabilidad, ventas y rentabilidad
-            </strong>{" "}
-            sin prometer atajos artificiales.
+            Unimos ingeniería SEO/GEO y automatización WhatsApp con
+            sociolingüística aplicada para multiplicar visibilidad, clientes y
+            rentabilidad.
           </motion.p>
 
           <motion.div
@@ -81,7 +78,7 @@ export function HeroSection() {
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             transition={{ duration: 0.48, delay: 0.24, ease: EDITORIAL_EASE }}
           >
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/contacto?servicio=diagnostico"
                 data-service="diagnostico"
@@ -99,7 +96,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            <div className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-ido-slate">
+            <div className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-ido-slate">
               <ShieldCheck
                 className="h-4 w-4 text-ido-steel"
                 aria-hidden="true"
@@ -110,43 +107,46 @@ export function HeroSection() {
               </span>
             </div>
           </motion.div>
-
-          <div className="mt-8 grid grid-cols-2 gap-px border border-ido-line bg-ido-line sm:grid-cols-4">
-            {HERO_KPIS.map((kpi, idx) => (
-              <motion.div
-                key={kpi.value}
-                initial={reduced ? false : { opacity: 0, y: 18 }}
-                animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-                transition={{
-                  duration: 0.46,
-                  delay: 0.3 + idx * 0.07,
-                  ease: EDITORIAL_EASE,
-                }}
-                className="bg-white p-3.5"
-              >
-                <strong className="block font-mono text-sm font-semibold text-ido-ink">
-                  {kpi.value}
-                </strong>
-                <span className="mt-1 block text-[11px] leading-snug text-ido-slate">
-                  {kpi.label}
-                </span>
-              </motion.div>
-            ))}
-          </div>
         </div>
 
         <motion.div
-          initial={reduced ? false : { opacity: 0, x: 26, y: 16 }}
+          initial={reduced ? false : { opacity: 0, x: 24, y: 16 }}
           animate={
             ready
               ? { opacity: 1, x: 0, y: 0 }
-              : { opacity: 0, x: 26, y: 16 }
+              : { opacity: 0, x: 24, y: 16 }
           }
-          transition={{ duration: 0.62, delay: 0.18, ease: EDITORIAL_EASE }}
+          transition={{ duration: 0.62, delay: 0.16, ease: EDITORIAL_EASE }}
           className="lg:col-span-6"
         >
-          <LiveConsole />
+          <HeroStoryStage />
         </motion.div>
+      </div>
+
+      {/* Full-Width 4-KPI Hairline Strip Below Hero */}
+      <div className="border-t border-ido-line bg-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-ido-line sm:grid-cols-4 sm:divide-y-0">
+          {HERO_KPIS.map((kpi, idx) => (
+            <motion.div
+              key={kpi.value}
+              initial={reduced ? false : { opacity: 0, y: 16 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{
+                duration: 0.45,
+                delay: 0.28 + idx * 0.06,
+                ease: EDITORIAL_EASE,
+              }}
+              className="px-4 py-4 sm:px-6"
+            >
+              <strong className="block font-mono text-sm font-semibold text-ido-ink">
+                {kpi.value}
+              </strong>
+              <span className="mt-0.5 block text-xs leading-snug text-ido-slate">
+                {kpi.label}
+              </span>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
