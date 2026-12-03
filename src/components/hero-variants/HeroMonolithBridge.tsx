@@ -46,7 +46,7 @@ const BRIDGE_SCENARIOS: BridgeScenario[] = [
     languageEyebrow: "MENSAJE CLARO QUE CONVIERTE",
     languageBody:
       "Alineamos la propuesta de tu empresa con las búsquedas reales de tus clientes para que Google, ChatGPT, Gemini y Perplexity entiendan exactamente qué hacés y por qué elegirte.",
-    outcomeTitle: "Criterio técnico honesto · Diagnóstico inicial en 3–5 días",
+    outcomeTitle: "Criterio técnico honesto · Diagnóstico en menos de una semana",
     impactLine:
       "Más visibilidad orgánica, confiabilidad y consultas calificadas para tu negocio.",
   },
@@ -185,19 +185,31 @@ export function HeroMonolithBridge() {
           </div>
 
           <div className="flex flex-col items-start gap-6 lg:col-span-5">
-            <p className="text-[15px] leading-relaxed text-ido-bruma/95 sm:text-[17px]">
-              Posicionamiento SEO en Google y en ChatGPT/IA (GEO), automatización
-              de WhatsApp con IA que entiende audios, desarrollo web y software a
-              medida, inglés corporativo y capacitación IT/IA para generar más
-              visibilidad, confiabilidad, clientes, ventas y rentabilidad.
-            </p>
+            <ul className="space-y-2 text-[14px] leading-snug text-ido-bruma/95 sm:text-[15px]">
+              {[
+                "Posicionamiento SEO en Google y en ChatGPT/IA (GEO), automatización de WhatsApp con IA con desarrollo de comunicación efectiva que generan visibilidad, confiabilidad, clientes, ventas y rentabilidad.",
+                "Desarrollo web y software a medida.",
+                "Mentorías y capacitación en IT/IA.",
+                "Mentorías y capacitaciones en Comunicación con Impacto y Liderazgo Colaborativo.",
+                "Team Building para transformar grupos en equipos, Focus Group y dinámicas grupales.",
+                "Inglés con Fines Específicos (ESP).",
+              ].map((bullet) => (
+                <li key={bullet} className="flex items-start gap-2.5">
+                  <span
+                    className="mt-2 h-1.5 w-1.5 shrink-0 bg-ido-terracota"
+                    aria-hidden="true"
+                  />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
             <div className="flex w-full flex-col items-stretch gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <Link
                 href="/contacto?servicio=diagnostico"
                 data-service="diagnostico"
                 className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#E4E2DD] px-6 py-3.5 text-sm font-semibold text-ido-ink transition-colors hover:bg-white sm:w-auto"
               >
-                <span>Solicitar diagnóstico (3–5 días)</span>
+                <span>Diagnóstico en menos de una semana</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a

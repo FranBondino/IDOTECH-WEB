@@ -33,7 +33,7 @@ const SCHEMA = buildAboutPageSchema([
 const WORK_PRINCIPLES = [
   {
     title: "Evidencia antes de presupuestar",
-    body: "Auditamos indexación, píxeles, citación en IA y conversaciones reales en 3–5 días antes de proponer desarrollos complejos.",
+    body: "Auditamos indexación, píxeles, citación en IA y conversaciones reales en menos de una semana antes de proponer desarrollos complejos.",
   },
   {
     title: "Trato directo con socios fundadores",
@@ -64,7 +64,7 @@ export default function NosotrosPage() {
         subtitle="Trabajamos de forma directa con empresas de Rosario, Argentina y Latinoamérica para alinear visibilidad en buscadores e IA, atención comercial en WhatsApp y rentabilidad."
         actions={[
           {
-            label: "Solicitar Diagnóstico (3–5 días)",
+            label: "Diagnóstico en menos de una semana",
             href: "/contacto?servicio=diagnostico",
             dataService: "diagnostico",
           },

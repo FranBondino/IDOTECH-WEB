@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { InstagramMark } from "./InstagramMark";
 import { TEAM_FOUNDERS } from "@/data/site-content";
 import { Reveal } from "./MotionPrimitives";
 
@@ -142,6 +143,18 @@ export function AboutTeamSection({
                     <span>{founder.primaryLink.label}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
+                  {founder.secondaryLink && (
+                    <a
+                      href={founder.secondaryLink.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-ido-ink underline decoration-ido-ink/25 underline-offset-4 transition-colors hover:text-ido-steel hover:decoration-ido-steel"
+                    >
+                      <InstagramMark className="h-3.5 w-3.5 text-ido-terracota-text" />
+                      <span>{founder.secondaryLink.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                   <Link
                     href="/contacto"
                     className="inline-flex items-center gap-1.5 text-ido-steel underline decoration-ido-steel/25 underline-offset-4 transition-colors hover:text-ido-ink hover:decoration-ido-ink"

@@ -44,7 +44,7 @@ export function Footer() {
                   href="/servicios/seo-geo"
                   className="transition-colors hover:text-white"
                 >
-                  Diagnóstico (3–5 días) &amp; Posicionamiento SEO / GEO
+                  Diagnóstico (&lt; 1 semana) &amp; Posicionamiento SEO / GEO
                 </Link>
               </li>
               <li>

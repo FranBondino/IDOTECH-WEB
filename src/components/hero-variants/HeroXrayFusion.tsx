@@ -122,7 +122,7 @@ export function HeroXrayFusion() {
                 data-service="diagnostico"
                 className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-ido-ink px-6 py-3.5 text-sm font-semibold text-white shadow-ido-md transition-colors hover:bg-ido-steel"
               >
-                <span>Solicitar diagnóstico (3–5 días)</span>
+                <span>Diagnóstico en menos de una semana</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
@@ -223,7 +223,7 @@ export function HeroXrayFusion() {
                     <p className="text-[13.5px] leading-relaxed text-ido-ink sm:text-[15px]">
                       “Escuché tu audio: primero auditamos si podemos optimizar
                       tu web actual o si conviene migrar. Empezamos con un
-                      diagnóstico con evidencia en 3–5 días.”
+                      diagnóstico con evidencia en menos de una semana.”
                     </p>
                   </div>
 
@@ -273,7 +273,7 @@ export function HeroXrayFusion() {
                     +20% CRM · Zellart
                   </div>
                   <span className="font-mono text-[11px] text-ido-slate">
-                    Atención 24/7 · Diagnóstico 3–5 días
+                    Atención 24/7 · Diagnóstico &lt; 1 semana
                   </span>
                 </div>
               </div>
@@ -356,7 +356,7 @@ export function HeroXrayFusion() {
                     index_status: 200 OK
                   </span>
                   <span className="text-ido-terracota-claro">
-                    Diagnóstico: 3–5 días
+                    Diagnóstico: &lt; 1 semana
                   </span>
                 </div>
               </div>

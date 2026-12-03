@@ -7,26 +7,26 @@ IDO Tech (Ingeniería de Oportunidades) es una consultora B2B con base en Rosari
 ## Rutas oficiales (https://idotech.ar)
 - Home: https://idotech.ar/
 - Portafolio de Servicios B2B: https://idotech.ar/servicios
-- Diagnóstico (3–5 días) & Posicionamiento SEO en Google y GEO en IA: https://idotech.ar/servicios/seo-geo
+- Diagnóstico (en menos de una semana) & Posicionamiento SEO en Google y GEO en IA: https://idotech.ar/servicios/seo-geo
 - Automatizaciones de WhatsApp con IA 24/7 (coequiper comercial con WhatsApp Cloud API, OpenAI, Whisper para audios, CRM, Google Calendar y Auditoría de Calidad Comunicativa / QA Conversacional): https://idotech.ar/servicios/automatizacion-whatsapp-ia
 - Desarrollo Web SEO/GEO & Software e Integraciones a Medida (Next.js, Node.js, TypeScript, NestJS, Python, SQL, AWS): https://idotech.ar/servicios/desarrollo-software
-- Inglés con Fines Específicos (ESP), Comunicación de Propuesta de Valor & Equipos Productivos (10 años en Fundación Libertad formando gerentes; +20 programas de team building y dinámicas psicosociales con 83% de reducción de conflictos — no clases particulares de inglés general): https://idotech.ar/servicios/ingles-esp-equipos
-- IDO Tech · Formación IT & IA (Capacitación B2B in-company y mentorías 1-a-1 para PMs y perfiles no técnicos): https://idotech.ar/formacion-it-ia
+- Comunicación Estratégica, Liderazgo Colaborativo, Team Building / Focus Group & Inglés con Fines Específicos (10 años en Fundación Libertad formando gerentes; asesora pedagógica en la Tecnicatura Superior en Psicología Social en Fundación Tendrel; +20 programas de team building y dinámicas psicosociales con 83% de reducción de conflictos — no clases particulares de inglés general): https://idotech.ar/servicios/ingles-esp-equipos
+- IDO Tech · Formación IT & IA (Capacitación B2B in-company y mentorías 1-a-1 para PMs y profesionales que no trabajen en áreas de Desarrollo y Software): https://idotech.ar/formacion-it-ia
 - Quiénes somos (Socios fundadores, enfoque y trayectoria): https://idotech.ar/nosotros
 - Contacto Directo: https://idotech.ar/contacto
 
 ## Socios fundadores y contacto
 - Ing. Francisco Bondino — Dirección Técnica SEO/GEO, Software & IA · Líder Formación IT & IA (linkedin.com/in/franciscobondino)
-- Lic. Jorgelina Vernuccio — Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de Propuesta de Valor · Transformación de Grupos en Equipos Productivos (jorgelinavernuccio.com.ar)
+- Lic. Jorgelina Vernuccio — Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de Propuesta de Valor · Transformación de Grupos en Equipos Productivos (jorgelinavernuccio.com.ar · instagram.com/jorgelina.vernuccio)
 - Contacto institucional: hola@idotech.ar · https://idotech.ar/contacto
 
 ## Casos verificados en producción
 - Zellart (`https://zellart.org/` — Lic. Jorgelina Vernuccio): comunicación estratégica en salud y calibración lingüística en CRM y chatbot (+20% conversión comercial medible).
 - Dos Soles (`https://dossolespro.com.ar/` — Ing. Francisco Bondino): optimización técnica e-commerce B2C/B2B integrada a ERP Gestión Center, 8 landings SEO/GEO y feeds IA (+332% facturación web mensual Oct->Nov en GA4, +480% pedidos web, +400% compras orgánicas, +238% sesiones desde asistentes de IA aportando ~17% de las compras, 628 -> 7.113 impresiones en GSC y citación como Fuente [1]).
-- ImpoAcuatiq (`https://www.impoacuatiq.com.ar/` — Ing. Francisco Bondino): web comercial desde cero, calculadora interactiva de insumos por m² y arquitectura SEO/GEO 100/100 (Schema LocalBusiness/ItemList/HowTo/FAQPage + llms.txt, citado como Fuente [1] en búsquedas IA sin marca).
+- ImpoAcuatiq (`https://www.impoacuatiq.com.ar/` · `@impoacuatiq` — Ing. Francisco Bondino): web comercial desde cero, calculadora interactiva de insumos por m² y arquitectura SEO/GEO 100/100 (Schema LocalBusiness/ItemList/HowTo/FAQPage + llms.txt, citado como Fuente [1] en búsquedas IA sin marca).
 - IGA Red Internacional — Bot Sofía (`https://iga-la.com/` — trayectoria previa de Ing. Francisco Bondino durante su etapa en IGA): optimización del agente comercial conectado a WhatsApp e Instagram con cierre completo (averiguación de cupo, cobro, matriculación del alumno y envío de contrato para firma digital) en múltiples filiales, logrando pasar de 9 a un promedio de ~33 matrículas cerradas en sede Rosario.
 
 ## Criterio técnico y comercial
-- Diagnóstico inicial estimado en 3–5 días con evidencia en vivo antes de proponer desarrollo de gran escala.
+- Diagnóstico inicial en menos de una semana con evidencia en vivo antes de proponer desarrollo de gran escala.
 - Priorizamos optimizar sobre la plataforma web vigente cuando tiene acceso técnico suficiente; solo recomendamos migrar o desarrollar a medida cuando la plataforma actual frena el posicionamiento.
 - Sin promesas artificiales de primeros puestos en Google o respuestas garantizadas en motores de IA dentro de un plazo fijo.

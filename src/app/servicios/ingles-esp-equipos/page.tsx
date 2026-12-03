@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
-import { Check, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Check, ShieldCheck } from "lucide-react";
+import { InstagramMark } from "@/components/InstagramMark";
 import { ESP_EQUIPOS_FAQS } from "@/data/site-content";
 import { buildServicePageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
@@ -12,14 +13,14 @@ const PAGE_URL = "https://idotech.ar/servicios/ingles-esp-equipos";
 
 export const metadata: Metadata = {
   title:
-    "Inglés con Fines Específicos (ESP), Propuesta de Valor & Equipos Productivos | IDO Tech",
+    "Comunicación Estratégica, Liderazgo Colaborativo, Equipos Productivos & Inglés ESP | IDO Tech",
   description:
-    "No son clases particulares de inglés general. Entrenamos a gerentes, supervisores y mandos medios en presentaciones para comunicar la propuesta de valor y transformamos grupos en equipos productivos mediante team building y dinámicas psicosociales.",
+    "Mentorías y capacitaciones en Comunicación con Impacto y Liderazgo Colaborativo, Team Building / Focus Group, dinámicas psicosociales e Inglés con Fines Específicos (no son clases particulares de inglés general).",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Inglés ESP & Transformación en Equipos Productivos | IDO Tech",
+    title: "Equipos Productivos, Liderazgo & Inglés ESP | IDO Tech",
     description:
-      "Entrenamiento corporativo de presentaciones de propuesta de valor en inglés y dinámicas psicosociales para equipos B2B.",
+      "Comunicación estratégica, liderazgo colaborativo, dinámicas psicosociales e Inglés con Fines Específicos para empresas y mandos B2B.",
     url: PAGE_URL,
   },
 };
@@ -44,16 +45,16 @@ const SCHEMA = buildServicePageSchema({
 
 const ESP_BULLETS = [
   "Entrenamiento focalizado para gerentes, supervisores y mandos medios (nunca clases particulares de inglés general).",
-  "Respaldado por 10 años dictando Inglés de Negocios para gerentes en Fundación Libertad (2010–2020) e inglés técnico en Inst. Sup. N° 4073.",
+  "Respaldado por 10 años dictando Inglés de Negocios para gerentes en Fundación Libertad e inglés técnico en Inst. Sup. N° 4073.",
   "Práctica directa sobre presentaciones ejecutivas para comunicar con claridad la propuesta de valor del negocio.",
   "Adaptación a necesidades comunicacionales a definir: reuniones con clientes del exterior, demos técnicas, negociación y reportes.",
 ];
 
 const TEAM_BULLETS = [
-  "Transformación de grupos de trabajo en equipos productivos mediante team building y dinámicas psicosociales.",
+  "Mentorías y capacitaciones en Comunicación con Impacto, Liderazgo Colaborativo y defensa de la propuesta de valor.",
+  "Transformación de grupos de trabajo en equipos productivos mediante team building, focus group y dinámicas psicosociales.",
   "Más de 20 programas e intervenciones en clima laboral, salario emocional, prevención del estrés y liderazgo colaborativo, con 83% de reducción de conflictos en equipos.",
-  "Alineación de roles, escucha activa y protocolos de respuesta entre áreas comerciales, técnicas y operativas.",
-  "Mejora directa en confiabilidad frente al cliente, cohesión interna y sostenibilidad de las ventas.",
+  "Alineación de roles, escucha activa y protocolos de comunicación entre áreas comerciales, técnicas y operativas.",
 ];
 
 export default function InglesEspEquiposPage() {
@@ -68,12 +69,12 @@ export default function InglesEspEquiposPage() {
         breadcrumbs={[
           { label: "Inicio", href: "/" },
           { label: "Servicios", href: "/servicios" },
-          { label: "Inglés ESP & Equipos Productivos" },
+          { label: "Equipos & Inglés ESP" },
         ]}
-        kicker="Servicio Corporativo · No son clases particulares"
-        title="Inglés con Fines Específicos (ESP),"
-        accentTitle="Propuesta de Valor & Equipos Productivos"
-        subtitle="Entrenamos a gerentes, supervisores y mandos medios para presentar con solidez la propuesta de valor de su negocio y transformamos grupos en equipos productivos."
+        kicker="Comunicación Estratégica, Liderazgo & Inglés Corporativo"
+        title="Comunicación con Impacto,"
+        accentTitle="Liderazgo Colaborativo & Inglés ESP"
+        subtitle="Mentorías y capacitaciones para gerentes, supervisores y mandos medios: transformamos grupos en equipos productivos mediante team building, focus group y dinámicas psicosociales, y entrenamos presentaciones ejecutivas en Inglés con Fines Específicos."
         actions={[
           {
             label: "Consultar Programa ESP & Equipos",
@@ -107,7 +108,7 @@ export default function InglesEspEquiposPage() {
                       className="h-1.5 w-1.5 bg-ido-steel"
                       aria-hidden="true"
                     />
-                    <span>Pilar 1 · Comunicación Ejecutiva (ESP)</span>
+                    <span>Servicio 06 · Inglés con Fines Específicos (ESP)</span>
                   </div>
                   <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-ido-ink">
                     Presentaciones de Propuesta de Valor &amp; Necesidades a Definir
@@ -139,22 +140,25 @@ export default function InglesEspEquiposPage() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="flex h-full flex-col justify-between rounded-xl border border-ido-line bg-ido-cream/55 p-6">
+              <div
+                id="equipos"
+                className="flex h-full flex-col justify-between rounded-xl border border-ido-line bg-ido-cream/55 p-6"
+              >
                 <div>
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-terracota-text uppercase">
                     <span
                       className="h-1.5 w-1.5 bg-ido-terracota"
                       aria-hidden="true"
                     />
-                    <span>Pilar 2 · Equipos Productivos</span>
+                    <span>Servicio 05 · Comunicación, Liderazgo &amp; Equipos</span>
                   </div>
                   <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-ido-ink">
-                    Team Building &amp; Dinámicas Psicosociales
+                    Comunicación Estratégica, Liderazgo Colaborativo &amp; Equipos Productivos
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-ido-slate">
-                    Alineamos grupos que hoy trabajan en silos para convertirlos
-                    en equipos coordinados, con comunicación interna clara y
-                    orientada a resultados.
+                    Mentorías y capacitaciones en Comunicación con Impacto,
+                    Liderazgo Colaborativo, focus group y dinámicas
+                    psicosociales para convertir grupos en equipos alineados.
                   </p>
                   <ul className="mt-4 space-y-2.5 text-sm text-ido-ink">
                     {TEAM_BULLETS.map((b) => (
@@ -201,23 +205,36 @@ export default function InglesEspEquiposPage() {
                   <p className="text-sm leading-relaxed text-ido-slate">
                     16 años de trayectoria académica y corporativa
                     (2010–presente). Lic. en Lengua Inglesa (UNL), Profesora
-                    Nacional en Inglés (San Bartolomé), Operadora Psicosocial
-                    (Inst. N° 1 del Chaco · Fundación Tendrel), Posgrado en
-                    Educación (UCA), Liderazgo y Negociación (UTN), Técnicas
-                    Cognitivas (Univ. Favaloro), Diplomatura en Terapia Centrada
-                    en la Compasión (IPPC) y Marketing Aplicado a la Salud
-                    (UADE).{" "}
+                    Nacional en Inglés (San Bartolomé), Operadora Psicosocial,
+                    Posgrado en Educación (UCA), Liderazgo y Negociación (UTN),
+                    Técnicas Cognitivas (Univ. Favaloro), Diplomatura en Terapia
+                    Centrada en la Compasión (IPPC) y Marketing Aplicado a la
+                    Salud (UADE).{" "}
                     <strong>
                       Responsable de Comunicación y Gestión en Zellart (+20%
                       conversión comercial medible en CRM)
                     </strong>
-                    , 10 años como Prof. Titular de Inglés de Negocios para
-                    gerentes en Fundación Libertad y Prof. Titular de
+                    . Trabajó 10 años como profesora titular de Inglés de
+                    Negocios para gerentes en Fundación Libertad, es asesora
+                    pedagógica en la Tecnicatura Superior en Psicología Social
+                    dictada en Fundación Tendrel y Prof. Titular de
                     Sociolingüística e Inglés Técnico (Inst. Sup. N° 4073).
                   </p>
+                  <div className="pt-1">
+                    <a
+                      href="https://www.instagram.com/jorgelina.vernuccio/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-ido-ink/15 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-ido-ink transition-colors hover:border-ido-terracota-text hover:text-ido-terracota-text"
+                    >
+                      <InstagramMark className="h-3.5 w-3.5 text-ido-terracota-text" />
+                      <span>@jorgelina.vernuccio</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+                <div className="grid gap-4 sm:grid-cols-3 lg:col-span-6">
                   <figure className="space-y-1.5">
                     <div className="aspect-[4/3] overflow-hidden rounded-xl border border-ido-ink/12 bg-[#DDDAD6]">
                       <img
@@ -246,7 +263,23 @@ export default function InglesEspEquiposPage() {
                       />
                     </div>
                     <figcaption className="font-mono text-[10.5px] text-ido-slate">
-                      Inglés ESP &amp; Psicología Social aplicada
+                      Inglés ESP &amp; Psicología Social
+                    </figcaption>
+                  </figure>
+
+                  <figure className="space-y-1.5">
+                    <div className="aspect-[4/3] overflow-hidden rounded-xl border border-ido-ink/12 bg-[#DDDAD6]">
+                      <img
+                        src="/images/team/jorgelina-taller-equipos.jpg"
+                        alt="Lic. Jorgelina Vernuccio dictando capacitación corporativa y dinámicas de equipo"
+                        width={1000}
+                        height={750}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-[50%_22%]"
+                      />
+                    </div>
+                    <figcaption className="font-mono text-[10.5px] text-ido-slate">
+                      Talleres, focus group &amp; liderazgo
                     </figcaption>
                   </figure>
                 </div>

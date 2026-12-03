@@ -66,6 +66,8 @@ export interface EngineeringCase {
   brand: string;
   domain: string;
   liveUrl: string;
+  instagramUrl?: string;
+  instagramHandle?: string;
   title: string;
   sectorLocation: string;
   lead: string;
@@ -329,6 +331,8 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
     brand: "ImpoAcuatiq",
     domain: "impoacuatiq.com.ar",
     liveUrl: "https://www.impoacuatiq.com.ar/",
+    instagramUrl: "https://www.instagram.com/impoacuatiq/",
+    instagramHandle: "@impoacuatiq",
     title:
       "ImpoAcuatiq — Web Comercial desde Cero, Calculadora Interactiva & SEO/GEO 100/100",
     sectorLocation:

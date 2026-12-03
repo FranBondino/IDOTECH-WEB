@@ -46,8 +46,8 @@ export default function HomePage() {
       <CtaBanner
         kicker="Primer paso · Diagnóstico inicial"
         title="Empecemos detectando las oportunidades reales de tu negocio"
-        description="Hablá directamente con los socios fundadores desde Rosario, Santa Fe hacia toda Argentina y Latinoamérica. Diagnóstico inicial en 3–5 días."
-        primaryLabel="Solicitar diagnóstico (3–5 días)"
+        description="Hablá directamente con los socios fundadores desde Rosario, Santa Fe hacia toda Argentina y Latinoamérica. Diagnóstico inicial en menos de una semana."
+        primaryLabel="Diagnóstico en menos de una semana"
         service="diagnostico"
       />
     </>

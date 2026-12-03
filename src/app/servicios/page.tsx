@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title:
     "Servicios B2B — SEO Google, GEO en IA, WhatsApp IA, Software & Inglés ESP | IDO Tech",
   description:
-    "Servicios B2B desde Rosario, Santa Fe: Diagnóstico con evidencia (3–5 días), Posicionamiento SEO en Google y GEO en IA, Automatizaciones WhatsApp 24/7, Desarrollo Web & Software a medida, Inglés Corporativo y Formación IT & IA.",
+    "Servicios B2B desde Rosario, Santa Fe: Diagnóstico con evidencia en menos de una semana, Posicionamiento SEO en Google y GEO en IA, Automatizaciones WhatsApp 24/7, Desarrollo Web & Software a medida, Comunicación, Liderazgo, Inglés Corporativo y Formación IT & IA.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Servicios B2B orientados a visibilidad, clientes y rentabilidad | IDO Tech",
@@ -56,7 +56,7 @@ const SCHEMA = buildServicesHubSchema(
 
 const METHODOLOGY_STEPS = [
   {
-    step: "Paso 01 · 3–5 días",
+    step: "Paso 01 · Menos de una semana",
     title: "Diagnóstico con evidencia verificable",
     desc: "Auditamos indexación, píxeles (GA4, GTM, Ads, LinkedIn) y presencia real en Google, ChatGPT, Gemini y Perplexity antes de cotizar desarrollo.",
   },
@@ -88,10 +88,10 @@ export default function ServiciosHubPage() {
         kicker="Portafolio B2B · Modelo Land & Expand"
         title="Servicios que aumentan"
         accentTitle="visibilidad, confiabilidad, ventas y rentabilidad"
-        subtitle="Empezamos por evidencia verificable en 3–5 días y optimizamos tu web actual siempre que sea técnicamente viable (o desarrollamos a medida si la plataforma lo impide)."
+        subtitle="Empezamos por evidencia verificable en menos de una semana y optimizamos tu web actual siempre que sea técnicamente viable (o desarrollamos a medida si la plataforma lo impide)."
         actions={[
           {
-            label: "Solicitar diagnóstico (3–5 días)",
+            label: "Diagnóstico en menos de una semana",
             href: "/contacto?servicio=diagnostico",
             dataService: "diagnostico",
           },
@@ -162,7 +162,7 @@ export default function ServiciosHubPage() {
 
       <CtaBanner
         title="¿No sabés por qué escalón empezar?"
-        description="En 3–5 días auditamos tus canales actuales y te entregamos una hoja de ruta concreta antes de comprometer presupuesto en desarrollo o campañas."
+        description="En menos de una semana auditamos tus canales actuales y te entregamos una hoja de ruta concreta antes de comprometer presupuesto en desarrollo o campañas."
         primaryLabel="Pedir Diagnóstico Escalón 01"
         service="diagnostico"
       />

@@ -291,10 +291,10 @@ export const SERVICES_BENTO: BentoServiceCard[] = [
   {
     key: "diagnostico",
     href: "/servicios/seo-geo#diagnostico",
-    badge: "01 · Entrada (3–5 días)",
+    badge: "01 · Entrada (< 1 semana)",
     warmBadge: true,
     colSpanClass: "lg:col-span-5",
-    title: "Diagnóstico SEO, GEO y Viabilidad Técnica",
+    title: "Diagnóstico en menos de una semana",
     summary:
       "Auditoría en vivo antes de cotizar desarrollos grandes para detectar dónde perdés clientes y si tu plataforma actual permite optimizar SEO/GEO.",
     bullets: [
@@ -302,7 +302,7 @@ export const SERVICES_BENTO: BentoServiceCard[] = [
       "Pruebas reales de citación en Google, ChatGPT, Gemini y Perplexity.",
       "Evaluación honesta: optimización directa vs. necesidad real de desarrollo o migración.",
     ],
-    tags: ["3–5 días", "SEO/GEO", "GA4 & GTM", "Evidencia real"],
+    tags: ["Menos de 1 semana", "SEO/GEO", "GA4 & GTM", "Evidencia real"],
     impact:
       "Impacto en negocio: protege tu rentabilidad antes de invertir en desarrollo o pauta.",
     cta: "Ver Diagnóstico & SEO/GEO",
@@ -367,24 +367,24 @@ export const SERVICES_BENTO: BentoServiceCard[] = [
 export const ESP_CORPORATE_SERVICE = {
   key: "ingles-esp-equipos" as ServiceKey,
   href: "/servicios/ingles-esp-equipos",
-  badge: "Servicio Corporativo · No clases particulares",
+  badge: "Comunicación, Liderazgo & Inglés Corporativo",
   title:
-    "Inglés con Fines Específicos (ESP), Propuesta de Valor & Equipos Productivos",
+    "Comunicación Estratégica, Liderazgo Colaborativo & Inglés con Fines Específicos",
   subtitle:
-    "No son clases particulares de inglés general: entrenamos comunicación ejecutiva real y cohesión de equipos conectadas con los resultados del negocio.",
+    "Mentorías y capacitaciones en Comunicación con Impacto, Propuesta de Valor, Equipos Productivos e Inglés con Fines Específicos (no son clases particulares de inglés general).",
   columns: [
     {
-      heading: "Inglés con Fines Específicos (ESP) para Mandos",
-      body: "Entrena a gerentes, supervisores y mandos medios en realizar presentaciones ejecutivas para comunicar con claridad la propuesta de valor de su negocio y resolver necesidades específicas a definir.",
+      heading: "Inglés con Fines Específicos (ESP)",
+      body: "Entrenamos a gerentes, supervisores y mandos medios en presentaciones para comunicar la propuesta de valor de su negocio y necesidades a definir.",
     },
     {
-      heading: "Transformación de Grupos en Equipos Productivos",
-      body: "Intervenciones de team building y dinámicas psicosociales orientadas a alinear roles, comunicación interna, protocolos en CRM y confiabilidad operativa frente al cliente.",
+      heading: "Comunicación Estratégica, Liderazgo & Equipos",
+      body: "Mentorías y capacitaciones en Comunicación con Impacto y Liderazgo Colaborativo, junto con transformación de grupos en equipos productivos mediante team building, focus group y dinámicas psicosociales.",
     },
   ],
   impact:
-    "Impacto en negocio: mandos que defienden con solidez tu propuesta de valor y equipos alineados elevan la confiabilidad comercial, cierran más ventas y cuidan la rentabilidad.",
-  cta: "Ver Inglés ESP & Equipos",
+    "Impacto en negocio: mandos que defienden con solidez tu propuesta comercial y equipos alineados que elevan confiabilidad, ventas y rentabilidad.",
+  cta: "Ver Equipos & Inglés ESP",
 };
 
 export interface FormacionModule {
@@ -397,7 +397,8 @@ export interface FormacionModule {
 export const FORMACION_MODULES: FormacionModule[] = [
   {
     code: "01",
-    title: "Fundamentos de Sistemas e IA para Áreas No Técnicas",
+    title:
+      "Fundamentos de Sistemas e IA para profesionales que no trabajen en áreas de Desarrollo y Software",
     summary:
       "Qué hay detrás de una arquitectura web, APIs, integraciones y modelos de IA explicado sin jerga innecesaria para liderar conversaciones técnicas.",
     deliverable: "Enfoque: criterio claro para PMs, gerencias y negocio",
@@ -439,6 +440,7 @@ export interface TeamFounder {
   executiveBio: string;
   bullets: string[];
   primaryLink: { label: string; href: string };
+  secondaryLink?: { label: string; href: string };
 }
 
 export const TEAM_FOUNDERS: TeamFounder[] = [
@@ -482,15 +484,19 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
     actionCaption:
       "Comunicación estratégica, presentaciones ejecutivas y dinámicas de equipos",
     executiveBio:
-      "16 años de trayectoria académica y corporativa. Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado en Educación (UCA), Liderazgo (UTN), Técnicas Cognitivas (Favaloro), Terapia Centrada en la Compasión (IPPC) y Marketing de Salud (UADE). Responsable de Comunicación y Gestión en Zellart (+20% de conversión comercial medible en CRM), 10 años como Prof. Titular de Inglés de Negocios para gerentes en Fundación Libertad, Prof. Titular en Inst. Sup. N° 4073 y de Sociolingüística; +20 programas organizacionales (83% reducción de conflictos).",
+      "16 años de trayectoria académica y corporativa. Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado en Educación (UCA), Liderazgo (UTN), Técnicas Cognitivas (Favaloro), Terapia Centrada en la Compasión (IPPC) y Marketing de Salud (UADE). Responsable de Comunicación y Gestión en Zellart (+20% de conversión comercial medible en CRM). Trabajó 10 años como profesora titular de Inglés de Negocios para gerentes en Fundación Libertad, es asesora pedagógica en la Tecnicatura Superior en Psicología Social dictada en Fundación Tendrel y Prof. Titular en Inst. Sup. N° 4073 y de Sociolingüística; +20 programas organizacionales (83% reducción de conflictos).",
     bullets: [
       "16 años de trayectoria. Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro), Terapia Centrada en la Compasión (IPPC) y Marketing Aplicado a la Salud (UADE).",
-      "Responsable de Comunicación y Gestión en Zellart (+20% de conversión comercial medible en CRM), 10 años como Prof. Titular de Inglés de Negocios para gerentes en Fundación Libertad y Prof. Titular de Sociolingüística e Inglés Técnico (Inst. Sup. N° 4073).",
+      "Responsable de Comunicación y Gestión en Zellart (+20% de conversión comercial medible en CRM). Trabajó 10 años como profesora titular de Inglés de Negocios para gerentes en Fundación Libertad, es asesora pedagógica en la Tecnicatura Superior en Psicología Social dictada en Fundación Tendrel y Prof. Titular de Sociolingüística e Inglés Técnico (Inst. Sup. N° 4073).",
       "Más de 20 programas organizacionales en clima laboral y liderazgo (83% de reducción de conflictos en equipos), calibración humana de asistentes e Inglés ESP.",
     ],
     primaryLink: {
       label: "Web oficial",
       href: "https://jorgelinavernuccio.com.ar",
+    },
+    secondaryLink: {
+      label: "@jorgelina.vernuccio",
+      href: "https://www.instagram.com/jorgelina.vernuccio/",
     },
   },
 ];
@@ -541,7 +547,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const SERVICE_OPTIONS: Array<{ value: ServiceKey; label: string }> = [
   {
     value: "diagnostico",
-    label: "Escalón 01 · Diagnóstico SEO/GEO & Viabilidad Técnica (3–5 días)",
+    label: "Escalón 01 · Diagnóstico SEO/GEO & Viabilidad Técnica (< 1 semana)",
   },
   {
     value: "seo-geo",
@@ -628,12 +634,16 @@ export const JSON_LD_GRAPH = {
           name: "Lic. Jorgelina Vernuccio",
           jobTitle:
             "Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de Propuesta de Valor · Team Building y Dinámicas Psicosociales",
-          sameAs: "https://jorgelinavernuccio.com.ar",
+          sameAs: [
+            "https://jorgelinavernuccio.com.ar",
+            "https://www.instagram.com/jorgelina.vernuccio/",
+          ],
         },
       ],
       sameAs: [
         "https://www.linkedin.com/in/franciscobondino",
         "https://jorgelinavernuccio.com.ar",
+        "https://www.instagram.com/jorgelina.vernuccio/",
       ],
     },
     {
@@ -643,7 +653,7 @@ export const JSON_LD_GRAPH = {
       url: "https://idotech.ar/servicios/seo-geo#diagnostico",
       provider: { "@id": "https://idotech.ar/#organization" },
       description:
-        "Auditoría en vivo en 3 a 5 días sobre indexación, viabilidad de plataforma, píxeles y visibilidad en Google, ChatGPT, Gemini y Perplexity para proteger la rentabilidad antes de invertir.",
+        "Auditoría en vivo en menos de una semana sobre indexación, viabilidad de plataforma, píxeles y visibilidad en Google, ChatGPT, Gemini y Perplexity para proteger la rentabilidad antes de invertir.",
     },
     {
       "@type": "Service",
@@ -708,7 +718,7 @@ export const JSON_LD_GRAPH = {
 
 export const SEO_GEO_FAQS: FaqItem[] = [
   {
-    question: "¿Qué incluye el Diagnóstico Digital con Evidencia en 3–5 días?",
+    question: "¿Qué incluye el Diagnóstico Digital con Evidencia en menos de una semana?",
     answer:
       "Revisamos en vivo tu sitio actual (indexación, acceso al código fuente, HTML, canonical, sitemaps, velocidad y píxeles en GA4, GTM, Google Ads y LinkedIn) junto con pruebas reales de cómo aparece o se omite tu marca en Google, ChatGPT, Gemini y Perplexity.",
   },

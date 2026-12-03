@@ -8,8 +8,8 @@ import { Reveal } from "./MotionPrimitives";
 
 const METHODOLOGY_HIGHLIGHTS = [
   {
-    title: "Enfoque 100% práctico para perfiles no técnicos",
-    body: "Product Managers, gerentes y mandos medios aprenden a evaluar soluciones, pedir presupuestos con criterio y detectar qué aporta retorno real.",
+    title: "Enfoque 100% práctico para perfiles de negocio y gestión",
+    body: "Product Managers, gerentes y profesionales que no trabajen en áreas de Desarrollo y Software aprenden a evaluar soluciones, pedir presupuestos con criterio y detectar qué aporta retorno real.",
   },
   {
     title: "Casos concretos de tu propia operación",

@@ -25,6 +25,7 @@ import {
   type EngineeringCase,
 } from "@/data/cases-content";
 import { EDITORIAL_EASE, Reveal } from "./MotionPrimitives";
+import { InstagramMark } from "./InstagramMark";
 
 type DossierTabId = "trabajo" | "landings" | "flujo" | "queries";
 
@@ -165,16 +166,30 @@ function CaseDossierCard({
             </div>
           </div>
 
-          <a
-            href={item.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-ido-ink/18 bg-white px-3.5 py-2 font-mono text-xs font-semibold text-ido-ink transition-colors hover:border-ido-steel hover:text-ido-steel sm:self-center"
-          >
-            <Globe2 className="h-3.5 w-3.5 text-ido-steel" aria-hidden="true" />
-            <span>{item.domain}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            {item.instagramUrl && item.instagramHandle && (
+              <a
+                href={item.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-ido-ink/18 bg-white px-3.5 py-2 font-mono text-xs font-semibold text-ido-ink transition-colors hover:border-ido-terracota-text hover:text-ido-terracota-text"
+              >
+                <InstagramMark className="h-3.5 w-3.5 text-ido-terracota-text" />
+                <span>{item.instagramHandle}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+            <a
+              href={item.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-ido-ink/18 bg-white px-3.5 py-2 font-mono text-xs font-semibold text-ido-ink transition-colors hover:border-ido-steel hover:text-ido-steel"
+            >
+              <Globe2 className="h-3.5 w-3.5 text-ido-steel" aria-hidden="true" />
+              <span>{item.domain}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         {/* Main 2-Column Dossier Content */}

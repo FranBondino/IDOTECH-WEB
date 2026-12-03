@@ -69,7 +69,7 @@ export function HeroSection() {
                 data-service="diagnostico"
                 className="inline-flex items-center gap-2.5 rounded-lg bg-ido-ink px-6 py-3.5 text-sm font-semibold text-ido-cream transition-colors hover:bg-ido-steel"
               >
-                <span>Solicitar diagnóstico (3–5 días)</span>
+                <span>Diagnóstico en menos de una semana</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a

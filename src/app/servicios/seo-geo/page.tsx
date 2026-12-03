@@ -14,9 +14,9 @@ const PAGE_URL = "https://idotech.ar/servicios/seo-geo";
 
 export const metadata: Metadata = {
   title:
-    "Diagnóstico Digital (3–5 días) & Posicionamiento SEO en Google y GEO en IA | IDO Tech",
+    "Diagnóstico en menos de una semana & Posicionamiento SEO en Google y GEO en IA | IDO Tech",
   description:
-    "Auditoría técnica y posicionamiento SEO en Google y ChatGPT/Gemini (GEO) en Rosario, Santa Fe, Argentina y LATAM. Optimizamos tu web actual si es viable, o evaluamos migración cuando la plataforma lo impide.",
+    "Auditoría técnica en menos de una semana y posicionamiento SEO en Google y ChatGPT/Gemini (GEO) en Rosario, Santa Fe, Argentina y LATAM. Optimizamos tu web actual si es viable, o evaluamos migración cuando la plataforma lo impide.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Diagnóstico Digital, SEO en Google & GEO en IA | IDO Tech",
@@ -36,9 +36,9 @@ const SCHEMA = buildServicePageSchema({
   services: [
     {
       id: "https://idotech.ar/#service-diagnostico",
-      name: "Diagnóstico Digital SEO & GEO con Evidencia (3–5 días)",
+      name: "Diagnóstico Digital SEO & GEO con Evidencia (en menos de una semana)",
       description:
-        "Auditoría en vivo en 3–5 días sobre indexación, HTML, píxeles y visibilidad real en Google, ChatGPT, Gemini y Perplexity.",
+        "Auditoría en vivo en menos de una semana sobre indexación, HTML, píxeles y visibilidad real en Google, ChatGPT, Gemini y Perplexity.",
     },
     {
       id: "https://idotech.ar/#service-seo-geo",
@@ -79,12 +79,12 @@ export default function SeoGeoPage() {
           { label: "Diagnóstico & SEO + GEO" },
         ]}
         kicker="Escalones 01 & 02 · Visibilidad y Confiabilidad"
-        title="Diagnóstico (3–5 días) y"
+        title="Diagnóstico en menos de una semana y"
         accentTitle="Posicionamiento SEO en Google & IA (GEO)"
         subtitle="Auditamos tu ecosistema real antes de proponer cambios y optimizamos Google + motores de IA (ChatGPT, Gemini, Perplexity) sobre tu web actual siempre que sea viable, o te recomendamos migrar solo si la plataforma lo impide."
         actions={[
           {
-            label: "Solicitar Diagnóstico (3–5 días)",
+            label: "Diagnóstico en menos de una semana",
             href: "/contacto?servicio=diagnostico",
             dataService: "diagnostico",
           },
@@ -111,7 +111,7 @@ export default function SeoGeoPage() {
                       className="h-1.5 w-1.5 bg-ido-terracota"
                       aria-hidden="true"
                     />
-                    <span>Escalón 01 · Entrada (3–5 días)</span>
+                    <span>Escalón 01 · Entrada (&lt; 1 semana)</span>
                   </div>
                   <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-ido-ink">
                     Diagnóstico Digital con Evidencia
@@ -136,7 +136,7 @@ export default function SeoGeoPage() {
 
                 <div className="mt-5 border-l-2 border-ido-steel bg-ido-mist/60 py-2 pr-3 pl-3.5 text-xs leading-relaxed text-ido-ink">
                   <strong>Impacto en negocio:</strong> revela fugas de clientes y
-                  presupuesto en 3–5 días para proteger tu rentabilidad antes de
+                  presupuesto en menos de una semana para proteger tu rentabilidad antes de
                   tomar decisiones grandes.
                 </div>
               </div>
@@ -224,8 +224,8 @@ export default function SeoGeoPage() {
 
       <CtaBanner
         title="¿Querés saber cómo te ven hoy Google y ChatGPT?"
-        description="Solicitá el Diagnóstico Digital Escalón 01 (3–5 días) y recibí un informe priorizado por impacto comercial."
-        primaryLabel="Pedir Diagnóstico (3–5 días)"
+        description="Solicitá el Diagnóstico Digital Escalón 01 (en menos de una semana) y recibí un informe priorizado por impacto comercial."
+        primaryLabel="Pedir Diagnóstico (< 1 semana)"
         service="diagnostico"
       />
     </>

@@ -4,7 +4,7 @@ import { Reveal } from "./MotionPrimitives";
 const MANIFESTO_PILLARS = [
   {
     title: "Evidencia primero",
-    body: "Auditamos código, Google, IA y conversaciones antes de presupuestar.",
+    body: "Auditamos código, Google, IA y conversaciones antes de comenzar nuestro plan de trabajo.",
   },
   {
     title: "Un solo equipo",
@@ -29,11 +29,8 @@ export function ManifestoSection() {
               id="manifiesto-heading"
               className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase"
             >
-              01 — Por qué IDO Tech
+              01 — ¿Qué podemos resolver juntos?
             </h2>
-            <p className="mt-3 max-w-xs font-mono text-xs leading-relaxed text-ido-slate">
-              Rosario, Santa Fe · Argentina y LATAM
-            </p>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-8">

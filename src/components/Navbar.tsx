@@ -11,12 +11,24 @@ const NAV_ITEMS = [
   { id: "inicio", label: "Inicio", href: "/" },
   { id: "servicios", label: "Servicios", href: "/servicios" },
   { id: "formacion", label: "Formación IT & IA", href: "/formacion-it-ia" },
+  {
+    id: "equipos-esp",
+    label: "Equipos & Inglés ESP",
+    href: "/servicios/ingles-esp-equipos",
+  },
   { id: "nosotros", label: "Quiénes somos", href: "/nosotros" },
   { id: "contacto", label: "Contacto", href: "/contacto" },
 ];
 
 function isPathActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
+  if (href === "/servicios") {
+    return (
+      pathname === "/servicios" ||
+      (pathname.startsWith("/servicios/") &&
+        !pathname.startsWith("/servicios/ingles-esp-equipos"))
+    );
+  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -76,7 +88,7 @@ export function Navbar() {
 
         <nav
           aria-label="Navegación principal"
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-0.5 xl:gap-1 lg:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = isPathActive(pathname, item.href);
@@ -85,7 +97,7 @@ export function Navbar() {
                 key={item.id}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`relative px-2.5 py-2 text-[13px] font-medium whitespace-nowrap transition-colors xl:px-3.5 xl:text-sm ${
                   isDarkNav
                     ? isActive
                       ? "font-semibold text-white"
@@ -189,7 +201,7 @@ export function Navbar() {
                     : "bg-ido-ink text-ido-cream"
                 }`}
               >
-                <span>Solicitar diagnóstico (3–5 días)</span>
+                <span>Diagnóstico en menos de una semana</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
