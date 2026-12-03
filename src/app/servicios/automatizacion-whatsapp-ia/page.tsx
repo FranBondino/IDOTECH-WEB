@@ -48,25 +48,40 @@ const SCHEMA = buildServicePageSchema({
 const STACK_PILLARS = [
   {
     icon: <AudioLines className="h-5 w-5 text-ido-steel" aria-hidden="true" />,
-    title: "Audios reales con Whisper",
-    body: "Gran parte de las consultas comerciales en LATAM llegan como nota de voz. El asistente las transcribe y responde con precisión contextual sin mandar a completar formularios.",
+    title: "Coequiper comercial 24/7 y audios con Whisper",
+    body: "Atiende consultas y notas de voz en simultáneo sin multiplicar costos fijos, responde objeciones iniciales y libera a tus vendedores para negociar y cerrar.",
   },
   {
     icon: <Languages className="h-5 w-5 text-ido-steel" aria-hidden="true" />,
-    title: "Calibración sociolingüística",
-    body: "Lic. Jorgelina Vernuccio regula respuestas, tono comercial, manejo de objeciones y derivación humana para sostener la confiabilidad de tu marca.",
+    title: "Calibración conversacional y traducción semántica",
+    body: "Lic. Jorgelina Vernuccio diseña tono, traducción de tecnicismos internos a lenguaje claro y disparadores de derivación humana con contexto completo, evitando la frialdad artificial.",
   },
   {
     icon: <CalendarCheck2 className="h-5 w-5 text-ido-steel" aria-hidden="true" />,
-    title: "Conexión directa a CRM & Calendar",
-    body: "Cada conversación calificada registra datos limpios en tu CRM y propone horarios disponibles en Google Calendar para transformar consultas en ventas.",
+    title: "Integración CRM/Calendar y QA Conversacional",
+    body: "Registra leads limpios en tu CRM y Google Calendar y realiza Auditoría de Calidad Comunicativa continua sobre chats reales para evitar fugas de oportunidades.",
+  },
+];
+
+const BOT_FAIL_CAUSES = [
+  {
+    label: "Tono robótico y distante",
+    detail: "Respuestas mecánicas que generan rechazo emocional en el primer minuto de contacto.",
+  },
+  {
+    label: "Exceso de tecnicismos internos",
+    detail: "Vocabulario corporativo o técnico que sube la fricción cognitiva y frena la compra.",
+  },
+  {
+    label: "Callejones sin salida",
+    detail: "Bucles repetitivos sin derivación humana a tiempo ni contexto completo para el vendedor.",
   },
 ];
 
 const VERIFIED_BACKING = [
   "Experiencia directa en diseño e integración del sistema WhatsApp 24/7 + CRM en IGA Red Internacional para escuelas de Latinoamérica (Ing. Francisco Bondino).",
-  "Regulación comunicacional y protocolos en CRM con +20% de conversión comercial medible en Zellart (Lic. Jorgelina Vernuccio).",
-  "Auditoría continua sobre conversaciones reales para ajustar objeciones y proteger la tasa de cierre.",
+  "Responsable de Comunicación y Gestión en Zellart, con +20% de conversión comercial medible en CRM y chatbot calibrado (Lic. Jorgelina Vernuccio).",
+  "Auditoría de Calidad Comunicativa (QA Conversacional) continua sobre chats reales para detectar frenos y mejorar la tasa de cierre.",
 ];
 
 export default function AutomatizacionWhatsappPage() {
@@ -86,7 +101,7 @@ export default function AutomatizacionWhatsappPage() {
         kicker="Escalón 03 · Más clientes, ventas y rentabilidad 24/7"
         title="Automatizaciones Calibradas con"
         accentTitle="WhatsApp Cloud API, Whisper & CRM"
-        subtitle="Combinamos ingeniería backend confiable con calibración sociolingüística para transformar consultas y audios fuera de horario en reuniones agendadas."
+        subtitle="Un coequiper comercial que no reemplaza a tu equipo de ventas: absorbe el volumen 24/7 y notas de voz con Whisper, califica oportunidades y deriva con contexto completo para que tus vendedores se enfoquen en negociar y cerrar."
         actions={[
           {
             label: "Evaluar Bot Calibrado",
@@ -135,9 +150,19 @@ export default function AutomatizacionWhatsappPage() {
               Por qué un bot sin calibración te hace perder ventas
             </h2>
             <p className="text-sm leading-relaxed text-ido-bruma/90 sm:text-base">
-              Responder rápido no alcanza si el mensaje suena impersonal, ignora
-              el contexto de un audio o responde con rigidez ante una objeción.
+              Responder rápido no alcanza si el canal pierde oportunidades por
+              implementación puramente técnica, sin mirada humana:
             </p>
+            <div className="space-y-2.5 rounded-xl border border-white/12 bg-white/[0.04] p-4">
+              {BOT_FAIL_CAUSES.map((cause) => (
+                <div key={cause.label} className="text-xs leading-relaxed sm:text-[13px]">
+                  <span className="font-semibold text-ido-terracota-claro">
+                    {cause.label}:{" "}
+                  </span>
+                  <span className="text-ido-cream/90">{cause.detail}</span>
+                </div>
+              ))}
+            </div>
             <ul className="space-y-3 text-sm text-ido-cream/90">
               {VERIFIED_BACKING.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
@@ -166,9 +191,9 @@ export default function AutomatizacionWhatsappPage() {
       />
 
       <CtaBanner
-        title="¿Querés evaluar un asistente WhatsApp + CRM para tu negocio?"
-        description="Revisamos tu flujo actual de consultas, objeciones frecuentes y agenda para diseñar una automatización calibrada."
-        primaryLabel="Consultar Automatización 24/7"
+        title="¿Querés empezar con un piloto calibrado en WhatsApp + CRM?"
+        description="Iniciamos con un piloto acotado sobre una línea de productos o unidad de negocio para mapear conversaciones reales, calibrar respuestas y medir oportunidades antes de escalar."
+        primaryLabel="Evaluar Piloto WhatsApp"
         service="automatizacion"
       />
     </>

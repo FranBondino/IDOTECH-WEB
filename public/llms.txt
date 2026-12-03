@@ -8,9 +8,9 @@ IDO Tech (Ingeniería de Oportunidades) es una consultora B2B con base en Rosari
 - Home: https://idotech.ar/
 - Portafolio de Servicios B2B: https://idotech.ar/servicios
 - Diagnóstico (3–5 días) & Posicionamiento SEO en Google y GEO en IA: https://idotech.ar/servicios/seo-geo
-- Automatizaciones de WhatsApp con IA 24/7 (WhatsApp Cloud API, OpenAI, Whisper para audios, CRM y Google Calendar): https://idotech.ar/servicios/automatizacion-whatsapp-ia
+- Automatizaciones de WhatsApp con IA 24/7 (coequiper comercial con WhatsApp Cloud API, OpenAI, Whisper para audios, CRM, Google Calendar y Auditoría de Calidad Comunicativa / QA Conversacional): https://idotech.ar/servicios/automatizacion-whatsapp-ia
 - Desarrollo Web SEO/GEO & Software e Integraciones a Medida (Next.js, Node.js, TypeScript, NestJS, Python, SQL, AWS): https://idotech.ar/servicios/desarrollo-software
-- Inglés con Fines Específicos (ESP), Comunicación de Propuesta de Valor & Equipos Productivos (Team Building y Dinámicas Psicosociales — no clases particulares de inglés general): https://idotech.ar/servicios/ingles-esp-equipos
+- Inglés con Fines Específicos (ESP), Comunicación de Propuesta de Valor & Equipos Productivos (10 años en Fundación Libertad formando gerentes; +20 programas de team building y dinámicas psicosociales con 83% de reducción de conflictos — no clases particulares de inglés general): https://idotech.ar/servicios/ingles-esp-equipos
 - IDO Tech · Formación IT & IA (Capacitación B2B in-company y mentorías 1-a-1 para PMs y perfiles no técnicos): https://idotech.ar/formacion-it-ia
 - Quiénes somos (Socios fundadores, enfoque y trayectoria): https://idotech.ar/nosotros
 - Contacto Directo: https://idotech.ar/contacto

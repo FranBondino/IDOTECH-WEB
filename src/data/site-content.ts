@@ -482,11 +482,11 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
     actionCaption:
       "Comunicación estratégica, presentaciones ejecutivas y dinámicas de equipos",
     executiveBio:
-      "Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado/Diplomaturas en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro) y Marketing Aplicado a la Salud (UADE); ex Gerente de Comunicación en Zellart (+20% de conversión comercial medible en CRM), Prof. Titular de Sociolingüística y formadora corporativa. Dirige la calibración humana de cada asistente, la comunicación estratégica comercial, los programas de Inglés con Fines Específicos (ESP) y las dinámicas psicosociales de equipos.",
+      "16 años de trayectoria académica y corporativa. Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado en Educación (UCA), Liderazgo (UTN), Técnicas Cognitivas (Favaloro), Terapia Centrada en la Compasión (IPPC) y Marketing de Salud (UADE). Responsable de Comunicación y Gestión en Zellart (+20% de conversión comercial medible en CRM), 10 años como Prof. Titular de Inglés de Negocios para gerentes en Fundación Libertad, Prof. Titular en Inst. Sup. N° 4073 y de Sociolingüística; +20 programas organizacionales (83% reducción de conflictos).",
     bullets: [
-      "Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado y Diplomaturas en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro) y Marketing Aplicado a la Salud (UADE).",
-      "Ex Gerente de Comunicación en Zellart (+20% de conversión comercial medible en CRM), Prof. Titular de Sociolingüística y formadora corporativa.",
-      "Dirige la calibración humana de asistentes, los programas de Inglés ESP para presentaciones de valor y las dinámicas psicosociales de team building.",
+      "16 años de trayectoria. Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro), Terapia Centrada en la Compasión (IPPC) y Marketing Aplicado a la Salud (UADE).",
+      "Responsable de Comunicación y Gestión en Zellart (+20% de conversión comercial medible en CRM), 10 años como Prof. Titular de Inglés de Negocios para gerentes en Fundación Libertad y Prof. Titular de Sociolingüística e Inglés Técnico (Inst. Sup. N° 4073).",
+      "Más de 20 programas organizacionales en clima laboral y liderazgo (83% de reducción de conflictos en equipos), calibración humana de asistentes e Inglés ESP.",
     ],
     primaryLink: {
       label: "Web oficial",
@@ -738,7 +738,7 @@ export const AUTOMATION_FAQS: FaqItem[] = [
   {
     question: "¿Cómo evitan respuestas robóticas o errores de tono frente a un cliente B2B?",
     answer:
-      "Lic. Jorgelina Vernuccio diseña y calibra la matriz sociolingüística de respuestas, tono comercial, manejo de objeciones y reglas de derivación humana, complementado con auditorías sobre conversaciones reales.",
+      "Lic. Jorgelina Vernuccio diseña la calibración sociolingüística y la traducción semántica de tecnicismos internos a lenguaje claro, junto con reglas de derivación humana y Auditoría de Calidad Comunicativa (QA Conversacional) continua sobre chats reales.",
   },
   {
     question: "¿Se integra con nuestro CRM o Google Calendar actual?",
@@ -748,7 +748,7 @@ export const AUTOMATION_FAQS: FaqItem[] = [
   {
     question: "¿La automatización reemplaza por completo al equipo comercial?",
     answer:
-      "No. Resuelve la atención 24/7, filtra dudas frecuentes, transcribe audios y agenda reuniones calificadas para que tu equipo comercial enfoque su tiempo en cerrar ventas complejas.",
+      "No. Opera como un coequiper comercial 24/7: absorbe consultas frecuentes, transcribe audios, califica oportunidades y deriva con contexto completo para que tu equipo se enfoque en negociar y cerrar ventas. Además, podés empezar con un piloto acotado sobre una línea de productos o unidad de negocio.",
   },
 ];
 
@@ -779,7 +779,7 @@ export const ESP_EQUIPOS_FAQS: FaqItem[] = [
   {
     question: "¿Este servicio consiste en clases particulares de inglés general?",
     answer:
-      "No. No dictamos clases particulares de inglés general. Es un programa de Inglés con Fines Específicos (ESP) diseñado para entrenar a gerentes, supervisores y mandos medios en realizar presentaciones ejecutivas que comuniquen con claridad la propuesta de valor del negocio y necesidades específicas a definir.",
+      "No. No dictamos clases particulares de inglés general. Es un programa de Inglés con Fines Específicos (ESP) respaldado por 10 años formando gerentes en Inglés de Negocios en Fundación Libertad, diseñado para entrenar a gerentes, supervisores y mandos medios en presentaciones ejecutivas de propuesta de valor y necesidades específicas a definir.",
   },
   {
     question: "¿Cómo se trabaja la comunicación de la propuesta de valor en inglés?",
@@ -789,7 +789,7 @@ export const ESP_EQUIPOS_FAQS: FaqItem[] = [
   {
     question: "¿En qué consiste la transformación de grupos en equipos productivos?",
     answer:
-      "Mediante intervenciones de team building y dinámicas psicosociales diseñadas por Lic. Jorgelina Vernuccio (Operadora Psicosocial, UTN, Univ. Favaloro), alineamos roles, comunicación interna y protocolos operativos.",
+      "Mediante intervenciones de team building y dinámicas psicosociales diseñadas por Lic. Jorgelina Vernuccio (Operadora Psicosocial, UTN, Univ. Favaloro, IPPC), con más de 20 programas en clima laboral y liderazgo que lograron un 83% de reducción de conflictos en equipos.",
   },
   {
     question: "¿Se puede combinar con automatización en CRM o capacitación IT & IA?",
@@ -828,7 +828,7 @@ export const TESTIMONIAL_MILICIC = {
   pullQuote:
     "Jorgelina fusiona ambas carreras —Licenciatura en Inglés y Tecnicatura en Psicología Social— lo que nos permitió desarrollar un chatbot productivo y profesional.",
   context:
-    "Trabajo articulado en comunicación efectiva con pacientes, profesionales y proveedores, base de la regulación lingüística aplicada hoy en las automatizaciones y proyectos B2B de IDO Tech.",
+    "Trabajo integral en Zellart (Dra. Sonia Milicic) en tres frentes: comunicación de capacitaciones para profesionales médicos, traducción de lenguaje técnico-científico a mensajes claros para pacientes y calibración del CRM y chatbot (+20% de conversión comercial) — base metodológica que aplicamos hoy en proyectos B2B de IDO Tech.",
   transcript:
     "Hola, soy la doctora Sonia Milicic, desarrolladora de bioaminoácidos, y quiero destacar la labor de la licenciada Jorgelina Vernuccio en la comunicación efectiva con los pacientes, profesionales y también proveedores. Jorgelina fusiona ambas carreras: Licenciatura en Inglés y Tecnicatura en Psicología Social, lo que nos permitió desarrollar un chatbot productivo y profesional. Muchas gracias.",
   highlights: [

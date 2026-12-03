@@ -44,12 +44,14 @@ const SCHEMA = buildServicePageSchema({
 
 const ESP_BULLETS = [
   "Entrenamiento focalizado para gerentes, supervisores y mandos medios (nunca clases particulares de inglés general).",
+  "Respaldado por 10 años dictando Inglés de Negocios para gerentes en Fundación Libertad (2010–2020) e inglés técnico en Inst. Sup. N° 4073.",
   "Práctica directa sobre presentaciones ejecutivas para comunicar con claridad la propuesta de valor del negocio.",
   "Adaptación a necesidades comunicacionales a definir: reuniones con clientes del exterior, demos técnicas, negociación y reportes.",
 ];
 
 const TEAM_BULLETS = [
   "Transformación de grupos de trabajo en equipos productivos mediante team building y dinámicas psicosociales.",
+  "Más de 20 programas e intervenciones en clima laboral, salario emocional, prevención del estrés y liderazgo colaborativo, con 83% de reducción de conflictos en equipos.",
   "Alineación de roles, escucha activa y protocolos de respuesta entre áreas comerciales, técnicas y operativas.",
   "Mejora directa en confiabilidad frente al cliente, cohesión interna y sostenibilidad de las ventas.",
 ];
@@ -197,12 +199,21 @@ export default function InglesEspEquiposPage() {
                     </h3>
                   </div>
                   <p className="text-sm leading-relaxed text-ido-slate">
-                    Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado y
-                    Diplomaturas en Educación (UCA), Liderazgo y Negociación (UTN),
-                    Técnicas Cognitivas (Univ. Favaloro) y Marketing Aplicado a la
-                    Salud (UADE); ex Gerente de Comunicación en{" "}
-                    <strong>Zellart (+20% conversión comercial medible en CRM)</strong>{" "}
-                    y Prof. Titular de Sociolingüística.
+                    16 años de trayectoria académica y corporativa
+                    (2010–presente). Lic. en Lengua Inglesa (UNL), Profesora
+                    Nacional en Inglés (San Bartolomé), Operadora Psicosocial
+                    (Inst. N° 1 del Chaco · Fundación Tendrel), Posgrado en
+                    Educación (UCA), Liderazgo y Negociación (UTN), Técnicas
+                    Cognitivas (Univ. Favaloro), Diplomatura en Terapia Centrada
+                    en la Compasión (IPPC) y Marketing Aplicado a la Salud
+                    (UADE).{" "}
+                    <strong>
+                      Responsable de Comunicación y Gestión en Zellart (+20%
+                      conversión comercial medible en CRM)
+                    </strong>
+                    , 10 años como Prof. Titular de Inglés de Negocios para
+                    gerentes en Fundación Libertad y Prof. Titular de
+                    Sociolingüística e Inglés Técnico (Inst. Sup. N° 4073).
                   </p>
                 </div>
 
