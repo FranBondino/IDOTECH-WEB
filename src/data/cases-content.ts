@@ -33,6 +33,24 @@ export interface CaseQueryItem {
   source: "Google Search Console" | "Búsqueda IA (GEO)";
   badge: string;
   note: string;
+  verbatimExcerpt?: string;
+  citedDomain?: string;
+  gscMetrics?: {
+    position: string;
+    impressions: number;
+    ctr: string;
+  };
+  screenshotSrc?: string;
+  screenshotAlt?: string;
+}
+
+export interface CaseGscSnapshot {
+  property: string;
+  dateRange: string;
+  impressions28d: string;
+  clicks28d: string;
+  avgPosition: string;
+  sitemapsStatus: string;
 }
 
 export interface CaseFlowStage {
@@ -56,6 +74,7 @@ export interface EngineeringCase {
   growthTitle?: string;
   growthBars?: CaseGrowthBar[];
   growthFootnote?: string;
+  gscSnapshot?: CaseGscSnapshot;
   screenshots: CaseScreenshot[];
   workBullets: string[];
   landings?: CaseLandingRow[];
@@ -80,49 +99,49 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
       {
         value: "+332%",
         label: "Facturación web mensual (Oct -> Nov, GA4)",
-        detail: "5 -> 29 pedidos web · 5,8x más órdenes",
+        detail: "+480% en pedidos web en 30 días",
       },
       {
-        value: "0 -> 5",
-        label: "Compras directas desde Asistentes de IA (GEO)",
-        detail: "213 sesiones desde IA en noviembre (+238%)",
+        value: "+238%",
+        label: "Tráfico desde Asistentes de IA (GEO)",
+        detail: "Nuevo canal de ventas: ~17% de las compras del mes",
       },
       {
         value: "+184%",
         label: "Sesiones orgánicas desde Google",
-        detail: "5x más compras orgánicas · pos. media 9.3",
+        detail: "+400% en compras orgánicas · pos. media 9.8",
       },
       {
-        value: "6.933",
+        value: "7.723",
         label: "Impresiones en Google Search Console (28d)",
-        detail: "+154% en 10 días · 0 errores en sitemaps",
+        detail: "Oct: 628 -> Nov: 7.113 (+1.033%) · 0 errores en sitemaps",
       },
     ],
     growthTitle: "Evolución mensual verificada · Oct vs. Nov 2026",
     growthBars: [
       {
         label: "Pedidos web totales (GA4)",
-        beforeLabel: "Oct: 5",
-        afterLabel: "Nov: 29",
+        beforeLabel: "Oct (base)",
+        afterLabel: "Nov: +480%",
         beforePct: 17,
         afterPct: 100,
-        deltaLabel: "5,8x",
+        deltaLabel: "+480%",
       },
       {
         label: "Compras desde Google Organic (GA4)",
-        beforeLabel: "Oct: 1",
-        afterLabel: "Nov: 5",
+        beforeLabel: "Oct (base)",
+        afterLabel: "Nov: +400%",
         beforePct: 20,
         afterPct: 100,
-        deltaLabel: "5x",
+        deltaLabel: "+400%",
       },
       {
-        label: "Compras desde Asistentes de IA (GA4)",
-        beforeLabel: "Oct: 0",
-        afterLabel: "Nov: 5",
-        beforePct: 0,
+        label: "Tráfico y ventas desde Asistentes de IA (GA4)",
+        beforeLabel: "Oct (base)",
+        afterLabel: "Nov: +238%",
+        beforePct: 30,
         afterPct: 100,
-        deltaLabel: "~17% del total",
+        deltaLabel: "+238% · ~17% ventas",
       },
       {
         label: "Impresiones en Google (GSC)",
@@ -130,11 +149,19 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
         afterLabel: "Nov: 7.113",
         beforePct: 9,
         afterPct: 100,
-        deltaLabel: "11,3x",
+        deltaLabel: "+1.033%",
       },
     ],
     growthFootnote:
       "Datos reales verificados en Google Analytics 4 y Google Search Console (Oct–Nov 2026).",
+    gscSnapshot: {
+      property: "dossolespro.com.ar",
+      dateRange: "2026-11-04 a 2026-12-01 (28d · GSC API)",
+      impressions28d: "7.723",
+      clicks28d: "146",
+      avgPosition: "9.8",
+      sitemapsStatus: "4 sitemaps · 0 errores",
+    },
     screenshots: [
       {
         id: "ds-store",
@@ -161,7 +188,7 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
         alt: "Captura real de la landing SEO/GEO Shampoo sin sulfatos en dossolespro.com.ar",
         livePath: "dossolespro.com.ar/shampoo-sin-sulfatos/",
         caption:
-          "Colección B2C con nodos Product + Offer en JSON-LD dentro de ItemList y 342 impresiones orgánicas en 28 días.",
+          "Colección B2C con nodos Product + Offer en JSON-LD dentro de ItemList y 394 impresiones orgánicas en 28 días.",
       },
     ],
     workBullets: [
@@ -173,43 +200,43 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
     landings: [
       {
         path: "/distribuidora-mayorista-peluqueria-rosario/",
-        metrics: "Pos. 5.9 · 120 impr · Indexada",
+        metrics: "Pos. 5.9 · 130 impr · Indexada",
         role: "Landing B2B mayorista Rosario (salones, barberías y coloristas)",
       },
       {
         path: "/shampoo-sin-sulfatos/",
-        metrics: "Pos. 7.7 · 342 impr · Indexada",
+        metrics: "Pos. 7.8 · 394 impr · Indexada",
         role: "Colección B2C con Product + Offer en JSON-LD dentro de ItemList",
       },
       {
         path: "/black-friday/",
-        metrics: "Pos. 6.4 · 69 impr · Indexada",
+        metrics: "Pos. 6.3 · 75 impr · Indexada",
         role: "Landing promocional evergreen con motor automático de 3 fases",
       },
       {
         path: "/protocolos-tecnicos/",
-        metrics: "Pos. 6.5 · 67 impr · Indexada",
+        metrics: "Pos. 6.3 · 87 impr · Indexada",
         role: "Guías técnicas profesionales de autoridad E-E-A-T",
       },
       {
         path: "/insumos-barberia-rosario/",
-        metrics: "Pos. 9.1 · 69 impr · Indexada",
+        metrics: "Pos. 8.8 · 79 impr · Indexada",
         role: "Landing vertical para barbería profesional y herramientas en Rosario",
       },
       {
         path: "/metodo-curly-rosario/",
-        metrics: "Pos. 8.3 · 43 impr · Indexada",
+        metrics: "Pos. 8.1 · 51 impr · Indexada",
         role: "Colección especializada para rutina curly profesional",
       },
       {
-        path: "/productos-luma-barberia/",
-        metrics: "Pos. 9.5 · 12 impr · Indexada",
-        role: "Landing vertical de línea de estilizado y barbería",
+        path: "/reconstruccion-post-decoloracion/",
+        metrics: "Pos. 10.9 · 47 impr · Indexada",
+        role: "Guía comercial y selección de activos post-decoloración",
       },
       {
-        path: "/reconstruccion-post-decoloracion/",
-        metrics: "Pos. 11.9 · 41 impr · Indexada",
-        role: "Guía comercial y selección de activos post-decoloración",
+        path: "/productos-luma-barberia/",
+        metrics: "Pos. 14.4 · 14 impr · Indexada",
+        role: "Landing vertical de línea de estilizado y barbería",
       },
     ],
     queries: [
@@ -218,54 +245,81 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
         source: "Búsqueda IA (GEO)",
         badge: "Fuente [1] · Recomendación principal",
         note: "Búsqueda sin marca en IA: cita a Dos Soles en primer lugar con dirección en Rosario, marcas oficiales y portal mayorista.",
+        citedDomain: "dossolespro.com.ar",
+        verbatimExcerpt:
+          "1. Dos Soles (División Profesional & Mayorista) — Es una de las distribuidoras referentes en Rosario especializada en el canal profesional (peluquerías, coloristas y salones)[1]. Marcas principales: L'Oréal Professionnel, Matrix, Truss, Liss Expert, Wahl, BaBylissPRO y Viggo[1].",
       },
       {
         query: "insumos de barberia wahl viggo mayorista rosario",
         source: "Búsqueda IA (GEO)",
         badge: "Fuente [1] · Destacado B2B",
         note: "Búsqueda sin marca de barbería mayorista: posiciona a dossolespro.com.ar por sobre competidores locales.",
+        citedDomain: "dossolespro.com.ar",
+        verbatimExcerpt:
+          "Una de las opciones principales y referentes en la zona es Dos Soles (Distribuidora Oficial)... Comercializan máquinas cortadoras, patilleras, afeitadoras y accesorios originales de Wahl y Viggo, además de tijeras profesionales, navajas y líneas de styling masculino... Sitio web: dossolespro.com.ar[1].",
       },
       {
         query: "coloración acida para canas",
         source: "Google Search Console",
-        badge: "Pos. 1.0",
+        badge: "Pos. 1.0 · 4 impr.",
         note: "Búsqueda informacional/comercial directa verificada en Search Console.",
+        gscMetrics: { position: "1.0", impressions: 4, ctr: "25,0%" },
       },
       {
         query: "oxidante 3 vol",
         source: "Google Search Console",
-        badge: "Pos. 1.0",
+        badge: "Pos. 1.0 · 1 impr.",
         note: "Búsqueda de producto técnico posicionada en primer lugar.",
+        gscMetrics: { position: "1.0", impressions: 1, ctr: "100%" },
       },
       {
-        query: "wahl maquina de cortar pelo",
+        query: "cual es el mejor rizador",
         source: "Google Search Console",
-        badge: "Pos. 1.0",
-        note: "Búsqueda transaccional de herramienta profesional.",
+        badge: "Pos. 1.0 · 1 impr.",
+        note: "Búsqueda informacional de herramienta profesional posicionada en puesto 1.",
+        gscMetrics: { position: "1.0", impressions: 1, ctr: "100%" },
       },
       {
         query: "truss professional",
         source: "Google Search Console",
-        badge: "Pos. 4.5",
-        note: "Top 5 orgánico por línea profesional de marca.",
+        badge: "Pos. 5.1 · 9 impr.",
+        note: "Top 6 orgánico por línea profesional de marca.",
+        gscMetrics: { position: "5.1", impressions: 9, ctr: "11,1%" },
       },
       {
         query: "natur color green",
         source: "Google Search Console",
-        badge: "Pos. 5.4",
+        badge: "Pos. 5.4 · 23 impr.",
         note: "Posicionamiento en top 6 por búsqueda de coloración.",
+        gscMetrics: { position: "5.4", impressions: 23, ctr: "4,4%" },
       },
       {
         query: "matrix professional",
         source: "Google Search Console",
-        badge: "Pos. 6.2",
+        badge: "Pos. 6.5 · 15 impr.",
         note: "Captación orgánica directa de demanda por marca.",
+        gscMetrics: { position: "6.5", impressions: 15, ctr: "6,7%" },
       },
       {
         query: "proveedores de peluqueria",
         source: "Google Search Console",
-        badge: "Pos. 6.5",
+        badge: "Pos. 6.5 · 2 impr.",
         note: "Query B2B genérica de alta intención mayorista.",
+        gscMetrics: { position: "6.5", impressions: 2, ctr: "50,0%" },
+      },
+      {
+        query: "botox liss expert",
+        source: "Google Search Console",
+        badge: "Pos. 8.5 · 27 impr.",
+        note: "Captación de demanda en tratamientos capilares profesionales.",
+        gscMetrics: { position: "8.5", impressions: 27, ctr: "3,7%" },
+      },
+      {
+        query: "shampoo post alisado",
+        source: "Google Search Console",
+        badge: "Pos. 9.8 · 26 impr.",
+        note: "Búsqueda sin marca posicionada en primera página de Google.",
+        gscMetrics: { position: "9.8", impressions: 26, ctr: "3,9%" },
       },
     ],
   },
@@ -345,24 +399,36 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
         source: "Búsqueda IA (GEO)",
         badge: "Fuente [1] · Cita principal",
         note: "Respuesta generativa sin citar marca comercial: referencia a impoacuatiq.com.ar como fuente técnica primaria.",
+        citedDomain: "impoacuatiq.com.ar",
+        verbatimExcerpt:
+          "El revestimiento continuo de cuarzo Súper Brite® (asociado en Argentina a sistemas de alta gama como Ingeprex® / ImpoAcuatiq) es un sistema monolítico cementicio de cuarzo expuesto[1]... Empresas como ImpoAcuatiq operan como importadores y distribuidores exclusivos[1], proveyendo bolsas de 25 kg, puentes de adherencia y asesoramiento técnico en todo el país[1].",
       },
       {
         query: "revestimiento de cuarzo para piscinas ingeprex argentina",
         source: "Búsqueda IA (GEO)",
         badge: "Fuente [1] · Entidad oficial",
         note: "Reconoce a ImpoAcuatiq como importador y distribuidor oficial exclusivo en Argentina.",
+        citedDomain: "impoacuatiq.com.ar",
+        verbatimExcerpt:
+          "En Argentina, el sistema de revestimiento de cuarzo para piscinas de Ingeprex es comercializado y representado a través de importadores y distribuidores oficiales en el país, como ImpoAcuatiq[1]... Colores habituales en el catálogo: Tahoe Blue, Cool Blue, Marlyn Blue, Súper Blue, Oyster Quartz, Playa, French Gray y Onix Blue[5].",
       },
       {
         query: "revestimiento de cuarzo para piscinas super brite argentina rosario",
         source: "Búsqueda IA (GEO)",
         badge: "Fuente [1] · Cobertura Rosario",
-        note: "Cita datos exactos de rendimiento (2 a 2,2 m² por bolsa de 25 kg) y logística desde Rosario.",
+        note: "Cita el sistema Súper Brite® + Súper Kote® (espesor 8–10 mm, 10–15 años sin repintar) y despachos mayoristas directos desde Rosario.",
+        citedDomain: "impoacuatiq.com.ar",
+        verbatimExcerpt:
+          "En Argentina, marcas como Súper Brite® (junto con sus puentes de adherencia Súper Kote® de la tecnología Ingeprex®) operan a través de importadores y distribuidores oficiales que realizan despachos mayoristas directos desde Rosario hacia todo el país[1]. Espesor de 8 a 10 mm y vida útil estimada de 10 a 15 años sin repintar[1].",
       },
       {
         query: "revestimiento cuarzo piscinas sin picar 72 horas argentina",
         source: "Búsqueda IA (GEO)",
-        badge: "Cita directa HowTo / llms.txt",
+        badge: "Fuente [1] · HowTo / llms.txt",
         note: "Extrae el esquema constructivo de puente de adherencia Súper Kote® + Súper Brite® directamente de la estructura GEO.",
+        citedDomain: "impoacuatiq.com.ar",
+        verbatimExcerpt:
+          "Permite renovar piletas viejas de hormigón pintadas o con venecitas sin necesidad de picar el soporte existente[1], reduciendo los tiempos de obra a ventanas de aproximadamente 72 horas desde el inicio hasta el llenado[1]: 1. Preparación · 2. Puente de adherencia · 3. Colocación del cuarzo[1].",
       },
     ],
   },

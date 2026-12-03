@@ -21,11 +21,23 @@ import {
 } from "lucide-react";
 import {
   ENGINEERING_CASES,
+  type CaseScreenshot,
   type EngineeringCase,
 } from "@/data/cases-content";
 import { EDITORIAL_EASE, Reveal } from "./MotionPrimitives";
 
 type DossierTabId = "trabajo" | "landings" | "flujo" | "queries";
+
+type VisualTab =
+  | { kind: "flow"; id: string; tabLabel: string; path: string }
+  | {
+      kind: "image";
+      id: string;
+      tabLabel: string;
+      path: string;
+      shot: CaseScreenshot;
+    }
+  | { kind: "evidence"; id: string; tabLabel: string; path: string };
 
 const FLOW_STAGE_ICONS = [
   MessageSquare,
@@ -44,30 +56,57 @@ function CaseDossierCard({
 }) {
   const reduced = useReducedMotion();
   const hasFlowDiagram = Boolean(item.flowStages && item.flowStages.length > 0);
+  const aiQueries = item.queries.filter((q) => q.source === "Búsqueda IA (GEO)");
+  const gscQueries = item.queries.filter(
+    (q) => q.source === "Google Search Console"
+  );
+  const hasEvidence = item.queries.length > 0;
+
   const [shotIdx, setShotIdx] = useState(0);
   const [activeTab, setActiveTab] = useState<DossierTabId>("trabajo");
+  const [evidenceMode, setEvidenceMode] = useState<"ai" | "gsc">(
+    aiQueries.length > 0 ? "ai" : "gsc"
+  );
+  const [activeAiIdx, setActiveAiIdx] = useState(0);
 
-  // When a case has an interactive architectural flow diagram, index 0 renders the 5-stage pipeline
-  // and subsequent indices render real screenshots.
-  const shotOffset = hasFlowDiagram ? 1 : 0;
-  const activeShot =
-    shotIdx >= shotOffset
-      ? item.screenshots[shotIdx - shotOffset] ?? item.screenshots[0]
-      : null;
-
-  const visualTabs = [
+  const visualTabs: VisualTab[] = [
     ...(hasFlowDiagram
-      ? [{ id: "flow-diagram", tabLabel: "01 Flujo Sofía (WA + IG)", path: "bot-sofia · WhatsApp + Instagram" }]
+      ? [
+          {
+            kind: "flow" as const,
+            id: "flow-diagram",
+            tabLabel: "01 Flujo Sofía (WA + IG)",
+            path: "bot-sofia · WhatsApp + Instagram",
+          },
+        ]
       : []),
     ...item.screenshots.map((s) => ({
+      kind: "image" as const,
       id: s.id,
       tabLabel: s.tabLabel,
       path: s.livePath,
+      shot: s,
     })),
+    ...(hasEvidence
+      ? [
+          {
+            kind: "evidence" as const,
+            id: "evidence-queries",
+            tabLabel: item.gscSnapshot
+              ? "04 Evidencia GSC & IA"
+              : "04 Citaciones IA (GEO)",
+            path: item.gscSnapshot
+              ? `${item.domain} · GSC API & IA`
+              : `${item.domain} · Búsqueda IA (GEO)`,
+          },
+        ]
+      : []),
   ];
 
-  const activeChromePath =
-    visualTabs[shotIdx]?.path ?? item.screenshots[0]?.livePath ?? item.domain;
+  const activeVisual = visualTabs[shotIdx] ?? visualTabs[0];
+  const evidenceTabIdx = visualTabs.findIndex((t) => t.kind === "evidence");
+  const selectedAi = aiQueries[activeAiIdx] ?? aiQueries[0];
+  const activeChromePath = activeVisual?.path ?? item.domain;
 
   const tabs: Array<{ id: DossierTabId; label: string }> = [
     {
@@ -153,7 +192,11 @@ function CaseDossierCard({
                   <span className="truncate">{activeChromePath}</span>
                 </div>
                 <span className="shrink-0 font-mono text-[10px] tracking-wider text-white/60 uppercase">
-                  {activeShot ? "Captura real" : "Flujo en producción"}
+                  {activeVisual.kind === "image"
+                    ? "Captura real"
+                    : activeVisual.kind === "flow"
+                      ? "Flujo en producción"
+                      : "Evidencia verificada"}
                 </span>
               </div>
 
@@ -162,15 +205,19 @@ function CaseDossierCard({
                 role="tabpanel"
                 aria-labelledby={`${item.id}-shot-tab-${shotIdx}`}
                 className={`relative w-full overflow-hidden bg-[#0D2630] ${
-                  activeShot ? "aspect-[16/10]" : "min-h-[340px] sm:aspect-[16/10]"
+                  activeVisual.kind === "image"
+                    ? "aspect-[16/10]"
+                    : activeVisual.kind === "flow"
+                      ? "min-h-[340px] sm:aspect-[16/10]"
+                      : "min-h-[360px]"
                 }`}
               >
                 <AnimatePresence mode="wait">
-                  {activeShot ? (
+                  {activeVisual.kind === "image" ? (
                     <motion.img
-                      key={activeShot.src}
-                      src={activeShot.src}
-                      alt={activeShot.alt}
+                      key={activeVisual.shot.src}
+                      src={activeVisual.shot.src}
+                      alt={activeVisual.shot.alt}
                       width={1200}
                       height={750}
                       loading="lazy"
@@ -180,7 +227,7 @@ function CaseDossierCard({
                       transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
                       className="h-full w-full object-cover object-top"
                     />
-                  ) : (
+                  ) : activeVisual.kind === "flow" ? (
                     <motion.div
                       key="flow-diagram"
                       initial={reduced ? false : { opacity: 0.35 }}
@@ -231,6 +278,201 @@ function CaseDossierCard({
                         <span className="text-ido-terracota-claro">Cierre completo sin carga manual</span>
                       </div>
                     </motion.div>
+                  ) : (
+                    <motion.div
+                      key="evidence-panel"
+                      initial={reduced ? false : { opacity: 0.35 }}
+                      animate={{ opacity: 1 }}
+                      exit={reduced ? undefined : { opacity: 0.35 }}
+                      transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                      className="flex h-full min-h-[360px] flex-col justify-between gap-3 bg-[#081920] p-4 sm:p-5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                        <div className="inline-flex items-center gap-2 font-mono text-[10.5px] font-semibold tracking-[0.12em] text-ido-terracota-claro uppercase">
+                          {evidenceMode === "gsc" ? (
+                            <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                          ) : (
+                            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                          )}
+                          <span>
+                            {evidenceMode === "gsc"
+                              ? "Google Search Console · API"
+                              : "Citaciones IA verificadas"}
+                          </span>
+                        </div>
+
+                        {gscQueries.length > 0 && item.gscSnapshot && (
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setEvidenceMode("ai")}
+                              className={`rounded border px-2 py-1 font-mono text-[10px] font-semibold transition-colors ${
+                                evidenceMode === "ai"
+                                  ? "border-ido-terracota bg-ido-terracota/20 text-ido-terracota-claro"
+                                  : "border-white/15 bg-white/[0.04] text-ido-bruma hover:text-white"
+                              }`}
+                            >
+                              Citaciones IA
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEvidenceMode("gsc")}
+                              className={`rounded border px-2 py-1 font-mono text-[10px] font-semibold transition-colors ${
+                                evidenceMode === "gsc"
+                                  ? "border-ido-terracota bg-ido-terracota/20 text-ido-terracota-claro"
+                                  : "border-white/15 bg-white/[0.04] text-ido-bruma hover:text-white"
+                              }`}
+                            >
+                              Search Console API
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
+                      {evidenceMode === "ai" && selectedAi ? (
+                        <div className="flex flex-1 flex-col justify-between gap-3">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {aiQueries.map((aq, aIdx) => {
+                              const isCurrent = aIdx === activeAiIdx;
+                              return (
+                                <button
+                                  key={aq.query}
+                                  type="button"
+                                  onClick={() => setActiveAiIdx(aIdx)}
+                                  className={`rounded border px-2 py-1 font-mono text-[10px] font-semibold transition-colors ${
+                                    isCurrent
+                                      ? "border-ido-bruma bg-white text-ido-ink"
+                                      : "border-white/15 bg-white/[0.04] text-ido-bruma hover:text-white"
+                                  }`}
+                                >
+                                  {`Q${aIdx + 1}`}
+                                </button>
+                              );
+                            })}
+                            <span className="font-mono text-[10px] text-ido-bruma/80">
+                              Consulta sin marca verificada
+                            </span>
+                          </div>
+
+                          <div className="rounded-lg border border-white/12 bg-[#0D2630] px-3 py-2">
+                            <div className="font-mono text-[10px] tracking-wider text-ido-bruma/75 uppercase">
+                              Prompt / Query
+                            </div>
+                            <div className="mt-0.5 font-mono text-xs font-semibold break-words text-white">
+                              “{selectedAi.query}”
+                            </div>
+                          </div>
+
+                          {selectedAi.screenshotSrc ? (
+                            <div className="overflow-hidden rounded-lg border border-white/15 bg-black/30">
+                              <img
+                                src={selectedAi.screenshotSrc}
+                                alt={selectedAi.screenshotAlt ?? selectedAi.query}
+                                width={1200}
+                                height={750}
+                                loading="lazy"
+                                className="h-auto w-full object-contain"
+                              />
+                            </div>
+                          ) : (
+                            <div className="flex-1 rounded-lg border border-white/12 bg-white/[0.04] p-3.5">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-mono text-[10px] tracking-wider text-ido-bruma uppercase">
+                                  Respuesta verificada sin marca
+                                </span>
+                                <span className="font-mono text-[10px] font-semibold text-ido-terracota-claro">
+                                  {selectedAi.badge}
+                                </span>
+                              </div>
+                              <p className="mt-2 text-xs leading-relaxed text-ido-cream/95">
+                                {selectedAi.verbatimExcerpt ?? selectedAi.note}
+                              </p>
+                              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2">
+                                <span className="inline-flex items-center gap-1.5 rounded bg-[#0D2630] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-ido-terracota-claro">
+                                  [1] {selectedAi.citedDomain ?? item.domain}
+                                </span>
+                                <span className="font-mono text-[10px] text-ido-bruma/80">
+                                  Fuente principal citada
+                                </span>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      ) : item.gscSnapshot ? (
+                        <div className="flex flex-1 flex-col justify-between gap-3">
+                          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                            <div className="rounded border border-white/12 bg-white/[0.04] px-2.5 py-2">
+                              <div className="font-mono text-sm font-bold text-white">
+                                {item.gscSnapshot.impressions28d}
+                              </div>
+                              <div className="font-mono text-[10px] text-ido-bruma/80">
+                                Impresiones 28d
+                              </div>
+                            </div>
+                            <div className="rounded border border-white/12 bg-white/[0.04] px-2.5 py-2">
+                              <div className="font-mono text-sm font-bold text-white">
+                                {item.gscSnapshot.clicks28d}
+                              </div>
+                              <div className="font-mono text-[10px] text-ido-bruma/80">
+                                Clics 28d
+                              </div>
+                            </div>
+                            <div className="rounded border border-white/12 bg-white/[0.04] px-2.5 py-2">
+                              <div className="font-mono text-sm font-bold text-ido-terracota-claro">
+                                {item.gscSnapshot.avgPosition}
+                              </div>
+                              <div className="font-mono text-[10px] text-ido-bruma/80">
+                                Pos. media
+                              </div>
+                            </div>
+                            <div className="rounded border border-white/12 bg-white/[0.04] px-2.5 py-2">
+                              <div className="font-mono text-[11px] font-bold text-white">
+                                {item.gscSnapshot.sitemapsStatus}
+                              </div>
+                              <div className="font-mono text-[10px] text-ido-bruma/80">
+                                Sitemaps
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="overflow-x-auto rounded-lg border border-white/12 bg-[#0D2630]/80">
+                            <table className="w-full text-left font-mono text-[11px]">
+                              <thead className="border-b border-white/10 text-[10px] text-ido-bruma/75 uppercase">
+                                <tr>
+                                  <th className="px-3 py-2 font-semibold">Query sin marca</th>
+                                  <th className="px-2.5 py-2 text-right font-semibold">Pos.</th>
+                                  <th className="px-2.5 py-2 text-right font-semibold">Impr.</th>
+                                  <th className="px-3 py-2 text-right font-semibold">CTR</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-white/8 text-ido-cream/95">
+                                {gscQueries.slice(0, 7).map((gq) => (
+                                  <tr key={gq.query}>
+                                    <td className="px-3 py-1.5 font-medium text-white">
+                                      {gq.query}
+                                    </td>
+                                    <td className="px-2.5 py-1.5 text-right font-semibold text-ido-terracota-claro">
+                                      {gq.gscMetrics?.position ?? "-"}
+                                    </td>
+                                    <td className="px-2.5 py-1.5 text-right text-ido-bruma">
+                                      {gq.gscMetrics?.impressions ?? "-"}
+                                    </td>
+                                    <td className="px-3 py-1.5 text-right text-ido-bruma">
+                                      {gq.gscMetrics?.ctr ?? "-"}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+
+                          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-ido-bruma/80">
+                            <span>Propiedad: {item.gscSnapshot.property}</span>
+                            <span>{item.gscSnapshot.dateRange}</span>
+                          </div>
+                        </div>
+                      ) : null}
+                    </motion.div>
                   )}
                 </AnimatePresence>
               </div>
@@ -266,9 +508,13 @@ function CaseDossierCard({
                 })}
               </div>
               <p className="text-xs leading-relaxed text-ido-slate">
-                {activeShot
-                  ? activeShot.caption
-                  : "Flujo transaccional en vivo de Sofía: responde por WhatsApp e Instagram, consulta cupo real, cobra en línea, matricula al alumno y envía el contrato para firma digital."}
+                {activeVisual.kind === "image"
+                  ? activeVisual.shot.caption
+                  : activeVisual.kind === "flow"
+                    ? "Flujo transaccional en vivo de Sofía: responde por WhatsApp e Instagram, consulta cupo real, cobra en línea, matricula al alumno y envía el contrato para firma digital."
+                    : item.gscSnapshot
+                      ? "Evidencia auditada desde la API oficial de Google Search Console (28 días) y consultas en vivo sin marca en motores de IA."
+                      : "Respuestas verificadas en búsquedas sin marca en motores de IA donde impoacuatiq.com.ar aparece citado como fuente principal [1]."}
               </p>
             </div>
 
@@ -296,7 +542,7 @@ function CaseDossierCard({
 
                       <div className="space-y-1">
                         <div className="flex items-center gap-2.5">
-                          <span className="w-16 shrink-0 font-mono text-[10.5px] text-ido-slate">
+                          <span className="w-24 shrink-0 font-mono text-[10.5px] text-ido-slate">
                             {bar.beforeLabel}
                           </span>
                           <div className="h-2 flex-1 overflow-hidden rounded-full bg-ido-ink/10">
@@ -308,7 +554,7 @@ function CaseDossierCard({
                         </div>
 
                         <div className="flex items-center gap-2.5">
-                          <span className="w-16 shrink-0 font-mono text-[10.5px] font-semibold text-ido-ink">
+                          <span className="w-24 shrink-0 font-mono text-[10.5px] font-semibold text-ido-ink">
                             {bar.afterLabel}
                           </span>
                           <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ido-ink/10">
@@ -464,40 +710,82 @@ function CaseDossierCard({
 
                   {activeTab === "queries" && (
                     <div className="space-y-2.5">
-                      <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium text-ido-slate">
-                        <Search className="h-3.5 w-3.5 text-ido-steel" aria-hidden="true" />
-                        <span>
-                          Queries reales verificadas en Search Console y citaciones IA sin marca
-                        </span>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium text-ido-slate">
+                          <Search className="h-3.5 w-3.5 text-ido-steel" aria-hidden="true" />
+                          <span>
+                            Queries reales verificadas en Search Console y citaciones IA sin marca
+                          </span>
+                        </div>
+                        {evidenceTabIdx >= 0 && gscQueries.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShotIdx(evidenceTabIdx);
+                              setEvidenceMode("gsc");
+                            }}
+                            className="font-mono text-[10.5px] font-semibold text-ido-steel underline-offset-2 hover:text-ido-ink hover:underline"
+                          >
+                            Ver tabla GSC en visor
+                          </button>
+                        )}
                       </div>
                       <div className="space-y-2">
-                        {item.queries.map((q) => (
-                          <div
-                            key={q.query}
-                            className="rounded-xl border border-ido-ink/12 bg-ido-cream/35 px-3.5 py-2.5"
-                          >
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-mono text-xs font-semibold break-words text-ido-ink">
-                                “{q.query}”
-                              </span>
-                              <span
-                                className={`inline-flex shrink-0 items-center gap-1 rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
-                                  q.source === "Búsqueda IA (GEO)"
-                                    ? "bg-ido-ink text-ido-terracota-claro"
-                                    : "bg-ido-mist text-ido-steel"
-                                }`}
-                              >
-                                {q.source === "Búsqueda IA (GEO)" && (
-                                  <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
-                                )}
-                                <span>{q.badge}</span>
-                              </span>
+                        {item.queries.map((q) => {
+                          const aiIdx = aiQueries.findIndex(
+                            (aq) => aq.query === q.query
+                          );
+                          return (
+                            <div
+                              key={q.query}
+                              className="rounded-xl border border-ido-ink/12 bg-ido-cream/35 px-3.5 py-2.5"
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-mono text-xs font-semibold break-words text-ido-ink">
+                                  “{q.query}”
+                                </span>
+                                <span
+                                  className={`inline-flex shrink-0 items-center gap-1 rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                                    q.source === "Búsqueda IA (GEO)"
+                                      ? "bg-ido-ink text-ido-terracota-claro"
+                                      : "bg-ido-mist text-ido-steel"
+                                  }`}
+                                >
+                                  {q.source === "Búsqueda IA (GEO)" && (
+                                    <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                                  )}
+                                  <span>{q.badge}</span>
+                                </span>
+                              </div>
+                              <p className="mt-1 text-xs leading-snug text-ido-slate">
+                                {q.note}
+                              </p>
+                              {q.verbatimExcerpt && (
+                                <blockquote className="mt-2 border-l-2 border-ido-terracota/70 bg-white/80 py-1.5 pr-2.5 pl-2.5 text-[11.5px] leading-relaxed text-ido-ink/90">
+                                  {q.verbatimExcerpt}
+                                </blockquote>
+                              )}
+                              {evidenceTabIdx >= 0 && aiIdx >= 0 && (
+                                <div className="mt-1.5 flex items-center justify-between gap-2">
+                                  <span className="font-mono text-[10px] text-ido-slate">
+                                    [1] {q.citedDomain ?? item.domain}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setShotIdx(evidenceTabIdx);
+                                      setEvidenceMode("ai");
+                                      setActiveAiIdx(aiIdx);
+                                    }}
+                                    className="font-mono text-[10.5px] font-semibold text-ido-steel underline-offset-2 hover:text-ido-ink hover:underline"
+                                  >
+                                    Ver en visor
+                                  </button>
+                                </div>
+                              )}
                             </div>
-                            <p className="mt-1 text-xs leading-snug text-ido-slate">
-                              {q.note}
-                            </p>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   )}
