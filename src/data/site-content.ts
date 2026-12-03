@@ -474,7 +474,7 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
     avatarSrc: "/images/team/jorgelina-avatar.jpg",
     photoSrc: "/images/team/jorgelina-vernuccio.jpg",
     photoAlt:
-      "Lic. Jorgelina Vernuccio, socia fundadora de IDO Tech, exponiendo en conferencia corporativa",
+      "Retrato de estudio de Lic. Jorgelina Vernuccio, socia fundadora de IDO Tech",
     photoObjectPosition: "object-top",
     actionPhotoSrc: "/images/team/jorgelina-conferencia-auditorio.jpg",
     actionPhotoAlt:
