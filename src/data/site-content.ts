@@ -6,6 +6,14 @@ export type ServiceKey =
   | "ingles-esp-equipos"
   | "formacion";
 
+export const COMPANY_CONTACT = {
+  email: "hola@idotech.ar",
+  whatsappBaseUrl: "https://wa.me/5493415596906",
+  whatsappHref:
+    "https://wa.me/5493415596906?text=Hola%20equipo%20de%20IDO%20Tech%2C%20quiero%20hacer%20una%20consulta.",
+  location: "Rosario, Santa Fe, Argentina",
+};
+
 export type SeoStackKey = "cms-lms" | "web-turnero" | "custom";
 
 export interface SeoStackItem {
@@ -23,11 +31,11 @@ export const SEO_STACKS: Record<SeoStackKey, SeoStackItem> = {
     label: "Web + Campus / LMS",
     platform: "Sitio web vigente + Campus / LMS externo",
     findings: [
-      "Jerarquía H1/H2, canonical y sitemap depurados directo en tu sitio actual",
-      "Campus LMS operativo intacto, cero migración traumática",
-      "GTM, GA4, Google Ads y LinkedIn Insight Tag trazando consultas",
+      "Jerarquía H1/H2, canonical y sitemap depurados directo en tu sitio actual cuando tiene acceso técnico",
+      "Campus LMS operativo intacto; evaluamos si alcanza con sanear o conviene desarrollar a medida",
+      "GTM, GA4, Google Ads y LinkedIn Insight Tag trazando consultas reales",
     ],
-    schema: `{\n  "@type": "Course",\n  "name": "Programa Corporativo",\n  "provider": "IDO Tech · Rosario",\n  "inLanguage": ["es", "en"]\n}`,
+    schema: `{\n  "@type": "Course",\n  "name": "Programa Corporativo",\n  "provider": "IDO Tech · Rosario"\n}`,
     citation:
       "ChatGPT / Gemini: identifica oferta académica verificada, ciudad base y respuestas citables FAQPage.",
   },
@@ -37,10 +45,10 @@ export const SEO_STACKS: Record<SeoStackKey, SeoStackItem> = {
     platform: "Sitio web vigente + Turnero externo",
     findings: [
       "Optimización técnica de URLs y Schema sin tocar el turnero vigente",
-      "Arquitectura semántica bilingüe ES/EN con respaldo E-E-A-T",
+      "Arquitectura semántica clara en español con respaldo E-E-A-T",
       "Seguimiento limpio de clics a WhatsApp y turnos confirmados",
     ],
-    schema: `{\n  "@type": "ProfessionalService",\n  "name": "IDO Tech",\n  "areaServed": ["Argentina", "LATAM"],\n  "knowsLanguage": ["es", "en"]\n}`,
+    schema: `{\n  "@type": "ProfessionalService",\n  "name": "IDO Tech",\n  "areaServed": ["Argentina", "América Latina"]\n}`,
     citation:
       "Perplexity / Gemini: recomienda servicios locales en Rosario sin confundir homónimos.",
   },
@@ -50,7 +58,7 @@ export const SEO_STACKS: Record<SeoStackKey, SeoStackItem> = {
     platform: "Desarrollo / App propia",
     findings: [
       "Grafo JSON-LD nativo (Organization, Service, Course, FAQPage)",
-      "Velocidad limpia y bloques de respuesta directa para LLMs",
+      "Velocidad limpia y bloques de respuesta directa para Google e IAs",
       "Medición exacta de embudo comercial desde origen orgánico",
     ],
     schema: `{\n  "@type": "Organization",\n  "legalName": "IDO Tech · Rosario, Santa Fe",\n  "founder": ["Ing. Francisco Bondino", "Lic. Jorgelina Vernuccio"]\n}`,
@@ -90,7 +98,7 @@ export const WHATSAPP_DEMO: Record<"before" | "after", WhatsappMessageState> = {
       "“Hola, ya tenemos web y un turnero propio. ¿Para mejorar Google tenemos que rehacer toda la web?”",
     botSender: "Asistente calibrado · IDO Tech",
     botText:
-      "“Hola. No hace falta migrar tu web ni tocar tu turnero: optimizamos SEO y GEO sobre tu sitio actual y conectamos WhatsApp directo a tu agenda. ¿Coordinamos una revisión de 20 min esta semana?”",
+      "“Hola. Primero auditamos si tu plataforma actual admite mejoras técnicas de SEO y GEO sin migrar; si es viable, optimizamos directo sobre tu web y conectamos WhatsApp con tu agenda. ¿Coordinamos una revisión de 20 min esta semana?”",
     trace:
       "Whisper transcripción OK → Registro validado → CRM calificado → Google Calendar",
   },
@@ -134,18 +142,18 @@ export const CRM_SCENARIOS: CrmScenario[] = [
     coldBot:
       "“Ofrecemos desarrollo web completo a medida. Solicite cotización para nuevo sitio.”",
     calibratedBot:
-      "“Si tu plataforma actual funciona para operar, no la tiramos: primero auditamos HTML, JSON-LD y píxeles en 3 a 5 días y saneamos directo sobre tu sitio actual sin frenar tu operación.”",
+      "“Primero auditamos tu sitio en 3 a 5 días: si tu plataforma tiene acceso técnico suficiente, saneamos SEO y GEO directo ahí sin frenar tu operación; si es un entorno cerrado, recién ahí te mostramos cuándo conviene migrar.”",
     linguisticNotes: [
-      "Desactiva el miedo al costo hundido",
-      "Propone entrada de bajo riesgo",
-      "Lenguaje concreto sin tecnicismo vacío",
+      "Criterio técnico honesto y verificable",
+      "Propone diagnóstico de bajo riesgo",
+      "Lenguaje claro sin tecnicismo vacío",
     ],
-    outcome: "Aceptación de Escalón 01 (Diagnóstico) sin fricción comercial",
+    outcome: "Aceptación de Diagnóstico Inicial sin fricción comercial",
   },
   {
     id: "b2b",
-    tab: "Consulta ES/EN",
-    context: "Equipo comercial necesita defender propuesta ante cliente del exterior",
+    tab: "Consulta Inglés ESP",
+    context: "Equipo comercial necesita defender propuesta de valor en inglés",
     userQuote:
       "“Necesitamos que los mandos medios presenten nuestra propuesta técnica en inglés sin sonar robóticos ni perder foco comercial.”",
     coldBot:
@@ -177,19 +185,19 @@ export const ARCHITECTURE_NODES: ArchitectureNode[] = [
   {
     id: "web-actual",
     label: "Web Actual",
-    sub: "Tu sitio vigente",
+    sub: "Sitio vigente o a medida",
     x: 92,
     y: 170,
     tone: "bruma",
-    detailTitle: "Respetamos tu plataforma operativa",
+    detailTitle: "Evaluamos tu plataforma operativa",
     detailBody:
-      "Auditamos HTML, tiempos de carga, canonical, sitemaps y etiquetas sin obligarte a migrar LMS, turneros o ERP vigentes.",
-    metric: "0 migraciones innecesarias",
+      "Auditamos HTML, tiempos de carga, canonical y sitemaps: optimizamos tu sitio actual cuando el código es accesible, o planificamos desarrollo a medida si la plataforma es cerrada.",
+    metric: "Criterio técnico real",
   },
   {
     id: "geo-schema",
     label: "JSON-LD & GEO",
-    sub: "Entidades ES/EN",
+    sub: "Entidades claras",
     x: 268,
     y: 86,
     tone: "steel",
@@ -260,7 +268,7 @@ export const IMPACT_PILLARS = [
   },
   {
     title: "Mayor rentabilidad",
-    body: "Cero migraciones costosas, automatización operativa e inversión guiada por evidencia medible desde el primer día.",
+    body: "Priorizamos optimizar sobre tu web actual cuando es técnicamente viable y automatizamos consultas con inversión guiada por evidencia.",
   },
 ];
 
@@ -286,13 +294,13 @@ export const SERVICES_BENTO: BentoServiceCard[] = [
     badge: "01 · Entrada (3–5 días)",
     warmBadge: true,
     colSpanClass: "lg:col-span-5",
-    title: "Diagnóstico con Evidencia",
+    title: "Diagnóstico SEO, GEO y Viabilidad Técnica",
     summary:
-      "Auditoría en vivo antes de cotizar desarrollos grandes para saber exactamente dónde perdés clientes y presupuesto.",
+      "Auditoría en vivo antes de cotizar desarrollos grandes para detectar dónde perdés clientes y si tu plataforma actual permite optimizar SEO/GEO.",
     bullets: [
-      "Revisión técnica de HTML, indexación, sitemaps, GA4, GTM, Ads y LinkedIn Insight Tag.",
-      "Pruebas reales de citación y posicionamiento en Google, ChatGPT, Gemini y Perplexity.",
-      "Hoja de ruta editorial priorizada por retorno comercial.",
+      "Revisión técnica de código fuente, indexación, sitemaps, GA4, GTM, Ads y LinkedIn.",
+      "Pruebas reales de citación en Google, ChatGPT, Gemini y Perplexity.",
+      "Evaluación honesta: optimización directa vs. necesidad real de desarrollo o migración.",
     ],
     tags: ["3–5 días", "SEO/GEO", "GA4 & GTM", "Evidencia real"],
     impact:
@@ -302,21 +310,21 @@ export const SERVICES_BENTO: BentoServiceCard[] = [
   {
     key: "seo-geo",
     href: "/servicios/seo-geo",
-    badge: "02 · Core (Sin migraciones)",
+    badge: "02 · Posicionamiento Google e IA",
     featured: true,
     colSpanClass: "lg:col-span-7",
-    title: "Core SEO + GEO sin Migraciones",
+    title: "Posicionamiento SEO en Google & GEO en IA",
     summary:
-      "Saneamos y posicionamos directamente sobre tu plataforma web vigente sin tocar tus herramientas operativas.",
+      "Optimizamos sobre tu web vigente siempre que tenga acceso técnico suficiente; si la plataforma es cerrada y limita el código, recién ahí recomendamos migrar o desarrollar.",
     bullets: [
-      "Implementación de Schema JSON-LD (Organization, Service, Course, FAQPage) e identidad local verificable.",
-      "Arquitectura semántica bilingüe ES/EN y bloques citables E-E-A-T.",
-      "Respeto absoluto por tu LMS, turnero, carrito o ERP actuales.",
+      "Implementación de Schema JSON-LD (Organization, Service, Course, FAQPage) e identidad local en Rosario y Argentina.",
+      "Contenido orientado a búsquedas comerciales reales de tus clientes y bloques citables E-E-A-T.",
+      "Respeto por tus herramientas operativas (LMS, turneros o ERP) cuando la plataforma lo permite.",
     ],
-    tags: ["Sin migraciones", "Sitio vigente", "JSON-LD", "E-E-A-T"],
+    tags: ["SEO Técnico", "GEO / ChatGPT", "JSON-LD", "E-E-A-T"],
     impact:
-      "Impacto en negocio: aumenta visibilidad orgánica y confiabilidad para atraer más clientes calificados sin rehacer tu web.",
-    cta: "Ver Core SEO + GEO",
+      "Impacto en negocio: aumenta visibilidad orgánica y confiabilidad para atraer más clientes calificados sin migraciones innecesarias.",
+    cta: "Ver SEO en Google & IA",
   },
   {
     key: "automatizacion",
@@ -379,15 +387,6 @@ export const ESP_CORPORATE_SERVICE = {
   cta: "Ver Inglés ESP & Equipos",
 };
 
-export const FORMACION_SIMULATORS = [
-  "Model Routing",
-  "Batch API / TCO",
-  "Build vs. Buy",
-  "Rollout Shadow/Canary",
-  "AI Evals / Tríada RAG",
-  "Trazas y Observabilidad",
-];
-
 export interface FormacionModule {
   code: string;
   title: string;
@@ -398,31 +397,31 @@ export interface FormacionModule {
 export const FORMACION_MODULES: FormacionModule[] = [
   {
     code: "01",
-    title: "Arquitectura & Build vs. Buy",
+    title: "Fundamentos de Sistemas e IA para Áreas No Técnicas",
     summary:
-      "Criterios concretos para decidir entre desarrollo propio, Model Gateway y SaaS sin sobredimensionar el stack.",
-    deliverable: "Entregable: Matriz de decisión y arquitectura objetivo",
+      "Qué hay detrás de una arquitectura web, APIs, integraciones y modelos de IA explicado sin jerga innecesaria para liderar conversaciones técnicas.",
+    deliverable: "Enfoque: criterio claro para PMs, gerencias y negocio",
   },
   {
     code: "02",
-    title: "FinOps IA: Model Routing & Batch API",
+    title: "Adopción Práctica de IA en Procesos Comerciales y Operativos",
     summary:
-      "Simulación de costos por consulta, enrutamiento liviano/complejo y cargas nocturnas orientadas a rentabilidad.",
-    deliverable: "Entregable: Calculadora TCO/ROI aplicada al volumen real",
+      "Cómo detectar oportunidades reales de automatización (atención, clasificación, resúmenes y flujo de datos) evitando proyectos costosos sin retorno.",
+    deliverable: "Enfoque: casos reales y priorización por impacto",
   },
   {
     code: "03",
-    title: "Calidad: AI Evals & Tríada RAG",
+    title: "Evaluación de Costos, Proveedores y Riesgos",
     summary:
-      "Evaluación sistemática de relevancia, fidelidad al contexto y control de alucinaciones antes de salir a producción.",
-    deliverable: "Entregable: Rúbrica de evaluación y set base de pruebas",
+      "Criterios concretos para decidir qué conviene desarrollar a medida, qué contratar como herramienta existente y cómo estimar costos operativos.",
+    deliverable: "Enfoque: rentabilidad y control de presupuesto",
   },
   {
     code: "04",
-    title: "Rollout Canary & Observabilidad",
+    title: "Calidad, Implementación Segura y Comunicación Ejecutiva",
     summary:
-      "Despliegues Shadow/Canary, trazas por llamada y articulación con comunicación ejecutiva e inglés técnico (ESP).",
-    deliverable: "Entregable: Checklist de salida y tablero de métricas",
+      "Cómo validar respuestas antes de salir a producción, medir resultados reales y presentar iniciativas IT/IA ante directorio o clientes.",
+    deliverable: "Enfoque: talleres aplicados y acompañamiento cercano",
   },
 ];
 
@@ -440,7 +439,6 @@ export interface TeamFounder {
   executiveBio: string;
   bullets: string[];
   primaryLink: { label: string; href: string };
-  whatsapp: { label: string; href: string };
 }
 
 export const TEAM_FOUNDERS: TeamFounder[] = [
@@ -458,19 +456,15 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
       "Ing. Francisco Bondino trabajando en arquitectura de sistemas e IA",
     actionCaption: "Arquitectura de sistemas, SEO/GEO e IA aplicada",
     executiveBio:
-      "Ingeniero en Sistemas Informáticos (UAI, Rosario), idiomas ES/EN C2/JP N3; creador del sistema de captación WhatsApp 24/7 + CRM en IGA Red Internacional para LATAM, Líder en área de Sistemas y Automatización en Clave Consultora, especialista en saneamiento SEO/GEO, analítica (GA4, GTM, Ads, LinkedIn), Node.js/Python/AWS e IA aplicada, y creador de los simuladores interactivos de IDO Tech · Formación IT & IA.",
+      "Ingeniero en Sistemas Informáticos (UAI, Rosario), idiomas ES/EN C2/JP N3; creador del sistema de captación WhatsApp 24/7 + CRM en IGA Red Internacional para LATAM, Líder en área de Sistemas y Automatización en Clave Consultora, especialista en saneamiento SEO/GEO, analítica (GA4, GTM, Ads, LinkedIn), Node.js/Python/AWS e IA aplicada, y docente de programas ejecutivos en IDO Tech · Formación IT & IA.",
     bullets: [
       "Ingeniero en Sistemas Informáticos (UAI, Rosario). Idiomas: ES nativo · EN C2 · JP JLPT N3. Creador del sistema de captación WhatsApp 24/7 + CRM en IGA Red Internacional para LATAM.",
       "Líder en área de Sistemas y Automatización en Clave Consultora; especialista en saneamiento SEO/GEO, analítica (GA4, GTM, Ads, LinkedIn), Node.js, TypeScript, NestJS, Python, SQL, AWS e IA aplicada.",
-      "Diseñador y docente de los simuladores interactivos en vivo de IDO Tech · Formación IT & IA para PMs y perfiles no técnicos.",
+      "Docente y director de los programas prácticos in-company y mentorías de IDO Tech · Formación IT & IA para PMs y perfiles no técnicos.",
     ],
     primaryLink: {
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/franciscobondino",
-    },
-    whatsapp: {
-      label: "+54 9 341 559-6906",
-      href: "https://wa.me/5493415596906",
     },
   },
   {
@@ -480,27 +474,23 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
     avatarSrc: "/images/team/jorgelina-avatar.jpg",
     photoSrc: "/images/team/jorgelina-vernuccio.jpg",
     photoAlt:
-      "Lic. Jorgelina Vernuccio, socia fundadora de IDO Tech, en presentación corporativa",
-    photoObjectPosition: "object-[26%_32%]",
+      "Lic. Jorgelina Vernuccio, socia fundadora de IDO Tech, exponiendo en conferencia corporativa",
+    photoObjectPosition: "object-top",
     actionPhotoSrc: "/images/team/jorgelina-conferencia-auditorio.jpg",
     actionPhotoAlt:
       "Lic. Jorgelina Vernuccio exponiendo con micrófono en conferencia corporativa",
     actionCaption:
       "Comunicación estratégica, presentaciones ejecutivas y dinámicas de equipos",
     executiveBio:
-      "Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado/Diplomaturas en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro) y Marketing Aplicado a la Salud (UADE); ex Gerente de Comunicación en Zellart (+20% de conversión comercial medible en CRM), Prof. Titular de Sociolingüística y formadora corporativa. Dirige la arquitectura semántica ES/EN, la calibración humana de cada asistente, los programas de Inglés con Fines Específicos (ESP) y las dinámicas psicosociales de equipos.",
+      "Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado/Diplomaturas en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro) y Marketing Aplicado a la Salud (UADE); ex Gerente de Comunicación en Zellart (+20% de conversión comercial medible en CRM), Prof. Titular de Sociolingüística y formadora corporativa. Dirige la calibración humana de cada asistente, la comunicación estratégica comercial, los programas de Inglés con Fines Específicos (ESP) y las dinámicas psicosociales de equipos.",
     bullets: [
       "Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado y Diplomaturas en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro) y Marketing Aplicado a la Salud (UADE).",
       "Ex Gerente de Comunicación en Zellart (+20% de conversión comercial medible en CRM), Prof. Titular de Sociolingüística y formadora corporativa.",
-      "Dirige la arquitectura semántica ES/EN, la calibración humana de asistentes, los programas de Inglés ESP para presentaciones de valor y las dinámicas psicosociales de team building.",
+      "Dirige la calibración humana de asistentes, los programas de Inglés ESP para presentaciones de valor y las dinámicas psicosociales de team building.",
     ],
     primaryLink: {
       label: "Web oficial",
       href: "https://jorgelinavernuccio.com.ar",
-    },
-    whatsapp: {
-      label: "+54 9 341 358-2143",
-      href: "https://wa.me/5493413582143",
     },
   },
 ];
@@ -513,27 +503,27 @@ export interface FaqItem {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question:
-      "¿Necesito migrar mi sitio web actual para mejorar el posicionamiento SEO y GEO?",
+      "¿Necesito migrar mi sitio web actual para mejorar el posicionamiento SEO en Google y en IA (GEO)?",
     answer:
-      "No. En IDO Tech saneamos y optimizamos directamente sobre la plataforma web vigente del cliente, respetando sus herramientas operativas como LMS, sistemas de turnos o ERP para evitar migraciones costosas.",
+      "No siempre. En IDO Tech evaluamos primero en el diagnóstico si tu plataforma actual permite acceder y ordenar el código, las etiquetas y los datos estructurados; cuando es viable optimizamos directo ahí, y solo sugerimos migrar o desarrollar a medida si usás una plataforma cerrada que impide posicionar.",
   },
   {
     question:
       "¿Qué diferencia hay entre el SEO tradicional y el posicionamiento GEO en motores de IA?",
     answer:
-      "El SEO tradicional ordena la indexación y relevancia para buscadores como Google; el GEO estructura entidades con JSON-LD, definiciones claras y respaldo E-E-A-T para que motores generativos como ChatGPT, Gemini y Perplexity comprendan y citen tu empresa con precisión.",
+      "El SEO tradicional ordena la indexación y relevancia para aparecer cuando tus clientes buscan en Google; el GEO estructura entidades claras, Schema JSON-LD y respaldo E-E-A-T para que ChatGPT, Gemini y Perplexity comprendan y recomienden tu empresa con precisión.",
   },
   {
     question:
       "¿Cómo evitan que un asistente automático en WhatsApp suene frío o cometa errores comerciales?",
     answer:
-      "Cada flujo combina integración técnica robusta (WhatsApp Cloud API, OpenAI, Whisper para audios, CRM y Google Calendar) con calibración sociolingüística y psicopedagógica de prompts, registro, manejo de objeciones y auditoría de respuestas dirigida por Lic. Jorgelina Vernuccio.",
+      "Cada flujo combina integración técnica robusta (WhatsApp Cloud API, OpenAI, Whisper para audios, CRM y Google Calendar) con calibración sociolingüística y psicopedagógica de respuestas, manejo de objeciones y derivación humana dirigida por Lic. Jorgelina Vernuccio.",
   },
   {
     question:
       "¿Cómo funcionan las capacitaciones de IDO Tech · Formación IT & IA para perfiles no técnicos?",
     answer:
-      "Ofrecemos programas prácticos in-company para equipos de producto, PMs y mandos medios, además de mentorías 1-a-1 y cohortes. En lugar de teoría abstracta, trabajamos con diagramas y simuladores interactivos propios en vivo sobre costos, arquitectura, evaluación y despliegue de IA, con módulo opcional de comunicación ejecutiva e inglés técnico.",
+      "Ofrecemos programas prácticos in-company para equipos de producto, PMs y mandos medios, además de mentorías 1-a-1. Trabajamos sobre casos reales de negocio, criterios claros de costos, evaluación y despliegue de tecnología e IA en vivo.",
   },
   {
     question: "¿Prometen primeros puestos en Google en un plazo fijo?",
@@ -551,11 +541,11 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const SERVICE_OPTIONS: Array<{ value: ServiceKey; label: string }> = [
   {
     value: "diagnostico",
-    label: "Escalón 01 · Diagnóstico SEO/GEO & Evidencia en vivo (3–5 días)",
+    label: "Escalón 01 · Diagnóstico SEO/GEO & Viabilidad Técnica (3–5 días)",
   },
   {
     value: "seo-geo",
-    label: "Escalón 02 · Posicionamiento SEO + GEO sin migraciones",
+    label: "Escalón 02 · Posicionamiento SEO en Google + GEO en IA",
   },
   {
     value: "automatizacion",
@@ -615,9 +605,8 @@ export const JSON_LD_GRAPH = {
       url: "https://idotech.ar",
       slogan: "Sistemas que posicionan. Lenguaje que convierte.",
       description:
-        "IDO Tech (Ingeniería de Oportunidades): consultora B2B en Rosario, Santa Fe, Argentina que une ingeniería de software y lingüística aplicada para detectar, capturar y convertir oportunidades mediante SEO/GEO sin migraciones, automatizaciones WhatsApp/CRM, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
-      email: "franbondino@gmail.com",
-      telephone: "+54 9 341 559-6906",
+        "IDO Tech (Ingeniería de Oportunidades): consultora B2B en Rosario, Santa Fe, Argentina especializada en posicionamiento SEO en Google y motores de IA (GEO), automatizaciones de WhatsApp con IA y audios, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
+      email: "hola@idotech.ar",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Rosario",
@@ -625,7 +614,7 @@ export const JSON_LD_GRAPH = {
         addressCountry: "AR",
       },
       areaServed: ["Argentina", "América Latina"],
-      knowsLanguage: ["es", "en"],
+      knowsLanguage: ["es"],
       founder: [
         {
           "@type": "Person",
@@ -654,16 +643,16 @@ export const JSON_LD_GRAPH = {
       url: "https://idotech.ar/servicios/seo-geo#diagnostico",
       provider: { "@id": "https://idotech.ar/#organization" },
       description:
-        "Auditoría en vivo en 3 a 5 días sobre indexación, jerarquía semántica, píxeles y visibilidad en Google, ChatGPT, Gemini y Perplexity para proteger la rentabilidad antes de invertir.",
+        "Auditoría en vivo en 3 a 5 días sobre indexación, viabilidad de plataforma, píxeles y visibilidad en Google, ChatGPT, Gemini y Perplexity para proteger la rentabilidad antes de invertir.",
     },
     {
       "@type": "Service",
       "@id": "https://idotech.ar/#service-seo-geo",
-      name: "Posicionamiento SEO + GEO sin Migraciones",
+      name: "Posicionamiento SEO en Google y GEO en Motores de IA",
       url: "https://idotech.ar/servicios/seo-geo",
       provider: { "@id": "https://idotech.ar/#organization" },
       description:
-        "Saneamiento técnico, Schema JSON-LD, arquitectura semántica ES/EN y analítica GA4/GTM directo sobre la plataforma vigente para ganar visibilidad y confiabilidad.",
+        "Saneamiento técnico, Schema JSON-LD, arquitectura semántica y analítica GA4/GTM priorizando tu plataforma vigente o proponiendo migración solo cuando es técnicamente necesaria.",
     },
     {
       "@type": "Service",
@@ -698,9 +687,9 @@ export const JSON_LD_GRAPH = {
       name: "IDO Tech · Formación IT & IA para PMs y Perfiles No Técnicos",
       url: "https://idotech.ar/formacion-it-ia",
       description:
-        "Capacitaciones B2B in-company y mentorías 1-a-1 o cohortes con simuladores interactivos en vivo de Model Routing, FinOps/TCO, Build vs. Buy y AI Evals.",
+        "Capacitaciones B2B in-company y mentorías 1-a-1 prácticas sobre arquitectura IT, adopción de IA, costos y calidad para equipos de producto y negocio.",
       provider: { "@id": "https://idotech.ar/#organization" },
-      inLanguage: ["es", "en"],
+      inLanguage: ["es"],
     },
     {
       "@type": "FAQPage",
@@ -721,12 +710,12 @@ export const SEO_GEO_FAQS: FaqItem[] = [
   {
     question: "¿Qué incluye el Diagnóstico Digital con Evidencia en 3–5 días?",
     answer:
-      "Revisamos en vivo tu sitio actual (indexación, HTML, canonical, sitemaps, velocidad y píxeles en GA4, GTM, Google Ads y LinkedIn Insight Tag) junto con pruebas reales de cómo aparece o se omite tu marca en Google, ChatGPT, Gemini y Perplexity.",
+      "Revisamos en vivo tu sitio actual (indexación, acceso al código fuente, HTML, canonical, sitemaps, velocidad y píxeles en GA4, GTM, Google Ads y LinkedIn) junto con pruebas reales de cómo aparece o se omite tu marca en Google, ChatGPT, Gemini y Perplexity.",
   },
   {
     question: "¿Pueden mejorar nuestro SEO y GEO sin migrar nuestro sitio web actual?",
     answer:
-      "Sí. Trabajamos directamente sobre tu plataforma web vigente, respetando campus LMS, turneros, ecommerce o ERP para evitar migraciones costosas.",
+      "Siempre que tu plataforma permita editar estructura técnica, metadatos y Schema JSON-LD, trabajamos directo sobre ella sin migraciones innecesarias. Si estás en una plataforma cerrada sin acceso suficiente al código que bloquea el posicionamiento, te lo indicamos con transparencia en el diagnóstico.",
   },
   {
     question: "¿Qué diferencia a una web optimizada para IA (GEO) de una con SEO básico?",
@@ -749,7 +738,7 @@ export const AUTOMATION_FAQS: FaqItem[] = [
   {
     question: "¿Cómo evitan respuestas robóticas o errores de tono frente a un cliente B2B?",
     answer:
-      "Lic. Jorgelina Vernuccio diseña y calibra la matriz sociolingüística de prompts, registro (ES/EN), manejo de objeciones y reglas de derivación humana, complementado con auditorías sobre conversaciones reales.",
+      "Lic. Jorgelina Vernuccio diseña y calibra la matriz sociolingüística de respuestas, tono comercial, manejo de objeciones y reglas de derivación humana, complementado con auditorías sobre conversaciones reales.",
   },
   {
     question: "¿Se integra con nuestro CRM o Google Calendar actual?",
@@ -818,12 +807,12 @@ export const FORMACION_FAQS: FaqItem[] = [
   {
     question: "¿Qué diferencia a los talleres de IDO Tech de un curso teórico tradicional?",
     answer:
-      "Cada módulo se apoya en diagramas vectoriales y simuladores interactivos propios en vivo (Model Routing, Batch API/TCO, Build vs. Buy, Rollout Shadow/Canary y AI Evals/RAG) para experimentar métricas reales en clase.",
+      "Trabajamos con casos reales, dinámicas aplicadas y ejercicios en vivo sobre procesos concretos de producto, tecnología e IA para tomar mejores decisiones desde el primer día.",
   },
   {
     question: "¿Ofrecen tanto capacitación in-company para empresas como mentorías individuales?",
     answer:
-      "Sí. Trabajamos en formato B2B in-company adaptado al stack y casos de la empresa, y en mentorías 1-a-1 o cohortes reducidas para PMs y referentes no técnicos.",
+      "Sí. Trabajamos en formato B2B in-company adaptado al contexto y casos de la empresa, y en mentorías 1-a-1 para PMs y referentes no técnicos.",
   },
   {
     question: "¿Se puede sumar un módulo de comunicación ejecutiva o inglés técnico?",

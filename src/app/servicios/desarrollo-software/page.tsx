@@ -90,7 +90,7 @@ export default function DesarrolloSoftwarePage() {
             dataService: "desarrollo-software",
           },
           {
-            label: "¿Tu web actual funciona? Ver SEO sin migraciones",
+            label: "¿Tu web admite mejoras? Ver Diagnóstico SEO",
             href: "/servicios/seo-geo",
             variant: "secondary",
           },

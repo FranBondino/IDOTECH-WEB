@@ -37,7 +37,7 @@ export function Navbar() {
         document.getElementById("inicio") ??
         document.querySelector("main section");
       if (heroEl) {
-        setScrolled(heroEl.getBoundingClientRect().bottom <= 68);
+        setScrolled(heroEl.getBoundingClientRect().bottom <= 78);
       } else {
         setScrolled(window.scrollY > 480);
       }
@@ -67,7 +67,11 @@ export function Navbar() {
           className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-2"
           aria-label="IDO Tech · Ir al inicio"
         >
-          <BrandLogo variant={isDarkNav ? "dark" : "light"} height={34} />
+          <BrandLogo
+            variant={isDarkNav ? "dark" : "light"}
+            height={46}
+            className="h-10 w-auto sm:h-11 lg:h-12"
+          />
         </Link>
 
         <nav

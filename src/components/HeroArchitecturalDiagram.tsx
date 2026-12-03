@@ -397,7 +397,7 @@ export function HeroArchitecturalDiagram() {
 
       {/* Bottom Hairline Caption */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-ido-ink/10 pt-3.5 font-mono text-[10.5px] tracking-wider text-ido-slate uppercase">
-        <span>0 MIGRACIONES FORZADAS</span>
+        <span>CRITERIO TÉCNICO HONESTO</span>
         <span className="font-semibold text-ido-steel">
           +20% CONVERSIÓN EN CRM (ZELLART)
         </span>

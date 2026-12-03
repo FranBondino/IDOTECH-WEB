@@ -8,9 +8,9 @@ const PAGE_URL = "https://idotech.ar/contacto";
 
 export const metadata: Metadata = {
   title:
-    "Contacto Directo — Diagnóstico, SEO/GEO, Automatización & Formación | IDO Tech",
+    "Contacto Directo — SEO, GEO, WhatsApp Automatizado & Formación | IDO Tech",
   description:
-    "Hablá directamente con Ing. Francisco Bondino y Lic. Jorgelina Vernuccio desde Rosario, Santa Fe, Argentina. Prepará tu consulta para WhatsApp o correo electrónico.",
+    "Hablá directamente con IDO Tech desde Rosario, Santa Fe, Argentina. Escribinos a hola@idotech.ar, por WhatsApp o prepará tu consulta para diagnóstico.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Contacto Directo | IDO Tech · Rosario, Santa Fe, Argentina",
@@ -41,7 +41,7 @@ export default function ContactoPage() {
         kicker="06 / Contacto Directo · Sin intermediarios"
         title="Empecemos por la"
         accentTitle="evidencia real de tu ecosistema"
-        subtitle="Elegí la línea prioritaria y prepará tu consulta lista para enviar por WhatsApp directo con Ing. Francisco Bondino, Lic. Jorgelina Vernuccio o por correo."
+        subtitle="Elegí la línea prioritaria y prepará tu consulta lista para enviar por WhatsApp o a hola@idotech.ar."
       />
 
       <ContactPageClient />

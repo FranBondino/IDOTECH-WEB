@@ -54,7 +54,7 @@ const STACK_PILLARS = [
   {
     icon: <Languages className="h-5 w-5 text-ido-steel" aria-hidden="true" />,
     title: "Calibración sociolingüística",
-    body: "Lic. Jorgelina Vernuccio regula prompts, tono, registro ES/EN, manejo de objeciones y derivación humana para sostener la confiabilidad de tu marca.",
+    body: "Lic. Jorgelina Vernuccio regula respuestas, tono comercial, manejo de objeciones y derivación humana para sostener la confiabilidad de tu marca.",
   },
   {
     icon: <CalendarCheck2 className="h-5 w-5 text-ido-steel" aria-hidden="true" />,

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import type { ServiceKey } from "@/data/site-content";
+import { COMPANY_CONTACT, type ServiceKey } from "@/data/site-content";
 import { Reveal } from "./MotionPrimitives";
 
 export function CtaBanner({
@@ -10,8 +10,8 @@ export function CtaBanner({
   description,
   primaryLabel,
   service,
-  whatsappHref = "https://wa.me/5493415596906",
-  whatsappLabel = "Hablar por WhatsApp",
+  whatsappHref = COMPANY_CONTACT.whatsappHref,
+  whatsappLabel = "Escribir por WhatsApp",
 }: {
   kicker?: string;
   title: string;

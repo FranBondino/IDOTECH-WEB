@@ -15,12 +15,12 @@ export const metadata: Metadata = {
   title:
     "Formación IT & IA para Equipos B2B y PMs No Técnicos | IDO Tech",
   description:
-    "Capacitaciones B2B in-company y mentorías 1-a-1 o cohortes dirigidas por Ing. Francisco Bondino. Simuladores en vivo de Model Routing, Batch API/TCO, Build vs. Buy y AI Evals.",
+    "Capacitaciones B2B in-company y mentorías 1-a-1 dirigidas por Ing. Francisco Bondino. Criterios prácticos de arquitectura, adopción de IA, costos y calidad para equipos de producto y negocio.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "IDO Tech · Formación IT & IA con Simuladores Interactivos en Vivo",
+    title: "IDO Tech · Formación IT & IA para Empresas y PMs",
     description:
-      "Programas prácticos para Product Managers, operaciones y mandos medios que deciden arquitectura, costos e IA.",
+      "Programas prácticos para Product Managers, operaciones y mandos medios que toman decisiones sobre tecnología e IA.",
     url: PAGE_URL,
   },
 };
@@ -33,7 +33,7 @@ const SCHEMA = buildCoursePageSchema({
   ],
   courseName: "IDO Tech · Formación IT & IA para PMs y Perfiles No Técnicos",
   courseDescription:
-    "Capacitaciones B2B in-company y mentorías 1-a-1 o cohortes con simuladores interactivos propios en vivo sobre Model Routing, Batch API/TCO, Build vs. Buy, Rollout Canary y AI Evals.",
+    "Capacitaciones B2B in-company y mentorías 1-a-1 prácticas sobre arquitectura IT, adopción de IA, costos y calidad aplicadas a procesos reales.",
   faqs: FORMACION_FAQS,
 });
 
@@ -43,18 +43,18 @@ const MODALITIES = [
     tag: "Modalidad A · B2B In-Company",
     title: "Equipos de Producto, Operaciones y Mandos Medios",
     bullets: [
-      "Talleres prácticos adaptados al stack, presupuestos y casos reales de la empresa.",
-      "Criterios accionables de arquitectura, seguridad, costos por consulta y evaluación RAG/LLM.",
-      "Articulable con comunicación ejecutiva e inglés técnico/de negocios (ESP) junto a Lic. Jorgelina Vernuccio.",
+      "Talleres prácticos adaptados a las herramientas, presupuestos y casos reales de la empresa.",
+      "Criterios accionables de arquitectura, seguridad, costos operativos y evaluación de soluciones con IA.",
+      "Articulable con comunicación ejecutiva e inglés corporativo junto a Lic. Jorgelina Vernuccio.",
     ],
   },
   {
     icon: <UserCheck className="h-5 w-5 text-ido-steel" aria-hidden="true" />,
-    tag: "Modalidad B · 1-a-1 y Cohortes",
+    tag: "Modalidad B · 1-a-1",
     title: "Mentorías para PMs y Perfiles No Técnicos en Transición",
     bullets: [
-      "Acompañamiento directo con simuladores en vivo para liderar equipos técnicos y proyectos con IA.",
-      "Práctica sobre Build vs. Buy, Model Gateway, Rollout Shadow/Canary y observabilidad.",
+      "Acompañamiento directo sobre casos concretos para liderar equipos técnicos y proyectos con IA.",
+      "Práctica real para evaluar proveedores, priorizar integraciones y evitar costos ocultos.",
       "Sin relleno académico: decisiones reales aplicables desde el primer día.",
     ],
   },
@@ -77,7 +77,7 @@ export default function FormacionItIaPage() {
         kicker="Vertical Dedicada · Dirigida por Ing. Francisco Bondino"
         title="IDO Tech · Formación IT & IA"
         accentTitle="para equipos y PMs no técnicos"
-        subtitle="Capacitación práctica B2B in-company y mentorías 1-a-1 con simuladores interactivos propios en vivo para tomar decisiones rentables, confiables y medibles."
+        subtitle="Capacitación práctica B2B in-company y mentorías 1-a-1 con casos reales para tomar decisiones rentables, confiables y medibles."
         actions={[
           {
             label: "Consultar Programa o Mentoría",
@@ -121,9 +121,9 @@ export default function FormacionItIaPage() {
                   Ingeniero en Sistemas Informáticos (UAI, Rosario) con
                   experiencia en producción en arquitecturas WhatsApp 24/7 +
                   CRM, automatización e IA aplicada. Cada sesión trabaja sobre
-                  simuladores vivos de arquitectura, costos TCO y evaluación de
-                  modelos, articulable con comunicación ejecutiva e inglés ESP
-                  junto a Lic. Jorgelina Vernuccio.
+                  casos reales de arquitectura, costos y evaluación de
+                  soluciones, articulable con comunicación ejecutiva e inglés
+                  corporativo junto a Lic. Jorgelina Vernuccio.
                 </p>
               </div>
             </div>
@@ -169,12 +169,12 @@ export default function FormacionItIaPage() {
       <FaqList
         items={FORMACION_FAQS}
         kicker="Preguntas sobre Formación IT & IA"
-        heading="Modalidades, perfil de participantes y simuladores"
+        heading="Modalidades, perfil de participantes y enfoque"
       />
 
       <CtaBanner
         title="¿Querés implementar un taller in-company o mentoría 1-a-1?"
-        description="Contanos el perfil de tu equipo o tus objetivos como PM y armamos el temario con los simuladores en vivo adecuados."
+        description="Contanos el perfil de tu equipo o tus objetivos como PM y armamos el programa con los casos reales más relevantes para tu operación."
         primaryLabel="Consultar Formación IT & IA"
         service="formacion"
       />

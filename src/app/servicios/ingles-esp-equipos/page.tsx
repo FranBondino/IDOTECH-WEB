@@ -256,8 +256,6 @@ export default function InglesEspEquiposPage() {
         description="Definimos junto a dirección las presentaciones clave en inglés, objetivos comerciales o dinámicas de team building necesarias."
         primaryLabel="Consultar Inglés ESP & Equipos"
         service="ingles-esp-equipos"
-        whatsappHref="https://wa.me/5493413582143"
-        whatsappLabel="WhatsApp Jorgelina"
       />
     </>
   );

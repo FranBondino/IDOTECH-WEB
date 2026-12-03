@@ -17,9 +17,8 @@ export const ORGANIZATION_NODE = {
   url: "https://idotech.ar",
   slogan: "Sistemas que posicionan. Lenguaje que convierte.",
   description:
-    "IDO Tech (Ingeniería de Oportunidades): consultora B2B en Rosario, Santa Fe, Argentina que une ingeniería de software y lingüística aplicada para impulsar visibilidad, confiabilidad, ventas y rentabilidad mediante SEO/GEO sin migraciones, automatizaciones WhatsApp/CRM, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
-  email: "franbondino@gmail.com",
-  telephone: "+54 9 341 559-6906",
+    "IDO Tech (Ingeniería de Oportunidades): consultora B2B en Rosario, Santa Fe, Argentina especializada en posicionamiento SEO en Google y en IA (GEO), automatizaciones de WhatsApp con IA y audios, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
+  email: "hola@idotech.ar",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Rosario",
@@ -27,7 +26,7 @@ export const ORGANIZATION_NODE = {
     addressCountry: "AR",
   },
   areaServed: ["Argentina", "América Latina"],
-  knowsLanguage: ["es", "en"],
+  knowsLanguage: ["es"],
   founder: [
     {
       "@type": "Person",
@@ -166,7 +165,7 @@ export function buildCoursePageSchema(params: {
         url: params.pageUrl,
         description: params.courseDescription,
         provider: ORGANIZATION_REF,
-        inLanguage: ["es", "en"],
+        inLanguage: ["es"],
       },
       buildFaqNode(params.pageUrl, params.faqs),
     ],

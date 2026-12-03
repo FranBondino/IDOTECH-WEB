@@ -11,7 +11,11 @@ import {
   MessageCircle,
   Send,
 } from "lucide-react";
-import { SERVICE_OPTIONS, type ServiceKey } from "@/data/site-content";
+import {
+  COMPANY_CONTACT,
+  SERVICE_OPTIONS,
+  type ServiceKey,
+} from "@/data/site-content";
 import { Reveal } from "./MotionPrimitives";
 
 interface FormErrors {
@@ -147,71 +151,59 @@ export function ContactSection({
           {/* Left direct channels */}
           <Reveal delay={0.06} className="space-y-4 lg:col-span-5">
             <div className="rounded-xl border border-ido-line bg-white p-5">
-              <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-ido-terracota-text uppercase">
-                Dirección Técnica &amp; Formación IT/IA
+              <span className="block font-mono text-[11px] font-medium tracking-[0.1em] text-ido-terracota-text uppercase">
+                WhatsApp Comercial
               </span>
               <a
-                href="https://wa.me/5493415596906"
+                href={COMPANY_CONTACT.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1.5 flex items-center gap-2 text-base font-semibold text-ido-ink transition-colors hover:text-ido-steel"
+                className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#1F8A4C] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#16733D]"
               >
-                <MessageCircle
-                  className="h-4 w-4 shrink-0 text-ido-steel"
-                  aria-hidden="true"
-                />
-                <span>Ing. Francisco Bondino · +54 9 341 559-6906</span>
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Escribir por WhatsApp</span>
               </a>
-              <p className="mt-1.5 text-xs leading-relaxed text-ido-slate sm:text-[13px]">
-                SEO técnico, JSON-LD, desarrollo web/software, automatizaciones
-                WhatsApp/CRM y talleres IT &amp; IA.
+              <p className="mt-3 text-xs leading-relaxed text-ido-slate sm:text-[13px]">
+                Consultas directas sobre posicionamiento SEO y GEO,
+                automatización de WhatsApp con IA, desarrollo web y software a
+                medida, inglés corporativo o capacitaciones.
               </p>
             </div>
 
             <div className="rounded-xl border border-ido-line bg-white p-5">
-              <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-ido-terracota-text uppercase">
-                Dirección Lingüística &amp; Comunicación
+              <span className="block font-mono text-[11px] font-medium tracking-[0.1em] text-ido-steel uppercase">
+                Correo Institucional
               </span>
               <a
-                href="https://wa.me/5493413582143"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1.5 flex items-center gap-2 text-base font-semibold text-ido-ink transition-colors hover:text-ido-steel"
-              >
-                <MessageCircle
-                  className="h-4 w-4 shrink-0 text-ido-steel"
-                  aria-hidden="true"
-                />
-                <span>Lic. Jorgelina Vernuccio · +54 9 341 358-2143</span>
-              </a>
-              <p className="mt-1.5 text-xs leading-relaxed text-ido-slate sm:text-[13px]">
-                Regulación conversacional en CRM, Inglés ESP para presentaciones
-                de valor y dinámicas psicosociales de equipos.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-ido-line bg-white p-5">
-              <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-ido-steel uppercase">
-                Correo &amp; Plaza Base
-              </span>
-              <a
-                href="mailto:franbondino@gmail.com"
-                className="mt-1.5 flex items-center gap-2 text-base font-semibold text-ido-ink transition-colors hover:text-ido-steel"
+                href={`mailto:${COMPANY_CONTACT.email}`}
+                className="mt-2 inline-flex items-center gap-2 text-base font-semibold text-ido-ink transition-colors hover:text-ido-steel"
               >
                 <Mail
                   className="h-4 w-4 shrink-0 text-ido-steel"
                   aria-hidden="true"
                 />
-                <span>franbondino@gmail.com</span>
+                <span>{COMPANY_CONTACT.email}</span>
               </a>
-              <p className="mt-1.5 flex items-center gap-1.5 text-xs leading-relaxed text-ido-slate sm:text-[13px]">
+              <p className="mt-2 text-xs leading-relaxed text-ido-slate sm:text-[13px]">
+                Atención directa con los socios fundadores, sin ejecutivos de
+                cuenta intermedios.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-ido-line bg-white p-5">
+              <span className="block font-mono text-[11px] font-medium tracking-[0.1em] text-ido-steel uppercase">
+                Base Operativa
+              </span>
+              <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-ido-ink">
                 <MapPin
-                  className="h-3.5 w-3.5 shrink-0 text-ido-steel"
+                  className="h-4 w-4 shrink-0 text-ido-steel"
                   aria-hidden="true"
                 />
-                <span>
-                  Rosario, Santa Fe, Argentina · Argentina, LATAM y cuentas ES/EN.
-                </span>
+                <span>Rosario, Santa Fe, Argentina</span>
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-ido-slate sm:text-[13px]">
+                Atención presencial y remota para empresas de Rosario, Argentina
+                y toda Latinoamérica.
               </p>
             </div>
           </Reveal>
@@ -439,29 +431,20 @@ export function ContactSection({
 
                     <div className="mt-3.5 flex flex-wrap gap-2">
                       <a
-                        href={`https://wa.me/5493415596906?text=${encodedBrief}`}
+                        href={`${COMPANY_CONTACT.whatsappBaseUrl}?text=${encodedBrief}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-ido-steel px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-ido-steel-hover"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#1F8A4C] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#16733D]"
                       >
                         <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>WhatsApp Fran</span>
+                        <span>Enviar por WhatsApp</span>
                       </a>
                       <a
-                        href={`https://wa.me/5493413582143?text=${encodedBrief}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-ido-line-strong bg-white px-3.5 py-2 text-xs font-bold text-ido-ink transition-colors hover:border-ido-steel"
-                      >
-                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>WhatsApp Jorgelina</span>
-                      </a>
-                      <a
-                        href={`mailto:franbondino@gmail.com?subject=${encodedSubject}&body=${encodedBrief}`}
+                        href={`mailto:${COMPANY_CONTACT.email}?subject=${encodedSubject}&body=${encodedBrief}`}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-ido-line-strong bg-white px-3.5 py-2 text-xs font-bold text-ido-ink transition-colors hover:border-ido-steel"
                       >
                         <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Enviar por Correo</span>
+                        <span>Enviar a {COMPANY_CONTACT.email}</span>
                       </a>
                       <button
                         type="button"
@@ -476,7 +459,7 @@ export function ContactSection({
                         ) : (
                           <>
                             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Copiar</span>
+                            <span>Copiar resumen</span>
                           </>
                         )}
                       </button>

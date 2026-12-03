@@ -19,9 +19,13 @@ export function Footer() {
                 IDO Tech · Ingeniería de Oportunidades · Rosario, Santa Fe,
                 Argentina
               </strong>{" "}
-              — SEO, GEO &amp; Automatización con Calibración Lingüística.
-              Ingeniería de software y comunicación estratégica aplicada para
-              Argentina, LATAM y cuentas ES/EN.
+              — Posicionamiento SEO en Google y en IA (GEO), automatizaciones
+              de WhatsApp con IA, desarrollo web y software a medida, inglés
+              corporativo y capacitación para empresas en Argentina y
+              Latinoamérica.
+            </p>
+            <p className="font-mono text-xs text-ido-bruma/80">
+              hola@idotech.ar
             </p>
           </StaggerItem>
 
@@ -32,7 +36,7 @@ export function Footer() {
             <ul className="mt-3.5 space-y-2 text-sm font-medium text-ido-bruma">
               <li>
                 <Link href="/servicios" className="transition-colors hover:text-white">
-                  Hub de Servicios Land &amp; Expand
+                  Todos los servicios B2B
                 </Link>
               </li>
               <li>
@@ -40,7 +44,7 @@ export function Footer() {
                   href="/servicios/seo-geo"
                   className="transition-colors hover:text-white"
                 >
-                  Diagnóstico (3–5 días) &amp; Core SEO + GEO
+                  Diagnóstico (3–5 días) &amp; Posicionamiento SEO / GEO
                 </Link>
               </li>
               <li>

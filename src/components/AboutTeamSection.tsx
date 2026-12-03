@@ -72,7 +72,7 @@ export function AboutTeamSection({
 
         {/* Sculptural Partner Dossier Columns with Matching Studio Portraits */}
         <div
-          className={`${showHeader ? "mt-14" : "mt-12"} grid gap-12 border-t border-ido-ink/15 pt-12 lg:grid-cols-2 lg:gap-16`}
+          className={`${showHeader ? "mt-14" : "mt-12"} grid border-t border-ido-ink/15 pt-12 lg:grid-cols-2 lg:divide-x lg:divide-ido-ink/12`}
         >
           {TEAM_FOUNDERS.map((founder, idx) => (
             <Reveal
@@ -80,14 +80,16 @@ export function AboutTeamSection({
               delay={0.08 * idx}
               y={20}
               className={
-                idx === 1 ? "lg:border-l lg:border-ido-ink/12 lg:pl-12" : ""
+                idx === 0
+                  ? "pb-12 lg:pr-10 lg:pb-0 xl:pr-12"
+                  : "border-t border-ido-ink/12 pt-12 lg:border-t-0 lg:pt-0 lg:pl-10 xl:pl-12"
               }
             >
               <article className="group flex h-full flex-col justify-between">
                 <div>
                   {/* Matching Editorial Studio Portrait */}
                   <div className="mb-7 overflow-hidden rounded-xl border border-ido-ink/12 bg-[#DDDAD6]">
-                    <div className="aspect-[4/3.8] w-full overflow-hidden sm:aspect-[5/4.4]">
+                    <div className="aspect-[5/4.4] w-full overflow-hidden">
                       <img
                         src={founder.photoSrc}
                         alt={founder.photoAlt}
@@ -128,18 +130,16 @@ export function AboutTeamSection({
                     <span>{founder.primaryLink.label}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
-                  <a
-                    href={founder.whatsapp.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/contacto"
                     className="inline-flex items-center gap-1.5 text-ido-steel underline decoration-ido-steel/25 underline-offset-4 transition-colors hover:text-ido-ink hover:decoration-ido-ink"
                   >
                     <MessageCircle
                       className="h-3.5 w-3.5"
                       aria-hidden="true"
                     />
-                    <span>{founder.whatsapp.label}</span>
-                  </a>
+                    <span>Coordinar consulta</span>
+                  </Link>
                 </div>
               </article>
             </Reveal>

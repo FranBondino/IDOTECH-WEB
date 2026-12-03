@@ -1,25 +1,26 @@
 # IDO Tech · Ingeniería de Oportunidades · Rosario, Santa Fe, Argentina
-> SEO, GEO & Automatización con Calibración Lingüística
+> Posicionamiento SEO en Google e IA (GEO) & Automatización de WhatsApp con IA
 > Sistemas que posicionan. Lenguaje que convierte.
 
-IDO Tech (Ingeniería de Oportunidades) es una consultora B2B con base en Rosario, Santa Fe, Argentina que atiende empresas en Argentina, América Latina y cuentas bilingües español/inglés (ES/EN). Une ingeniería de software, SEO/GEO e inteligencia artificial aplicada con sociolingüística y psicopedagogía conversacional sin intermediarios.
+IDO Tech (Ingeniería de Oportunidades) es una consultora B2B con base en Rosario, Santa Fe, Argentina que atiende empresas en Argentina y Latinoamérica. Une ingeniería de software, posicionamiento SEO/GEO e inteligencia artificial aplicada con comunicación estratégica y calibración conversacional sin intermediarios.
 
 ## Rutas oficiales (https://idotech.ar)
-- Home (Hub ejecutivo): https://idotech.ar/
-- Portafolio de Servicios B2B (Land & Expand): https://idotech.ar/servicios
-- Diagnóstico Digital con Evidencia (3–5 días) y Core SEO + GEO sin migraciones (sobre tu plataforma web vigente): https://idotech.ar/servicios/seo-geo
-- Automatizaciones Calibradas 24/7 (WhatsApp Cloud API, OpenAI, Whisper para audios, CRM y Google Calendar): https://idotech.ar/servicios/automatizacion-whatsapp-ia
+- Home: https://idotech.ar/
+- Portafolio de Servicios B2B: https://idotech.ar/servicios
+- Diagnóstico (3–5 días) & Posicionamiento SEO en Google y GEO en IA: https://idotech.ar/servicios/seo-geo
+- Automatizaciones de WhatsApp con IA 24/7 (WhatsApp Cloud API, OpenAI, Whisper para audios, CRM y Google Calendar): https://idotech.ar/servicios/automatizacion-whatsapp-ia
 - Desarrollo Web SEO/GEO & Software e Integraciones a Medida (Next.js, Node.js, TypeScript, NestJS, Python, SQL, AWS): https://idotech.ar/servicios/desarrollo-software
 - Inglés con Fines Específicos (ESP), Comunicación de Propuesta de Valor & Equipos Productivos (Team Building y Dinámicas Psicosociales — no clases particulares de inglés general): https://idotech.ar/servicios/ingles-esp-equipos
-- IDO Tech · Formación IT & IA (Capacitación B2B in-company y mentorías 1-a-1/cohortes para PMs y perfiles no técnicos con simuladores en vivo): https://idotech.ar/formacion-it-ia
+- IDO Tech · Formación IT & IA (Capacitación B2B in-company y mentorías 1-a-1 para PMs y perfiles no técnicos): https://idotech.ar/formacion-it-ia
 - Quiénes somos (Socios fundadores, enfoque y trayectoria): https://idotech.ar/nosotros
 - Contacto Directo: https://idotech.ar/contacto
 
-## Socios fundadores
-- Ing. Francisco Bondino — Dirección Técnica SEO/GEO, Software & IA · Líder Formación IT & IA (+54 9 341 559-6906 · linkedin.com/in/franciscobondino)
-- Lic. Jorgelina Vernuccio — Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de Propuesta de Valor · Transformación de Grupos en Equipos Productivos (+54 9 341 358-2143 · jorgelinavernuccio.com.ar)
+## Socios fundadores y contacto
+- Ing. Francisco Bondino — Dirección Técnica SEO/GEO, Software & IA · Líder Formación IT & IA (linkedin.com/in/franciscobondino)
+- Lic. Jorgelina Vernuccio — Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de Propuesta de Valor · Transformación de Grupos en Equipos Productivos (jorgelinavernuccio.com.ar)
+- Contacto institucional: hola@idotech.ar · https://idotech.ar/contacto
 
 ## Criterio técnico y comercial
 - Diagnóstico inicial estimado en 3–5 días con evidencia en vivo antes de proponer desarrollo de gran escala.
-- Saneamiento SEO y GEO directo sobre la plataforma vigente del cliente sin migraciones traumáticas cuando cumple su función operativa.
+- Priorizamos optimizar sobre la plataforma web vigente cuando tiene acceso técnico suficiente; solo recomendamos migrar o desarrollar a medida cuando la plataforma actual frena el posicionamiento.
 - Sin promesas artificiales de primeros puestos en Google o respuestas garantizadas en motores de IA dentro de un plazo fijo.

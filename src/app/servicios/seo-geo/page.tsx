@@ -13,14 +13,14 @@ const PAGE_URL = "https://idotech.ar/servicios/seo-geo";
 
 export const metadata: Metadata = {
   title:
-    "Diagnóstico Digital (3–5 días) & Posicionamiento SEO + GEO sin Migraciones | IDO Tech",
+    "Diagnóstico Digital (3–5 días) & Posicionamiento SEO en Google y GEO en IA | IDO Tech",
   description:
-    "Auditoría técnica y de visibilidad en 3–5 días y posicionamiento SEO + GEO directo sobre tu plataforma web vigente en Rosario, Santa Fe, Argentina y LATAM. Cero migraciones traumáticas.",
+    "Auditoría técnica y posicionamiento SEO en Google y ChatGPT/Gemini (GEO) en Rosario, Santa Fe, Argentina y LATAM. Optimizamos tu web actual si es viable, o evaluamos migración cuando la plataforma lo impide.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Diagnóstico Digital & SEO + GEO sin Migraciones | IDO Tech",
+    title: "Diagnóstico Digital, SEO en Google & GEO en IA | IDO Tech",
     description:
-      "Aparecé con claridad en Google, ChatGPT, Gemini y Perplexity respetando tu LMS, turnero o ERP vigentes.",
+      "Aparecé con claridad en Google, ChatGPT, Gemini y Perplexity optimizando tu web actual o desarrollando a medida solo si hace falta.",
     url: PAGE_URL,
   },
 };
@@ -41,25 +41,25 @@ const SCHEMA = buildServicePageSchema({
     },
     {
       id: "https://idotech.ar/#service-seo-geo",
-      name: "Posicionamiento SEO + GEO sin Migraciones",
+      name: "Posicionamiento SEO en Google y GEO en Motores de IA",
       description:
-        "Saneamiento técnico, Schema JSON-LD, arquitectura semántica ES/EN y analítica GA4/GTM directo sobre tu plataforma web vigente.",
+        "Saneamiento técnico, Schema JSON-LD, arquitectura semántica y analítica GA4/GTM priorizando tu plataforma vigente o evaluando migración cuando es técnicamente necesaria.",
     },
   ],
   faqs: SEO_GEO_FAQS,
 });
 
 const AUDIT_CHECKS = [
-  "Rastreo técnico de HTML, encabezados H1/H2, canonicals, sitemaps y robots.txt.",
+  "Rastreo técnico de HTML, encabezados H1/H2, canonicals, sitemaps y acceso real al código fuente.",
   "Verificación real de eventos en GA4, Google Tag Manager, Google Ads y LinkedIn Insight Tag.",
   "Pruebas documentadas en ChatGPT, Gemini y Perplexity para detectar omisiones o confusión con homónimos.",
-  "Diagnóstico lingüístico del mensaje de portada y claridad comercial en el primer contacto.",
+  "Análisis de las búsquedas reales de tus clientes y claridad comercial de tu web en el primer contacto.",
 ];
 
 const CORE_DELIVERABLES = [
-  "Saneamiento directo sobre tu plataforma web vigente sin interrumpir LMS, turneros ni ERP.",
+  "Saneamiento directo sobre tu plataforma web vigente cuando permite edición técnica suficiente.",
   "Grafo JSON-LD validado (Organization, Service, Course, FAQPage) con identidad Rosario, Santa Fe, Argentina.",
-  "Arquitectura semántica bilingüe ES/EN y bloques de respuesta citables con señales E-E-A-T.",
+  "Arquitectura semántica en español orientada a intención comercial y bloques citables E-E-A-T.",
   "Medición limpia de clics a WhatsApp, formularios y conversiones calificadas.",
 ];
 
@@ -79,8 +79,8 @@ export default function SeoGeoPage() {
         ]}
         kicker="Escalones 01 & 02 · Visibilidad y Confiabilidad"
         title="Diagnóstico (3–5 días) y"
-        accentTitle="Core SEO + GEO sin Migraciones"
-        subtitle="Auditamos tu ecosistema real antes de proponer desarrollo y saneamos Google + motores de IA (ChatGPT, Gemini, Perplexity) directo sobre tu web vigente."
+        accentTitle="Posicionamiento SEO en Google & IA (GEO)"
+        subtitle="Auditamos tu ecosistema real antes de proponer cambios y optimizamos Google + motores de IA (ChatGPT, Gemini, Perplexity) sobre tu web actual siempre que sea viable, o te recomendamos migrar solo si la plataforma lo impide."
         actions={[
           {
             label: "Solicitar Diagnóstico (3–5 días)",
@@ -149,15 +149,16 @@ export default function SeoGeoPage() {
                       className="h-1.5 w-1.5 bg-ido-terracota"
                       aria-hidden="true"
                     />
-                    <span>Escalón 02 · Core (Sin migraciones)</span>
+                    <span>Escalón 02 · SEO en Google &amp; GEO</span>
                   </div>
                   <h2 className="mt-3 text-2xl font-semibold tracking-[-0.02em] text-white">
-                    Core SEO + GEO sobre tu plataforma vigente
+                    Optimización sobre tu sitio (o migración justificada)
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-ido-cream/90">
-                    Si tu sitio web actual cumple su función operativa, no lo
-                    tiramos: lo ordenamos técnica y semánticamente para atraer
-                    más clientes calificados.
+                    Si tu sitio web actual permite editar estructura y código,
+                    lo optimizamos directo ahí; si está en una plataforma
+                    cerrada que frena el crecimiento, recién ahí evaluamos
+                    desarrollar o migrar.
                   </p>
                   <ul className="mt-4 space-y-2.5 text-sm text-white/95">
                     {CORE_DELIVERABLES.map((item) => (

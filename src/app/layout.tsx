@@ -31,9 +31,9 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://idotech.ar"),
   title:
-    "IDO Tech · Ingeniería de Oportunidades | SEO, GEO, WhatsApp IA & Formación",
+    "IDO Tech · Agencia SEO y GEO en Rosario | Posicionamiento Google, IA y WhatsApp Automatizado",
   description:
-    "IDO Tech (Ingeniería de Oportunidades) — Consultora B2B en Rosario, Santa Fe, Argentina. Diagnóstico digital en 3–5 días, SEO y GEO sin migraciones, automatizaciones WhatsApp/IA, desarrollo web y software a medida, Formación IT & IA e Inglés ESP.",
+    "Consultora B2B en Rosario, Santa Fe, Argentina. Posicionamiento SEO en Google y ChatGPT/Gemini (GEO), automatización de WhatsApp con IA y audios, desarrollo web SEO y software a medida, Formación IT & IA e Inglés Corporativo.",
   alternates: {
     canonical: "https://idotech.ar/",
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "IDO Tech · Sistemas que posicionan. Lenguaje que convierte.",
     description:
-      "Ingeniería de Oportunidades: SEO, GEO, automatizaciones calibradas en WhatsApp/CRM, software a medida, Formación IT & IA e Inglés ESP desde Rosario para Argentina y LATAM.",
+      "Posicionamiento SEO en Google e IA (GEO), WhatsApp automatizado que entiende audios, desarrollo web y software a medida, Inglés ESP y capacitación IT/IA desde Rosario para Argentina y Latinoamérica.",
     url: "https://idotech.ar/",
     siteName: "IDO Tech",
     locale: "es_AR",
@@ -52,9 +52,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "IDO Tech · Ingeniería de Oportunidades | SEO, GEO & Automatización Calibrada",
+      "IDO Tech · Posicionamiento SEO en Google e IA (GEO) & Automatización WhatsApp",
     description:
-      "Consultora B2B en Rosario, Santa Fe, Argentina. Ingeniería de software y lingüística aplicada para visibilidad, confiabilidad, ventas y rentabilidad.",
+      "Consultora B2B en Rosario, Santa Fe, Argentina. Más visibilidad, confiabilidad, clientes, ventas y rentabilidad.",
   },
 };
 

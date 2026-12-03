@@ -27,80 +27,80 @@ const BRIDGE_SCENARIOS: BridgeScenario[] = [
   {
     id: "seo",
     tab: "SEO + GEO",
-    systemsEyebrow: "[ SISTEMAS · POSICIONAMIENTO ORGÁNICO",
-    systemsTitle: "Saneamos tu web actual sin migrar",
+    systemsEyebrow: "[ POSICIONAMIENTO EN GOOGLE E IA",
+    systemsTitle: "Visibilidad orgánica y auditoría técnica real",
     systemsRows: [
       {
-        label: "Plataforma actual",
-        detail: "Tu sitio web y herramientas operativas intactos",
+        label: "Tu web actual",
+        detail: "Optimizamos tu sitio si admite edición técnica; si es cerrada, evaluamos migrar",
       },
       {
-        label: "Google e IA (GEO)",
-        detail: "Estructura clara para buscadores y asistentes de IA",
+        label: "Google y buscadores IA",
+        detail: "Ordenamos código, datos estructurados y contenidos para búsquedas reales",
       },
       {
-        label: "Medición real",
-        detail: "GA4, GTM, Google Ads y LinkedIn trazados",
+        label: "Medición comercial",
+        detail: "GA4, GTM, Google Ads y LinkedIn trazando consultas reales",
       },
     ],
-    languageEyebrow: "LENGUAJE · VISIBILIDAD Y CONFIABILIDAD",
+    languageEyebrow: "MENSAJE CLARO QUE CONVIERTE",
     languageBody:
-      "Ordenamos tu mensaje comercial en español e inglés para que tus clientes, Google, ChatGPT, Gemini y Perplexity entiendan exactamente qué hacés y por qué elegirte.",
-    outcomeTitle: "Sin migraciones forzadas · Diagnóstico inicial en 3–5 días",
+      "Alineamos la propuesta de tu empresa con las búsquedas reales de tus clientes para que Google, ChatGPT, Gemini y Perplexity entiendan exactamente qué hacés y por qué elegirte.",
+    outcomeTitle: "Criterio técnico honesto · Diagnóstico inicial en 3–5 días",
     impactLine:
-      "Más visibilidad, confiabilidad y consultas calificadas directo sobre tu sitio actual.",
+      "Más visibilidad orgánica, confiabilidad y consultas calificadas para tu negocio.",
   },
   {
     id: "whatsapp",
     tab: "WhatsApp IA",
-    systemsEyebrow: "[ SISTEMAS · AUTOMATIZACIÓN 24/7",
-    systemsTitle: "WhatsApp, audios y agenda conectados",
+    systemsEyebrow: "[ AUTOMATIZACIÓN WHATSAPP CON IA",
+    systemsTitle: "Atención que entiende audios y agenda sola",
     systemsRows: [
       {
         label: "Notas de voz",
-        detail: "Transcripción automática de audios con Whisper",
+        detail: "Transcripción automática de audios en español argentino con Whisper",
       },
       {
-        label: "Atención continua",
-        detail: "Respuesta en segundos las 24 hs, sin perder consultas",
+        label: "Atención 24/7",
+        detail: "Respuesta en segundos las 24 hs sin perder consultas fuera de horario",
       },
       {
         label: "CRM y Calendar",
-        detail: "Calificación automática y reunión agendada",
+        detail: "Calificación automática de leads y reunión confirmada en agenda",
       },
     ],
-    languageEyebrow: "LENGUAJE · REGULACIÓN CONVERSACIONAL",
+    languageEyebrow: "ATENCIÓN CERCANA SIN SONAR ROBÓTICO",
     languageBody:
-      "Cada respuesta está calibrada por Lic. Jorgelina Vernuccio: tono cercano, manejo de objeciones reales y derivación humana en el momento justo.",
+      "Cada respuesta está calibrada por Lic. Jorgelina Vernuccio: tono humano, manejo de objeciones reales y derivación oportuna al equipo comercial.",
     outcomeTitle: "Atención continua 24/7 · Caso Zellart (+20% en CRM)",
     impactLine:
-      "Más ventas fuera de horario sin sonar como un bot frío ni perder leads.",
+      "Más ventas y menos carga operativa sin perder leads fuera de horario.",
   },
   {
     id: "formacion",
     tab: "Equipos & IA",
-    systemsEyebrow: "[ SISTEMAS · FORMACIÓN IT & IA Y SOFTWARE",
-    systemsTitle: "Capacitación práctica y software a medida",
+    systemsEyebrow: "[ SOFTWARE A MEDIDA Y FORMACIÓN IT & IA",
+    systemsTitle: "Desarrollo web SEO, software y capacitación",
     systemsRows: [
       {
+        label: "Web SEO y software",
+        detail: "Sitios rápidos desde cero e integraciones entre web, CRM, ERP y turneros",
+      },
+      {
         label: "Formación IT & IA",
-        detail: "Talleres in-company y mentorías con simuladores en vivo",
+        detail: "Talleres in-company y mentorías 1-a-1 para equipos no técnicos y PMs",
       },
       {
-        label: "Desarrollo a medida",
-        detail: "Sitios SEO/GEO e integraciones entre web, CRM y ERP",
-      },
-      {
-        label: "Foco en rentabilidad",
-        detail: "Decisiones técnicas claras para equipos no técnicos",
+        label: "Foco en negocio",
+        detail: "Decisiones claras de tecnología, costos y prioridades sin jerga innecesaria",
       },
     ],
-    languageEyebrow: "LENGUAJE · INGLÉS ESP Y EQUIPOS PRODUCTIVOS",
+    languageEyebrow: "INGLÉS CORPORATIVO Y EQUIPOS PRODUCTIVOS",
     languageBody:
       "No son clases particulares de inglés general: entrenamos a gerentes, supervisores y mandos medios en presentaciones de propuesta de valor y dinámicas psicosociales de equipos.",
     outcomeTitle: "Modalidad in-company y mentorías 1-a-1",
     impactLine:
-      "Comunicación ejecutiva ES/EN, cohesión operativa y decisiones más rentables.",
+      "Equipos alineados, mejor comunicación ejecutiva y mayor rentabilidad.",
   },
 ];
 
@@ -162,11 +162,11 @@ export function HeroMonolithBridge() {
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[10px] leading-relaxed tracking-[0.14em] uppercase sm:text-[11px]">
             <span className="text-ido-bruma/85">
-              IDO Tech — Ingeniería de Oportunidades · Rosario, AR · LATAM &amp;
-              ES/EN
+              IDO Tech — Ingeniería de Oportunidades · Rosario, Santa Fe ·
+              Argentina y LATAM
             </span>
             <span className="hidden text-ido-terracota-claro/90 sm:inline">
-              SISTEMAS [ + LENGUAJE
+              SEO · GEO · WHATSAPP IA
             </span>
           </div>
           <div className="h-px w-full bg-white/12" aria-hidden="true" />
@@ -186,10 +186,10 @@ export function HeroMonolithBridge() {
 
           <div className="flex flex-col items-start gap-6 lg:col-span-5">
             <p className="text-[15px] leading-relaxed text-ido-bruma/95 sm:text-[17px]">
-              SEO/GEO sin migraciones, automatizaciones WhatsApp 24/7, software
-              a medida, Inglés ESP para equipos y Formación IT &amp; IA para
-              impulsar visibilidad, confiabilidad, más clientes, más ventas y
-              rentabilidad.
+              Posicionamiento SEO en Google y en ChatGPT/IA (GEO), automatización
+              de WhatsApp con IA que entiende audios, desarrollo web y software a
+              medida, inglés corporativo y capacitación IT/IA para generar más
+              visibilidad, confiabilidad, clientes, ventas y rentabilidad.
             </p>
             <div className="flex w-full flex-col items-stretch gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <Link

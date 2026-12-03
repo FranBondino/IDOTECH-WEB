@@ -13,14 +13,14 @@ const PAGE_URL = "https://idotech.ar/servicios";
 
 export const metadata: Metadata = {
   title:
-    "Servicios B2B — SEO/GEO, Automatización WhatsApp IA, Software & Inglés ESP | IDO Tech",
+    "Servicios B2B — SEO Google, GEO en IA, WhatsApp IA, Software & Inglés ESP | IDO Tech",
   description:
-    "Modelo Land & Expand desde Rosario, Santa Fe: Diagnóstico con evidencia (3–5 días), Core SEO + GEO sin migraciones, Automatizaciones 24/7, Desarrollo Web & Software a medida e Inglés con Fines Específicos (ESP) y Team Building.",
+    "Servicios B2B desde Rosario, Santa Fe: Diagnóstico con evidencia (3–5 días), Posicionamiento SEO en Google y GEO en IA, Automatizaciones WhatsApp 24/7, Desarrollo Web & Software a medida, Inglés Corporativo y Formación IT & IA.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Servicios B2B orientados a visibilidad, clientes y rentabilidad | IDO Tech",
     description:
-      "Escalones concretos sin migraciones traumáticas para ganar visibilidad en Google e IA, confiabilidad operativa, ventas y rentabilidad.",
+      "Soluciones concretas para ganar visibilidad en Google e IA, confiabilidad operativa, ventas y rentabilidad sin migraciones innecesarias.",
     url: PAGE_URL,
   },
 };
@@ -61,9 +61,9 @@ const METHODOLOGY_STEPS = [
     desc: "Auditamos indexación, píxeles (GA4, GTM, Ads, LinkedIn) y presencia real en Google, ChatGPT, Gemini y Perplexity antes de cotizar desarrollo.",
   },
   {
-    step: "Paso 02 · Sin migraciones",
-    title: "Saneamiento SEO + GEO sobre tu web actual",
-    desc: "Ordenamos HTML, JSON-LD, arquitectura ES/EN y analítica sobre tu plataforma web vigente sin frenar LMS, turneros ni ERP.",
+    step: "Paso 02 · Viabilidad real",
+    title: "Optimización SEO + GEO (o migración solo si hace falta)",
+    desc: "Ordenamos HTML, JSON-LD, arquitectura semántica y analítica sobre tu plataforma web vigente cuando permite acceso técnico, o planificamos desarrollo nuevo si es cerrada.",
   },
   {
     step: "Paso 03 · Expansión 24/7",
@@ -88,7 +88,7 @@ export default function ServiciosHubPage() {
         kicker="Portafolio B2B · Modelo Land & Expand"
         title="Servicios que aumentan"
         accentTitle="visibilidad, confiabilidad, ventas y rentabilidad"
-        subtitle="Empezamos por evidencia verificable en 3–5 días y optimizamos sin migraciones traumáticas. Cada línea ataca un cuello de botella comercial u operativo específico."
+        subtitle="Empezamos por evidencia verificable en 3–5 días y optimizamos tu web actual siempre que sea técnicamente viable (o desarrollamos a medida si la plataforma lo impide)."
         actions={[
           {
             label: "Solicitar diagnóstico (3–5 días)",

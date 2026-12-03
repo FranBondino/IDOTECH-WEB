@@ -60,7 +60,7 @@ export default function NosotrosPage() {
         kicker="Equipo Directivo · Rosario, Santa Fe, Argentina"
         title="Ingeniería de software y"
         accentTitle="lingüística aplicada en el mismo equipo"
-        subtitle="Trabajamos de forma directa con cada organización de Argentina, LATAM y cuentas en inglés ES/EN para alinear visibilidad técnica, conversión humana y rentabilidad."
+        subtitle="Trabajamos de forma directa con empresas de Rosario, Argentina y Latinoamérica para alinear visibilidad en buscadores e IA, atención comercial en WhatsApp y rentabilidad."
         actions={[
           {
             label: "Solicitar Diagnóstico (3–5 días)",

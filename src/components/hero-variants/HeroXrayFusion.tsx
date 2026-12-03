@@ -109,10 +109,11 @@ export function HeroXrayFusion() {
             </h1>
 
             <p className="xray-hero-reveal mt-6 max-w-xl text-base leading-[1.65] text-ido-slate sm:text-[17px]">
-              SEO/GEO sin migraciones, automatizaciones WhatsApp 24/7,
-              desarrollo a medida, Inglés ESP para mandos y equipos productivos,
-              y Formación IT &amp; IA para aumentar visibilidad, confiabilidad,
-              más clientes, más ventas y rentabilidad.
+              Posicionamiento SEO en Google y en IA (GEO), automatizaciones
+              WhatsApp 24/7 con audios, desarrollo a medida, Inglés ESP para
+              mandos y equipos productivos, y Formación IT &amp; IA para aumentar
+              visibilidad, confiabilidad, más clientes, más ventas y
+              rentabilidad.
             </p>
 
             <div className="xray-hero-reveal mt-9 flex flex-wrap items-center gap-4">
@@ -220,8 +221,8 @@ export function HeroXrayFusion() {
                 <div className="my-auto ml-auto flex w-full max-w-[420px] flex-col gap-3.5">
                   <div className="rounded-xl border border-ido-ink/6 bg-[#F5F3EE] p-4 sm:p-5">
                     <p className="text-[13.5px] leading-relaxed text-ido-ink sm:text-[15px]">
-                      “Escuché tu audio: trabajamos directo sobre tu sitio
-                      actual sin migraciones forzadas. Empezamos con un
+                      “Escuché tu audio: primero auditamos si podemos optimizar
+                      tu web actual o si conviene migrar. Empezamos con un
                       diagnóstico con evidencia en 3–5 días.”
                     </p>
                   </div>
@@ -272,7 +273,7 @@ export function HeroXrayFusion() {
                     +20% CRM · Zellart
                   </div>
                   <span className="font-mono text-[11px] text-ido-slate">
-                    Atención 24/7 · 0 migraciones
+                    Atención 24/7 · Diagnóstico 3–5 días
                   </span>
                 </div>
               </div>

@@ -6,6 +6,7 @@ import { motion, MotionConfig } from "motion/react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { RouteProgressBar } from "./BrandPreloader";
+import { WhatsAppFloat } from "./WhatsAppFloat";
 import { EDITORIAL_EASE, IntroProvider } from "./MotionPrimitives";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
@@ -46,6 +47,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         </main>
 
         <Footer />
+        <WhatsAppFloat />
       </IntroProvider>
     </MotionConfig>
   );
