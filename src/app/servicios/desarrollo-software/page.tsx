@@ -207,7 +207,7 @@ export default function DesarrolloSoftwarePage() {
         id="casos-web"
         kicker="Proyectos en producción · Web, APIs & Bots"
         heading="Arquitectura real en tienda e-commerce, web comercial y bots de ventas"
-        subtitle="Proyectos reales en producción liderados por Ing. Francisco Bondino: e-commerce integrado a ERP (Dos Soles), web técnica desde cero (ImpoAcuatiq) y optimización del agente omnicanal de cobro y firma digital Sofía en IGA."
+        subtitle="Proyectos y trayectoria en producción liderados por Ing. Francisco Bondino: e-commerce integrado a ERP (Dos Soles), web técnica desde cero (ImpoAcuatiq) y optimización del agente omnicanal Sofía durante su etapa en IGA."
         surface="cream"
       />
 

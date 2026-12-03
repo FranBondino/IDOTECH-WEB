@@ -456,9 +456,9 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
       "Ing. Francisco Bondino trabajando en arquitectura de sistemas e IA",
     actionCaption: "Arquitectura de sistemas, SEO/GEO e IA aplicada",
     executiveBio:
-      "Ingeniero en Sistemas Informáticos (UAI, Rosario), idiomas ES/EN C2/JP N3; Líder en Sistemas y Automatización en Clave Consultora. Optimizó el agente comercial Sofía en IGA Red Internacional (WhatsApp + Instagram), logrando pasar de 9 a un promedio de ~33 matrículas cerradas en Rosario con flujo completo de cupo, cobro, matriculación y firma digital en múltiples filiales, optimizó Dos Soles (+332% facturación web mensual y compras vía IA) y desarrolló ImpoAcuatiq (SEO/GEO 100/100).",
+      "Ingeniero en Sistemas Informáticos (UAI, Rosario), idiomas ES/EN C2/JP N3; Líder en Sistemas y Automatización en Clave Consultora. Durante su etapa en IGA Red Internacional optimizó el agente comercial Sofía (WhatsApp + Instagram), logrando pasar de 9 a un promedio de ~33 matrículas cerradas en Rosario con flujo completo de cupo, cobro, matriculación y firma digital en múltiples filiales; como socio de IDO Tech optimizó Dos Soles (+332% facturación web mensual y compras vía IA) y desarrolló ImpoAcuatiq (SEO/GEO 100/100).",
     bullets: [
-      "Ingeniero en Sistemas Informáticos (UAI, Rosario). Idiomas: ES nativo · EN C2 · JP JLPT N3. Optimizó el agente comercial Sofía en IGA Red Internacional (WhatsApp + Instagram), elevando sus cierres de 9 a un promedio de ~33 matrículas en Rosario con cobro, alta y firma digital en múltiples filiales.",
+      "Ingeniero en Sistemas Informáticos (UAI, Rosario). Idiomas: ES nativo · EN C2 · JP JLPT N3. Durante su etapa en IGA Red Internacional optimizó el agente comercial Sofía (WhatsApp + Instagram), elevando sus cierres de 9 a un promedio de ~33 matrículas en Rosario con cobro, alta y firma digital en múltiples filiales.",
       "Líder en Sistemas y Automatización en Clave Consultora; autor de los casos verificados Dos Soles (+332% facturación web mensual, 8 landings SEO/GEO y compras vía IA) e ImpoAcuatiq (web desde cero, calculadora por m² y SEO/GEO 100/100).",
       "Docente y director de los programas prácticos in-company y mentorías de IDO Tech · Formación IT & IA para PMs y perfiles no técnicos.",
     ],

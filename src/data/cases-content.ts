@@ -434,16 +434,16 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
   },
   {
     id: "iga-sofia",
-    code: "CASO 03 · BOT DE VENTAS IA · WHATSAPP + INSTAGRAM",
+    code: "TRAYECTORIA PREVIA · BOT DE VENTAS IA · WHATSAPP + INSTAGRAM",
     brand: "IGA Red Internacional · Bot Sofía",
     domain: "iga-la.com",
     liveUrl: "https://iga-la.com/",
     title: "IGA Red Internacional — Bot de Ventas Sofía (WhatsApp + Instagram)",
     sectorLocation:
       "Rosario y Múltiples Filiales LATAM · Red Internacional de Gastronomía",
-    lead: "Ing. Francisco Bondino · Optimización de Agente IA & Flujo Comercial Omnicanal",
+    lead: "Ing. Francisco Bondino · Optimización del agente durante su etapa en IGA",
     summary:
-      "Optimización integral de Sofía, el agente comercial conectado en simultáneo a WhatsApp e Instagram, logrando que pase de cerrar 9 matrículas a un promedio de ~33 en la sede de Rosario con el flujo completo de punta a punta —averiguación de cupo, cobro, matriculación del alumno y envío del contrato para firma digital— operativo en múltiples filiales de IGA.",
+      "Durante su etapa en IGA Red Internacional, Ing. Francisco Bondino lideró la optimización integral de Sofía, el agente comercial conectado en simultáneo a WhatsApp e Instagram, logrando que pase de cerrar 9 matrículas a un promedio de ~33 en la sede de Rosario con el flujo completo de punta a punta —averiguación de cupo, cobro, matriculación del alumno y envío del contrato para firma digital— operativo en múltiples filiales.",
     metrics: [
       {
         value: "9 -> ~33",
@@ -486,7 +486,7 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
       },
     ],
     growthFootnote:
-      "Resultado tras la optimización del agente Sofía en la sede de Rosario; agente operativo en múltiples filiales de IGA Red Internacional.",
+      "Trabajo realizado por Ing. Francisco Bondino durante su etapa en IGA Red Internacional — experiencia que hoy aplicamos en automatizaciones B2B de IDO Tech.",
     screenshots: [
       {
         id: "iga-home",
@@ -495,7 +495,7 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
         alt: "Captura real de la plataforma oficial de IGA Red Internacional (iga-la.com)",
         livePath: "iga-la.com/",
         caption:
-          "Ecosistema educativo de IGA Red Internacional donde Sofía atiende consultas de WhatsApp e Instagram y cierra matrículas entre múltiples sedes.",
+          "Plataforma oficial de IGA Red Internacional (iga-la.com), cuyo desarrollo web también fue finalizado por Ing. Francisco Bondino durante su etapa en la empresa y donde Sofía atiende consultas de WhatsApp e Instagram.",
       },
     ],
     workBullets: [
