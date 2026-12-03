@@ -208,8 +208,10 @@ export default function SeoGeoPage() {
 
       <EngineeringCasesSection
         id="casos-seo-geo"
+        caseIds={["dossoles", "impoacuatiq"]}
         kicker="Evidencia en producción · SEO & GEO"
         heading="Resultados verificados en Google y motores de IA"
+        subtitle="Dos implementaciones recientes en producción lideradas por Ing. Francisco Bondino con métricas auditadas en Google Analytics 4, Google Search Console y búsquedas en IA."
         surface="white"
       />
 

@@ -29,7 +29,7 @@ export default function HomePage() {
       />
       <EngineeringCasesSection
         id="casos-ingenieria"
-        kicker="04 — Casos reales · Web, SEO & GEO"
+        kicker="04 — Casos reales · Web, SEO/GEO & Bots IA"
         surface="white"
         showSeoLink
       />

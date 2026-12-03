@@ -205,8 +205,9 @@ export default function DesarrolloSoftwarePage() {
 
       <EngineeringCasesSection
         id="casos-web"
-        kicker="Proyectos en producción · Web & Integraciones"
-        heading="Arquitectura real en tienda e-commerce y web comercial"
+        kicker="Proyectos en producción · Web, APIs & Bots"
+        heading="Arquitectura real en tienda e-commerce, web comercial y bots de ventas"
+        subtitle="Implementaciones reales en producción lideradas por Ing. Francisco Bondino: e-commerce integrado a ERP (Dos Soles), web técnica desde cero (ImpoAcuatiq) y bot omnicanal de cobro y firma digital (Sofía en IGA)."
         surface="cream"
       />
 

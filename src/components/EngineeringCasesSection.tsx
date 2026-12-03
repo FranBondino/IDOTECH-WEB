@@ -7,11 +7,17 @@ import {
   ArrowRight,
   ArrowUpRight,
   BarChart3,
+  BotMessageSquare,
   Check,
+  CreditCard,
+  FileSignature,
   Globe2,
   Layers3,
+  MessageSquare,
   Search,
   Sparkles,
+  UserCheck,
+  Workflow,
 } from "lucide-react";
 import {
   ENGINEERING_CASES,
@@ -19,7 +25,15 @@ import {
 } from "@/data/cases-content";
 import { EDITORIAL_EASE, Reveal } from "./MotionPrimitives";
 
-type DossierTabId = "trabajo" | "landings" | "queries";
+type DossierTabId = "trabajo" | "landings" | "flujo" | "queries";
+
+const FLOW_STAGE_ICONS = [
+  MessageSquare,
+  Search,
+  CreditCard,
+  UserCheck,
+  FileSignature,
+];
 
 function CaseDossierCard({
   item,
@@ -29,16 +43,50 @@ function CaseDossierCard({
   index: number;
 }) {
   const reduced = useReducedMotion();
+  const hasFlowDiagram = Boolean(item.flowStages && item.flowStages.length > 0);
   const [shotIdx, setShotIdx] = useState(0);
   const [activeTab, setActiveTab] = useState<DossierTabId>("trabajo");
 
-  const activeShot = item.screenshots[shotIdx] ?? item.screenshots[0];
+  // When a case has an interactive architectural flow diagram, index 0 renders the 5-stage pipeline
+  // and subsequent indices render real screenshots.
+  const shotOffset = hasFlowDiagram ? 1 : 0;
+  const activeShot =
+    shotIdx >= shotOffset
+      ? item.screenshots[shotIdx - shotOffset] ?? item.screenshots[0]
+      : null;
+
+  const visualTabs = [
+    ...(hasFlowDiagram
+      ? [{ id: "flow-diagram", tabLabel: "01 Flujo Sofía (WA + IG)", path: "bot-sofia · WhatsApp + Instagram" }]
+      : []),
+    ...item.screenshots.map((s) => ({
+      id: s.id,
+      tabLabel: s.tabLabel,
+      path: s.livePath,
+    })),
+  ];
+
+  const activeChromePath =
+    visualTabs[shotIdx]?.path ?? item.screenshots[0]?.livePath ?? item.domain;
 
   const tabs: Array<{ id: DossierTabId; label: string }> = [
     {
       id: "trabajo",
-      label: item.id === "dossoles" ? "SEO, GEO & E-commerce" : "Web, SEO & GEO",
+      label:
+        item.id === "dossoles"
+          ? "SEO, GEO & E-commerce"
+          : item.id === "iga-sofia"
+            ? "Arquitectura & Alcance"
+            : "Web, SEO & GEO",
     },
+    ...(item.flowStages?.length
+      ? [
+          {
+            id: "flujo" as const,
+            label: `Flujo en ${item.flowStages.length} etapas`,
+          },
+        ]
+      : []),
     ...(item.landings?.length
       ? [
           {
@@ -47,10 +95,14 @@ function CaseDossierCard({
           },
         ]
       : []),
-    {
-      id: "queries",
-      label: "Queries Google & IA",
-    },
+    ...(item.queries.length > 0
+      ? [
+          {
+            id: "queries" as const,
+            label: "Queries Google & IA",
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -98,10 +150,10 @@ function CaseDossierCard({
                     className="h-2 w-2 shrink-0 rounded-full bg-ido-terracota"
                     aria-hidden="true"
                   />
-                  <span className="truncate">{activeShot.livePath}</span>
+                  <span className="truncate">{activeChromePath}</span>
                 </div>
                 <span className="shrink-0 font-mono text-[10px] tracking-wider text-white/60 uppercase">
-                  Captura real
+                  {activeShot ? "Captura real" : "Flujo en producción"}
                 </span>
               </div>
 
@@ -109,22 +161,77 @@ function CaseDossierCard({
                 id={`${item.id}-shot-panel`}
                 role="tabpanel"
                 aria-labelledby={`${item.id}-shot-tab-${shotIdx}`}
-                className="relative aspect-[16/10] w-full overflow-hidden bg-[#0D2630]"
+                className={`relative w-full overflow-hidden bg-[#0D2630] ${
+                  activeShot ? "aspect-[16/10]" : "min-h-[340px] sm:aspect-[16/10]"
+                }`}
               >
                 <AnimatePresence mode="wait">
-                  <motion.img
-                    key={activeShot.src}
-                    src={activeShot.src}
-                    alt={activeShot.alt}
-                    width={1200}
-                    height={750}
-                    loading="lazy"
-                    initial={reduced ? false : { opacity: 0.35 }}
-                    animate={{ opacity: 1 }}
-                    exit={reduced ? undefined : { opacity: 0.35 }}
-                    transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                    className="h-full w-full object-cover object-top"
-                  />
+                  {activeShot ? (
+                    <motion.img
+                      key={activeShot.src}
+                      src={activeShot.src}
+                      alt={activeShot.alt}
+                      width={1200}
+                      height={750}
+                      loading="lazy"
+                      initial={reduced ? false : { opacity: 0.35 }}
+                      animate={{ opacity: 1 }}
+                      exit={reduced ? undefined : { opacity: 0.35 }}
+                      transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  ) : (
+                    <motion.div
+                      key="flow-diagram"
+                      initial={reduced ? false : { opacity: 0.35 }}
+                      animate={{ opacity: 1 }}
+                      exit={reduced ? undefined : { opacity: 0.35 }}
+                      transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                      className="flex h-full flex-col justify-between bg-[#081920] p-4 sm:p-5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                        <div className="inline-flex items-center gap-2 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-ido-terracota-claro uppercase">
+                          <BotMessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Sofía · Bot de Ventas IGA</span>
+                        </div>
+                        <span className="font-mono text-[10px] text-ido-bruma/80">
+                          WhatsApp + Instagram · Múltiples filiales
+                        </span>
+                      </div>
+
+                      <div className="my-auto grid grid-cols-1 gap-2 py-2 sm:grid-cols-2">
+                        {(item.flowStages ?? []).map((stage, sIdx) => {
+                          const Icon = FLOW_STAGE_ICONS[sIdx] ?? Workflow;
+                          const isLast = sIdx === (item.flowStages?.length ?? 0) - 1;
+                          return (
+                            <div
+                              key={stage.step}
+                              className={`flex items-start gap-2.5 rounded-lg border border-white/12 bg-white/[0.04] px-3 py-2 ${
+                                isLast ? "sm:col-span-2" : ""
+                              }`}
+                            >
+                              <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded border border-white/15 bg-[#0D2630] text-ido-terracota-claro">
+                                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                              </div>
+                              <div className="min-w-0">
+                                <div className="font-mono text-[10px] font-semibold text-ido-bruma/85">
+                                  {stage.step} · {stage.channel}
+                                </div>
+                                <div className="text-xs font-semibold text-white">
+                                  {stage.title}
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 font-mono text-[10.5px] text-ido-bruma/85">
+                        <span>Sede Rosario: 9 -&gt; ~33 matrículas promedio</span>
+                        <span className="text-ido-terracota-claro">Cierre completo sin carga manual</span>
+                      </div>
+                    </motion.div>
+                  )}
                 </AnimatePresence>
               </div>
             </div>
@@ -133,14 +240,14 @@ function CaseDossierCard({
             <div className="space-y-2.5">
               <div
                 role="tablist"
-                aria-label={`Capturas verificadas de ${item.brand}`}
+                aria-label={`Vistas verificadas de ${item.brand}`}
                 className="flex flex-wrap gap-2"
               >
-                {item.screenshots.map((shot, idx) => {
+                {visualTabs.map((vTab, idx) => {
                   const selected = idx === shotIdx;
                   return (
                     <button
-                      key={shot.id}
+                      key={vTab.id}
                       id={`${item.id}-shot-tab-${idx}`}
                       type="button"
                       role="tab"
@@ -153,13 +260,15 @@ function CaseDossierCard({
                           : "border-ido-ink/15 bg-ido-cream/70 text-ido-slate hover:border-ido-ink/35 hover:text-ido-ink"
                       }`}
                     >
-                      {shot.tabLabel}
+                      {vTab.tabLabel}
                     </button>
                   );
                 })}
               </div>
               <p className="text-xs leading-relaxed text-ido-slate">
-                {activeShot.caption}
+                {activeShot
+                  ? activeShot.caption
+                  : "Flujo transaccional en vivo de Sofía: responde por WhatsApp e Instagram, consulta cupo real, cobra en línea, matricula al alumno y envía el contrato para firma digital."}
               </p>
             </div>
 
@@ -168,7 +277,9 @@ function CaseDossierCard({
               <div className="rounded-xl border border-ido-ink/12 bg-ido-cream/65 p-4 sm:p-5">
                 <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-ido-steel uppercase">
                   <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Evolución mensual verificada · Oct vs. Nov 2026</span>
+                  <span>
+                    {item.growthTitle ?? "Impacto comercial verificado"}
+                  </span>
                 </div>
 
                 <div className="mt-4 space-y-3.5">
@@ -295,6 +406,34 @@ function CaseDossierCard({
                     </ul>
                   )}
 
+                  {activeTab === "flujo" && item.flowStages && (
+                    <div className="space-y-2.5">
+                      <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium text-ido-slate">
+                        <Workflow className="h-3.5 w-3.5 text-ido-steel" aria-hidden="true" />
+                        <span>
+                          Flujo comercial completo en WhatsApp e Instagram (punta a punta)
+                        </span>
+                      </div>
+                      <div className="divide-y divide-ido-ink/10 rounded-xl border border-ido-ink/12 bg-ido-cream/35">
+                        {item.flowStages.map((stage) => (
+                          <div key={stage.step} className="px-3.5 py-2.5">
+                            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                              <span className="font-mono text-xs font-semibold text-ido-ink">
+                                {stage.step} · {stage.title}
+                              </span>
+                              <span className="font-mono text-[10.5px] font-semibold text-ido-terracota-text">
+                                {stage.channel}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 text-xs text-ido-slate">
+                              {stage.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {activeTab === "landings" && item.landings && (
                     <div className="space-y-2.5">
                       <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium text-ido-slate">
@@ -374,19 +513,25 @@ function CaseDossierCard({
 
 export function EngineeringCasesSection({
   id = "casos-ingenieria",
-  kicker = "04 — Casos reales · Web, SEO & GEO",
-  heading = "Resultados reales en Google, motores de IA y ventas e-commerce",
-  subtitle = "Dos implementaciones recientes en producción lideradas por Ing. Francisco Bondino con métricas auditadas en Google Analytics 4, Google Search Console y búsquedas en IA.",
+  caseIds,
+  kicker = "04 — Casos reales · Web, SEO/GEO & Bots IA",
+  heading = "Resultados reales en Google, motores de IA, e-commerce y bots de ventas",
+  subtitle = "Implementaciones reales en producción lideradas por Ing. Francisco Bondino con evidencia en Google Analytics 4, Search Console, búsquedas en IA y automatización comercial.",
   surface = "white",
   showSeoLink = false,
 }: {
   id?: string;
+  caseIds?: Array<EngineeringCase["id"]>;
   kicker?: string;
   heading?: string;
   subtitle?: string;
   surface?: "white" | "cream";
   showSeoLink?: boolean;
 }) {
+  const visibleCases = caseIds?.length
+    ? ENGINEERING_CASES.filter((c) => caseIds.includes(c.id))
+    : ENGINEERING_CASES;
+
   return (
     <section
       id={id}
@@ -426,7 +571,7 @@ export function EngineeringCasesSection({
         </Reveal>
 
         <div className="mt-12 space-y-10">
-          {ENGINEERING_CASES.map((item, idx) => (
+          {visibleCases.map((item, idx) => (
             <CaseDossierCard key={item.id} item={item} index={idx} />
           ))}
         </div>

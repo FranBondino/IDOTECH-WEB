@@ -35,8 +35,15 @@ export interface CaseQueryItem {
   note: string;
 }
 
+export interface CaseFlowStage {
+  step: string;
+  title: string;
+  channel: string;
+  detail: string;
+}
+
 export interface EngineeringCase {
-  id: "dossoles" | "impoacuatiq";
+  id: "dossoles" | "impoacuatiq" | "iga-sofia";
   code: string;
   brand: string;
   domain: string;
@@ -46,11 +53,13 @@ export interface EngineeringCase {
   lead: string;
   summary: string;
   metrics: CaseMetric[];
+  growthTitle?: string;
   growthBars?: CaseGrowthBar[];
   growthFootnote?: string;
   screenshots: CaseScreenshot[];
   workBullets: string[];
   landings?: CaseLandingRow[];
+  flowStages?: CaseFlowStage[];
   queries: CaseQueryItem[];
 }
 
@@ -89,6 +98,7 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
         detail: "+154% en 10 días · 0 errores en sitemaps",
       },
     ],
+    growthTitle: "Evolución mensual verificada · Oct vs. Nov 2026",
     growthBars: [
       {
         label: "Pedidos web totales (GA4)",
@@ -355,5 +365,116 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
         note: "Extrae el esquema constructivo de puente de adherencia Súper Kote® + Súper Brite® directamente de la estructura GEO.",
       },
     ],
+  },
+  {
+    id: "iga-sofia",
+    code: "CASO 03 · BOT DE VENTAS IA · WHATSAPP + INSTAGRAM",
+    brand: "IGA Red Internacional · Bot Sofía",
+    domain: "iga-la.com",
+    liveUrl: "https://iga-la.com/",
+    title: "IGA Red Internacional — Bot de Ventas Sofía (WhatsApp + Instagram)",
+    sectorLocation:
+      "Rosario y Múltiples Filiales LATAM · Red Internacional de Gastronomía",
+    lead: "Ing. Francisco Bondino · Diseño, Desarrollo & Integración Omnicanal CRM",
+    summary:
+      "Diseño e implementación de Sofía, el asistente comercial conectado en simultáneo a WhatsApp e Instagram que lleva el cierre de inscripciones de punta a punta —desde la averiguación de cupo hasta el cobro, la matriculación del alumno y el envío del contrato para firma digital— desplegado en múltiples filiales de IGA.",
+    metrics: [
+      {
+        value: "9 -> ~33",
+        label: "Matrículas cerradas promedio (Sede Rosario)",
+        detail: "~3,6x más inscripciones cerradas con flujo automatizado",
+      },
+      {
+        value: "WA + IG",
+        label: "Omnicanalidad comercial 24/7",
+        detail: "Conectado a WhatsApp e Instagram en producción",
+      },
+      {
+        value: "5 etapas",
+        label: "Cierre completo de punta a punta",
+        detail: "Cupo -> Cobro -> Matriculación -> Firma digital",
+      },
+      {
+        value: "Multi-filial",
+        label: "Escalado regional en IGA",
+        detail: "Implementado en múltiples sedes y filiales",
+      },
+    ],
+    growthTitle: "Impacto comercial verificado · Sede Rosario & Omnicanalidad",
+    growthBars: [
+      {
+        label: "Matrículas cerradas (Sede Rosario)",
+        beforeLabel: "Antes: 9",
+        afterLabel: "Sofía: ~33",
+        beforePct: 27,
+        afterPct: 100,
+        deltaLabel: "~3,6x promedio",
+      },
+      {
+        label: "Cobertura de canales comerciales",
+        beforeLabel: "Sede",
+        afterLabel: "WA + IG",
+        beforePct: 33,
+        afterPct: 100,
+        deltaLabel: "24/7 end-to-end",
+      },
+    ],
+    growthFootnote:
+      "Resultado comercial reportado en la sede de Rosario y arquitectura desplegada en múltiples filiales de IGA Red Internacional.",
+    screenshots: [
+      {
+        id: "iga-home",
+        tabLabel: "02 Sitio IGA (iga-la.com)",
+        src: "/images/cases/iga-web.jpg",
+        alt: "Captura real de la plataforma oficial de IGA Red Internacional (iga-la.com)",
+        livePath: "iga-la.com/",
+        caption:
+          "Ecosistema educativo de IGA Red Internacional donde Sofía atiende consultas de WhatsApp e Instagram y cierra matrículas entre múltiples sedes.",
+      },
+    ],
+    workBullets: [
+      "Asistente comercial Sofía conectado simultáneamente a WhatsApp e Instagram para absorber el volumen total de consultas sobre carreras y cursos cortos sin perder oportunidades fuera de horario.",
+      "Integración en vivo con la base y reglas de cada filial para verificar cupos disponibles, comisiones y horarios antes de iniciar la inscripción.",
+      "Cierre transaccional completo dentro de la conversación: cobro en línea de la matrícula, validación del pago y alta automática del alumno en el sistema de gestión.",
+      "Generación y envío automático del contrato académico listo para firma digital, eliminando pasos manuales entre captación e inscripción en múltiples filiales.",
+    ],
+    flowStages: [
+      {
+        step: "01",
+        title: "Consulta omnicanal",
+        channel: "WhatsApp + Instagram",
+        detail:
+          "Responde 24/7 por WhatsApp e Instagram DM, detecta la filial cercana y asesora sobre carreras y modalidades.",
+      },
+      {
+        step: "02",
+        title: "Averiguación de cupo",
+        channel: "Disponibilidad por filial",
+        detail:
+          "Consulta vacantes, turnos y comisiones en tiempo real según la sede elegida por el aspirante.",
+      },
+      {
+        step: "03",
+        title: "Cobro en línea",
+        channel: "Pasarela integrada",
+        detail:
+          "Envía el link de pago de la matrícula y confirma automáticamente la acreditación sin fricción manual.",
+      },
+      {
+        step: "04",
+        title: "Matriculación del alumno",
+        channel: "Alta automática en sistema",
+        detail:
+          "Registra los datos del estudiante y concreta la matriculación directa dentro del flujo institucional.",
+      },
+      {
+        step: "05",
+        title: "Contrato para firma digital",
+        channel: "Cierre legal automático",
+        detail:
+          "Dispara el contrato académico personalizado para firma digital y concluye la inscripción.",
+      },
+    ],
+    queries: [],
   },
 ];
