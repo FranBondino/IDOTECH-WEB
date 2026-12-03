@@ -804,7 +804,7 @@ export function EngineeringCasesSection({
   caseIds,
   kicker = "04 — Casos reales · Web, SEO/GEO & Bots IA",
   heading = "Resultados reales en Google, motores de IA, e-commerce y bots de ventas",
-  subtitle = "Implementaciones reales en producción lideradas por Ing. Francisco Bondino con evidencia en Google Analytics 4, Search Console, búsquedas en IA y automatización comercial.",
+  subtitle = "Implementaciones y optimizaciones reales en producción lideradas por Ing. Francisco Bondino con evidencia en Google Analytics 4, Search Console, búsquedas en IA y automatización comercial.",
   surface = "white",
   showSeoLink = false,
 }: {

@@ -441,14 +441,14 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
     title: "IGA Red Internacional — Bot de Ventas Sofía (WhatsApp + Instagram)",
     sectorLocation:
       "Rosario y Múltiples Filiales LATAM · Red Internacional de Gastronomía",
-    lead: "Ing. Francisco Bondino · Diseño, Desarrollo & Integración Omnicanal CRM",
+    lead: "Ing. Francisco Bondino · Optimización de Agente IA & Flujo Comercial Omnicanal",
     summary:
-      "Diseño e implementación de Sofía, el asistente comercial conectado en simultáneo a WhatsApp e Instagram que lleva el cierre de inscripciones de punta a punta —desde la averiguación de cupo hasta el cobro, la matriculación del alumno y el envío del contrato para firma digital— desplegado en múltiples filiales de IGA.",
+      "Optimización integral de Sofía, el agente comercial conectado en simultáneo a WhatsApp e Instagram, logrando que pase de cerrar 9 matrículas a un promedio de ~33 en la sede de Rosario con el flujo completo de punta a punta —averiguación de cupo, cobro, matriculación del alumno y envío del contrato para firma digital— operativo en múltiples filiales de IGA.",
     metrics: [
       {
         value: "9 -> ~33",
         label: "Matrículas cerradas promedio (Sede Rosario)",
-        detail: "~3,6x más inscripciones cerradas con flujo automatizado",
+        detail: "Optimización del agente: ~3,6x más inscripciones cerradas",
       },
       {
         value: "WA + IG",
@@ -470,8 +470,8 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
     growthBars: [
       {
         label: "Matrículas cerradas (Sede Rosario)",
-        beforeLabel: "Antes: 9",
-        afterLabel: "Sofía: ~33",
+        beforeLabel: "Previo: 9",
+        afterLabel: "Optimiz.: ~33",
         beforePct: 27,
         afterPct: 100,
         deltaLabel: "~3,6x promedio",
@@ -486,7 +486,7 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
       },
     ],
     growthFootnote:
-      "Resultado comercial reportado en la sede de Rosario y arquitectura desplegada en múltiples filiales de IGA Red Internacional.",
+      "Resultado tras la optimización del agente Sofía en la sede de Rosario; agente operativo en múltiples filiales de IGA Red Internacional.",
     screenshots: [
       {
         id: "iga-home",
@@ -499,7 +499,7 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
       },
     ],
     workBullets: [
-      "Asistente comercial Sofía conectado simultáneamente a WhatsApp e Instagram para absorber el volumen total de consultas sobre carreras y cursos cortos sin perder oportunidades fuera de horario.",
+      "Optimización del agente comercial Sofía —conectado en simultáneo a WhatsApp e Instagram— para mejorar la conversión y llevarlo de 9 a un promedio de ~33 matrículas cerradas en la sede de Rosario.",
       "Integración en vivo con la base y reglas de cada filial para verificar cupos disponibles, comisiones y horarios antes de iniciar la inscripción.",
       "Cierre transaccional completo dentro de la conversación: cobro en línea de la matrícula, validación del pago y alta automática del alumno en el sistema de gestión.",
       "Generación y envío automático del contrato académico listo para firma digital, eliminando pasos manuales entre captación e inscripción en múltiples filiales.",

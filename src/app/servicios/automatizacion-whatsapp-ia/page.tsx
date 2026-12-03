@@ -80,7 +80,7 @@ const BOT_FAIL_CAUSES = [
 ];
 
 const VERIFIED_BACKING = [
-  "Caso Bot Sofía en IGA Red Internacional (WhatsApp + Instagram): incrementó las matrículas cerradas en sede Rosario de 9 a un promedio de ~33 con flujo completo —averiguación de cupo, cobro, matriculación y envío de contrato para firma digital— desplegado en múltiples filiales (Ing. Francisco Bondino).",
+  "Caso Bot Sofía en IGA Red Internacional (WhatsApp + Instagram): optimización del agente comercial logrando pasar de 9 a un promedio de ~33 matrículas cerradas en sede Rosario con flujo completo —averiguación de cupo, cobro, matriculación y envío de contrato para firma digital— en múltiples filiales (Ing. Francisco Bondino).",
   "Responsable de Comunicación y Gestión en Zellart, con +20% de conversión comercial medible en CRM y chatbot calibrado (Lic. Jorgelina Vernuccio).",
   "Auditoría de Calidad Comunicativa (QA Conversacional) continua sobre chats reales para detectar frenos y mejorar la tasa de cierre.",
 ];
@@ -188,7 +188,7 @@ export default function AutomatizacionWhatsappPage() {
         caseIds={["iga-sofia"]}
         kicker="Caso verificado · Ventas automatizadas de punta a punta"
         heading="Sofía en IGA: de WhatsApp e Instagram hasta la firma digital"
-        subtitle="Asistente comercial diseñado e integrado por Ing. Francisco Bondino que elevó las matrículas cerradas de 9 a ~33 promedio en Rosario y escaló a múltiples filiales."
+        subtitle="Optimización del agente comercial Sofía por Ing. Francisco Bondino: pasó de cerrar 9 matrículas a un promedio de ~33 en Rosario sobre WhatsApp e Instagram, operando de punta a punta en múltiples filiales."
         surface="white"
       />
 
