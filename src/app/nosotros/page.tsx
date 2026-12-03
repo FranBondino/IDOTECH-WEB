@@ -5,6 +5,7 @@ import { buildAboutPageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
 import { AboutTeamSection } from "@/components/AboutTeamSection";
 import { TestimonialVideoSection } from "@/components/TestimonialVideoSection";
+import { EngineeringCasesSection } from "@/components/EngineeringCasesSection";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
@@ -81,6 +82,14 @@ export default function NosotrosPage() {
         tone="dark"
         id="testimonio-milicic"
         showAutomationLink
+      />
+
+      <EngineeringCasesSection
+        id="casos-francisco"
+        kicker="Casos verificados · Dirección Técnica (Ing. Francisco Bondino)"
+        heading="Evidencia real en E-commerce, Web, SEO y GEO"
+        surface="cream"
+        showSeoLink
       />
 
       <section className="border-b border-ido-line bg-white py-16 sm:py-20">

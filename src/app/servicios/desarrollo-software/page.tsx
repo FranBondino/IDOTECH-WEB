@@ -4,6 +4,7 @@ import { Check, Code2, Cpu, Database, Server } from "lucide-react";
 import { DEV_SOFTWARE_FAQS } from "@/data/site-content";
 import { buildServicePageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
+import { EngineeringCasesSection } from "@/components/EngineeringCasesSection";
 import { FaqList } from "@/components/FaqList";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
@@ -201,6 +202,13 @@ export default function DesarrolloSoftwarePage() {
           </Reveal>
         </div>
       </section>
+
+      <EngineeringCasesSection
+        id="casos-web"
+        kicker="Proyectos en producción · Web & Integraciones"
+        heading="Arquitectura real en tienda e-commerce y web comercial"
+        surface="cream"
+      />
 
       <FaqList
         items={DEV_SOFTWARE_FAQS}

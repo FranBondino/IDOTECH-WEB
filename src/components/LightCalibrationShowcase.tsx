@@ -7,7 +7,11 @@ import { ArrowRight } from "lucide-react";
 import { CRM_SCENARIOS } from "@/data/site-content";
 import { EDITORIAL_EASE, Reveal } from "./MotionPrimitives";
 
-export function LightCalibrationShowcase() {
+export function LightCalibrationShowcase({
+  kicker = "05 — Ejemplo real · WhatsApp 24/7",
+}: {
+  kicker?: string;
+}) {
   const [scenarioId, setScenarioId] = useState<"audio" | "migracion" | "b2b">(
     "audio"
   );
@@ -26,7 +30,7 @@ export function LightCalibrationShowcase() {
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
-                04 — Ejemplo real · WhatsApp 24/7
+                {kicker}
               </div>
               <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl">
                 La diferencia entre automatizar respuestas y calibrar

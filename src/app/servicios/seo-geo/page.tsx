@@ -5,6 +5,7 @@ import { SEO_GEO_FAQS } from "@/data/site-content";
 import { buildServicePageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
 import { SeoGeoInspector } from "@/components/SeoGeoInspector";
+import { EngineeringCasesSection } from "@/components/EngineeringCasesSection";
 import { FaqList } from "@/components/FaqList";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
@@ -205,10 +206,18 @@ export default function SeoGeoPage() {
         </div>
       </section>
 
+      <EngineeringCasesSection
+        id="casos-seo-geo"
+        kicker="Evidencia en producción · SEO & GEO"
+        heading="Resultados verificados en Google y motores de IA"
+        surface="white"
+      />
+
       <FaqList
         items={SEO_GEO_FAQS}
         kicker="Preguntas sobre SEO + GEO"
         heading="Dudas frecuentes antes de auditar tu sitio"
+        surface="cream"
       />
 
       <CtaBanner

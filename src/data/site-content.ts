@@ -456,10 +456,10 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
       "Ing. Francisco Bondino trabajando en arquitectura de sistemas e IA",
     actionCaption: "Arquitectura de sistemas, SEO/GEO e IA aplicada",
     executiveBio:
-      "Ingeniero en Sistemas Informáticos (UAI, Rosario), idiomas ES/EN C2/JP N3; creador del sistema de captación WhatsApp 24/7 + CRM en IGA Red Internacional para LATAM, Líder en área de Sistemas y Automatización en Clave Consultora, especialista en saneamiento SEO/GEO, analítica (GA4, GTM, Ads, LinkedIn), Node.js/Python/AWS e IA aplicada, y docente de programas ejecutivos en IDO Tech · Formación IT & IA.",
+      "Ingeniero en Sistemas Informáticos (UAI, Rosario), idiomas ES/EN C2/JP N3. Creador del sistema WhatsApp 24/7 + CRM en IGA Red Internacional para LATAM y Líder en Sistemas y Automatización en Clave Consultora. Dirigió las optimizaciones e-commerce SEO/GEO e integración ERP de Dos Soles (+332% facturación web mensual, 8 landings y compras desde asistentes de IA) y la web desde cero + arquitectura SEO/GEO 100/100 de ImpoAcuatiq.",
     bullets: [
       "Ingeniero en Sistemas Informáticos (UAI, Rosario). Idiomas: ES nativo · EN C2 · JP JLPT N3. Creador del sistema de captación WhatsApp 24/7 + CRM en IGA Red Internacional para LATAM.",
-      "Líder en área de Sistemas y Automatización en Clave Consultora; especialista en saneamiento SEO/GEO, analítica (GA4, GTM, Ads, LinkedIn), Node.js, TypeScript, NestJS, Python, SQL, AWS e IA aplicada.",
+      "Líder en Sistemas y Automatización en Clave Consultora; autor de los casos verificados Dos Soles (+332% facturación web mensual, 8 landings SEO/GEO y compras vía IA) e ImpoAcuatiq (web desde cero, calculadora por m² y SEO/GEO 100/100).",
       "Docente y director de los programas prácticos in-company y mentorías de IDO Tech · Formación IT & IA para PMs y perfiles no técnicos.",
     ],
     primaryLink: {

@@ -29,7 +29,7 @@ export function AboutTeamSection({
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-3xl">
                 <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
-                  05 — Quiénes somos · Socios Fundadores
+                  06 — Quiénes somos · Socios Fundadores
                 </div>
                 <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl lg:text-[2.65rem]">
                   Trato directo con los socios fundadores

@@ -4,6 +4,7 @@ import { HeroMonolithBridge } from "@/components/hero-variants/HeroMonolithBridg
 import { ManifestoSection } from "@/components/ManifestoSection";
 import { ServicesEditorialSection } from "@/components/ServicesEditorialSection";
 import { TestimonialVideoSection } from "@/components/TestimonialVideoSection";
+import { EngineeringCasesSection } from "@/components/EngineeringCasesSection";
 import { LightCalibrationShowcase } from "@/components/LightCalibrationShowcase";
 import { AboutTeamSection } from "@/components/AboutTeamSection";
 import { FaqList } from "@/components/FaqList";
@@ -26,12 +27,18 @@ export default function HomePage() {
         kicker="03 — Testimonio · Caso real"
         showAutomationLink
       />
-      <LightCalibrationShowcase />
+      <EngineeringCasesSection
+        id="casos-ingenieria"
+        kicker="04 — Casos reales · Web, SEO & GEO"
+        surface="white"
+        showSeoLink
+      />
+      <LightCalibrationShowcase kicker="05 — Ejemplo real · WhatsApp 24/7" />
       <AboutTeamSection showDirectoryLink />
 
       <FaqList
         items={FAQ_ITEMS}
-        kicker="06 — Preguntas frecuentes"
+        kicker="07 — Preguntas frecuentes"
         heading="Dudas habituales antes de empezar"
         surface="cream"
       />

@@ -1,0 +1,436 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  Check,
+  Globe2,
+  Layers3,
+  Search,
+  Sparkles,
+} from "lucide-react";
+import {
+  ENGINEERING_CASES,
+  type EngineeringCase,
+} from "@/data/cases-content";
+import { EDITORIAL_EASE, Reveal } from "./MotionPrimitives";
+
+type DossierTabId = "trabajo" | "landings" | "queries";
+
+function CaseDossierCard({
+  item,
+  index,
+}: {
+  item: EngineeringCase;
+  index: number;
+}) {
+  const reduced = useReducedMotion();
+  const [shotIdx, setShotIdx] = useState(0);
+  const [activeTab, setActiveTab] = useState<DossierTabId>("trabajo");
+
+  const activeShot = item.screenshots[shotIdx] ?? item.screenshots[0];
+
+  const tabs: Array<{ id: DossierTabId; label: string }> = [
+    {
+      id: "trabajo",
+      label: item.id === "dossoles" ? "SEO, GEO & E-commerce" : "Web, SEO & GEO",
+    },
+    ...(item.landings?.length
+      ? [
+          {
+            id: "landings" as const,
+            label: `${item.landings.length} Landings creadas`,
+          },
+        ]
+      : []),
+    {
+      id: "queries",
+      label: "Queries Google & IA",
+    },
+  ];
+
+  return (
+    <Reveal delay={0.06 * index} y={18}>
+      <article className="overflow-hidden rounded-2xl border border-ido-ink/15 bg-white shadow-ido-xs">
+        {/* Top Architectural Header Bar */}
+        <div className="flex flex-col justify-between gap-4 border-b border-ido-ink/12 bg-ido-cream/55 px-5 py-5 sm:flex-row sm:items-center sm:px-8">
+          <div className="min-w-0">
+            <div className="font-mono text-[10.5px] font-semibold tracking-[0.15em] text-ido-terracota-text uppercase">
+              {item.code}
+            </div>
+            <h3 className="mt-1.5 font-display text-xl font-semibold tracking-[-0.025em] text-ido-ink sm:text-2xl">
+              {item.title}
+            </h3>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ido-slate">
+              <span>{item.sectorLocation}</span>
+              <span aria-hidden="true" className="hidden sm:inline">
+                ·
+              </span>
+              <span className="font-medium text-ido-steel">{item.lead}</span>
+            </div>
+          </div>
+
+          <a
+            href={item.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-ido-ink/18 bg-white px-3.5 py-2 font-mono text-xs font-semibold text-ido-ink transition-colors hover:border-ido-steel hover:text-ido-steel sm:self-center"
+          >
+            <Globe2 className="h-3.5 w-3.5 text-ido-steel" aria-hidden="true" />
+            <span>{item.domain}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+
+        {/* Main 2-Column Dossier Content */}
+        <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left: Real Live Visual Evidence + Growth Ledger */}
+          <div className="min-w-0 space-y-5 lg:col-span-6">
+            <div className="overflow-hidden rounded-xl border border-ido-ink/15 bg-ido-ink shadow-ido-sm">
+              {/* Architectural Chrome Header */}
+              <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#081920] px-3.5 py-2.5">
+                <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-ido-bruma/90">
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full bg-ido-terracota"
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{activeShot.livePath}</span>
+                </div>
+                <span className="shrink-0 font-mono text-[10px] tracking-wider text-white/60 uppercase">
+                  Captura real
+                </span>
+              </div>
+
+              <div
+                id={`${item.id}-shot-panel`}
+                role="tabpanel"
+                aria-labelledby={`${item.id}-shot-tab-${shotIdx}`}
+                className="relative aspect-[16/10] w-full overflow-hidden bg-[#0D2630]"
+              >
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeShot.src}
+                    src={activeShot.src}
+                    alt={activeShot.alt}
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                    initial={reduced ? false : { opacity: 0.35 }}
+                    animate={{ opacity: 1 }}
+                    exit={reduced ? undefined : { opacity: 0.35 }}
+                    transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </AnimatePresence>
+              </div>
+            </div>
+
+            {/* Capture Switcher Tabs */}
+            <div className="space-y-2.5">
+              <div
+                role="tablist"
+                aria-label={`Capturas verificadas de ${item.brand}`}
+                className="flex flex-wrap gap-2"
+              >
+                {item.screenshots.map((shot, idx) => {
+                  const selected = idx === shotIdx;
+                  return (
+                    <button
+                      key={shot.id}
+                      id={`${item.id}-shot-tab-${idx}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      aria-controls={`${item.id}-shot-panel`}
+                      onClick={() => setShotIdx(idx)}
+                      className={`rounded-lg border px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+                        selected
+                          ? "border-ido-ink bg-ido-ink text-white"
+                          : "border-ido-ink/15 bg-ido-cream/70 text-ido-slate hover:border-ido-ink/35 hover:text-ido-ink"
+                      }`}
+                    >
+                      {shot.tabLabel}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="text-xs leading-relaxed text-ido-slate">
+                {activeShot.caption}
+              </p>
+            </div>
+
+            {/* Verified Oct -> Nov Growth Chart Ledger (Dos Soles) */}
+            {item.growthBars && item.growthBars.length > 0 && (
+              <div className="rounded-xl border border-ido-ink/12 bg-ido-cream/65 p-4 sm:p-5">
+                <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-ido-steel uppercase">
+                  <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Evolución mensual verificada · Oct vs. Nov 2026</span>
+                </div>
+
+                <div className="mt-4 space-y-3.5">
+                  {item.growthBars.map((bar) => (
+                    <div key={bar.label} className="space-y-1.5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                        <span className="font-semibold text-ido-ink">
+                          {bar.label}
+                        </span>
+                        <span className="font-mono text-[11px] font-semibold text-ido-terracota-text">
+                          {bar.deltaLabel}
+                        </span>
+                      </div>
+
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-16 shrink-0 font-mono text-[10.5px] text-ido-slate">
+                            {bar.beforeLabel}
+                          </span>
+                          <div className="h-2 flex-1 overflow-hidden rounded-full bg-ido-ink/10">
+                            <div
+                              className="h-full rounded-full bg-ido-slate/55"
+                              style={{ width: `${Math.max(bar.beforePct, 3)}%` }}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-16 shrink-0 font-mono text-[10.5px] font-semibold text-ido-ink">
+                            {bar.afterLabel}
+                          </span>
+                          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ido-ink/10">
+                            <div
+                              className="h-full rounded-full bg-ido-steel"
+                              style={{ width: `${bar.afterPct}%` }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {item.growthFootnote && (
+                  <p className="mt-3.5 border-t border-ido-ink/10 pt-2.5 font-mono text-[10px] leading-relaxed text-ido-slate">
+                    {item.growthFootnote}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Right: Summary, 4 Verified Metrics & Interactive Technical Evidence */}
+          <div className="flex min-w-0 flex-col justify-between gap-6 lg:col-span-6">
+            <div className="space-y-5">
+              <p className="text-sm leading-relaxed text-ido-slate sm:text-[15px]">
+                {item.summary}
+              </p>
+
+              {/* 4-Cell Hairline Impact Grid */}
+              <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-ido-ink/15 bg-ido-ink/12 sm:grid-cols-2">
+                {item.metrics.map((metric) => (
+                  <div key={metric.label} className="bg-ido-cream/40 p-4">
+                    <div className="font-mono text-2xl font-bold tracking-tight text-ido-ink">
+                      {metric.value}
+                    </div>
+                    <div className="mt-1 text-xs font-semibold text-ido-steel">
+                      {metric.label}
+                    </div>
+                    <div className="mt-1 font-mono text-[11px] leading-snug text-ido-slate">
+                      {metric.detail}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Inner Evidence Tabs */}
+              <div>
+                <div
+                  role="tablist"
+                  aria-label={`Detalle técnico de ${item.brand}`}
+                  className="no-scrollbar flex flex-nowrap gap-4 overflow-x-auto border-b border-ido-ink/12 sm:gap-6"
+                >
+                  {tabs.map((tab) => {
+                    const selected = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        id={`${item.id}-tab-${tab.id}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        aria-controls={`${item.id}-panel-${tab.id}`}
+                        onClick={() => setActiveTab(tab.id)}
+                        className={`-mb-px shrink-0 border-b-2 py-2.5 font-mono text-[11px] tracking-wider whitespace-nowrap uppercase transition-colors ${
+                          selected
+                            ? "border-ido-terracota font-semibold text-ido-ink"
+                            : "border-transparent text-ido-slate hover:text-ido-ink"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div
+                  id={`${item.id}-panel-${activeTab}`}
+                  role="tabpanel"
+                  aria-labelledby={`${item.id}-tab-${activeTab}`}
+                  className="pt-4"
+                >
+                  {activeTab === "trabajo" && (
+                    <ul className="space-y-2.5 text-sm leading-relaxed text-ido-ink">
+                      {item.workBullets.map((bullet) => (
+                        <li key={bullet} className="flex items-start gap-2.5">
+                          <Check
+                            className="mt-1 h-4 w-4 shrink-0 text-ido-steel"
+                            aria-hidden="true"
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {activeTab === "landings" && item.landings && (
+                    <div className="space-y-2.5">
+                      <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium text-ido-slate">
+                        <Layers3 className="h-3.5 w-3.5 text-ido-steel" aria-hidden="true" />
+                        <span>
+                          Landings indexadas en Google Search Console (últimos 28 días)
+                        </span>
+                      </div>
+                      <div className="divide-y divide-ido-ink/10 rounded-xl border border-ido-ink/12 bg-ido-cream/35">
+                        {item.landings.map((row) => (
+                          <div key={row.path} className="px-3.5 py-2.5">
+                            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                              <span className="font-mono text-xs font-semibold break-all text-ido-ink">
+                                {row.path}
+                              </span>
+                              <span className="font-mono text-[10.5px] font-semibold text-ido-terracota-text">
+                                {row.metrics}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 text-xs text-ido-slate">
+                              {row.role}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === "queries" && (
+                    <div className="space-y-2.5">
+                      <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium text-ido-slate">
+                        <Search className="h-3.5 w-3.5 text-ido-steel" aria-hidden="true" />
+                        <span>
+                          Queries reales verificadas en Search Console y citaciones IA sin marca
+                        </span>
+                      </div>
+                      <div className="space-y-2">
+                        {item.queries.map((q) => (
+                          <div
+                            key={q.query}
+                            className="rounded-xl border border-ido-ink/12 bg-ido-cream/35 px-3.5 py-2.5"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-mono text-xs font-semibold break-words text-ido-ink">
+                                “{q.query}”
+                              </span>
+                              <span
+                                className={`inline-flex shrink-0 items-center gap-1 rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                                  q.source === "Búsqueda IA (GEO)"
+                                    ? "bg-ido-ink text-ido-terracota-claro"
+                                    : "bg-ido-mist text-ido-steel"
+                                }`}
+                              >
+                                {q.source === "Búsqueda IA (GEO)" && (
+                                  <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
+                                )}
+                                <span>{q.badge}</span>
+                              </span>
+                            </div>
+                            <p className="mt-1 text-xs leading-snug text-ido-slate">
+                              {q.note}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
+export function EngineeringCasesSection({
+  id = "casos-ingenieria",
+  kicker = "04 — Casos reales · Web, SEO & GEO",
+  heading = "Resultados reales en Google, motores de IA y ventas e-commerce",
+  subtitle = "Dos implementaciones recientes en producción lideradas por Ing. Francisco Bondino con métricas auditadas en Google Analytics 4, Google Search Console y búsquedas en IA.",
+  surface = "white",
+  showSeoLink = false,
+}: {
+  id?: string;
+  kicker?: string;
+  heading?: string;
+  subtitle?: string;
+  surface?: "white" | "cream";
+  showSeoLink?: boolean;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={`border-b border-ido-ink/12 py-16 sm:py-24 lg:py-28 ${
+        surface === "cream" ? "bg-ido-cream" : "bg-white"
+      }`}
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-3xl">
+              <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
+                {kicker}
+              </div>
+              <h2
+                id={`${id}-heading`}
+                className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl"
+              >
+                {heading}
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-ido-slate sm:text-lg">
+                {subtitle}
+              </p>
+            </div>
+
+            {showSeoLink && (
+              <Link
+                href="/servicios/seo-geo"
+                className="inline-flex shrink-0 items-center gap-2 self-start text-sm font-semibold text-ido-ink transition-colors hover:text-ido-steel lg:self-end"
+              >
+                <span>Ver metodología SEO &amp; GEO</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+        </Reveal>
+
+        <div className="mt-12 space-y-10">
+          {ENGINEERING_CASES.map((item, idx) => (
+            <CaseDossierCard key={item.id} item={item} index={idx} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

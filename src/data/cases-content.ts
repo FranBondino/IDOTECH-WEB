@@ -1,0 +1,359 @@
+export interface CaseMetric {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export interface CaseGrowthBar {
+  label: string;
+  beforeLabel: string;
+  afterLabel: string;
+  beforePct: number;
+  afterPct: number;
+  deltaLabel: string;
+}
+
+export interface CaseScreenshot {
+  id: string;
+  tabLabel: string;
+  src: string;
+  alt: string;
+  livePath: string;
+  caption: string;
+}
+
+export interface CaseLandingRow {
+  path: string;
+  metrics: string;
+  role: string;
+}
+
+export interface CaseQueryItem {
+  query: string;
+  source: "Google Search Console" | "Búsqueda IA (GEO)";
+  badge: string;
+  note: string;
+}
+
+export interface EngineeringCase {
+  id: "dossoles" | "impoacuatiq";
+  code: string;
+  brand: string;
+  domain: string;
+  liveUrl: string;
+  title: string;
+  sectorLocation: string;
+  lead: string;
+  summary: string;
+  metrics: CaseMetric[];
+  growthBars?: CaseGrowthBar[];
+  growthFootnote?: string;
+  screenshots: CaseScreenshot[];
+  workBullets: string[];
+  landings?: CaseLandingRow[];
+  queries: CaseQueryItem[];
+}
+
+export const ENGINEERING_CASES: EngineeringCase[] = [
+  {
+    id: "dossoles",
+    code: "CASO 01 · E-COMMERCE, SEO/GEO & VENTAS",
+    brand: "Dos Soles",
+    domain: "dossolespro.com.ar",
+    liveUrl: "https://dossolespro.com.ar/",
+    title: "Dos Soles — E-commerce B2C/B2B, Landings SEO/GEO & Integración ERP",
+    sectorLocation:
+      "Rosario, Santa Fe · Distribuidora Mayorista & Minorista Capilar/Barbería",
+    lead: "Ing. Francisco Bondino · Dirección Técnica Web, SEO/GEO & Integraciones",
+    summary:
+      "Rediseño técnico de tienda e-commerce B2C/B2B integrada en tiempo real con ERP Gestión Center, creación de 8 landings SEO/GEO especializadas, feeds de productos para Google/OpenAI y limpieza anti-botnet.",
+    metrics: [
+      {
+        value: "+332%",
+        label: "Facturación web mensual (Oct -> Nov, GA4)",
+        detail: "5 -> 29 pedidos web · 5,8x más órdenes",
+      },
+      {
+        value: "0 -> 5",
+        label: "Compras directas desde Asistentes de IA (GEO)",
+        detail: "213 sesiones desde IA en noviembre (+238%)",
+      },
+      {
+        value: "+184%",
+        label: "Sesiones orgánicas desde Google",
+        detail: "5x más compras orgánicas · pos. media 9.3",
+      },
+      {
+        value: "6.933",
+        label: "Impresiones en Google Search Console (28d)",
+        detail: "+154% en 10 días · 0 errores en sitemaps",
+      },
+    ],
+    growthBars: [
+      {
+        label: "Pedidos web totales (GA4)",
+        beforeLabel: "Oct: 5",
+        afterLabel: "Nov: 29",
+        beforePct: 17,
+        afterPct: 100,
+        deltaLabel: "5,8x",
+      },
+      {
+        label: "Compras desde Google Organic (GA4)",
+        beforeLabel: "Oct: 1",
+        afterLabel: "Nov: 5",
+        beforePct: 20,
+        afterPct: 100,
+        deltaLabel: "5x",
+      },
+      {
+        label: "Compras desde Asistentes de IA (GA4)",
+        beforeLabel: "Oct: 0",
+        afterLabel: "Nov: 5",
+        beforePct: 0,
+        afterPct: 100,
+        deltaLabel: "~17% del total",
+      },
+      {
+        label: "Impresiones en Google (GSC)",
+        beforeLabel: "Oct: 628",
+        afterLabel: "Nov: 7.113",
+        beforePct: 9,
+        afterPct: 100,
+        deltaLabel: "11,3x",
+      },
+    ],
+    growthFootnote:
+      "Datos reales verificados en Google Analytics 4 y Google Search Console (Oct–Nov 2026).",
+    screenshots: [
+      {
+        id: "ds-store",
+        tabLabel: "01 Tienda B2C/B2B",
+        src: "/images/cases/dossoles-tienda.jpg",
+        alt: "Captura real de la tienda online dossolespro.com.ar desarrollada con optimización SEO/GEO e integración ERP",
+        livePath: "dossolespro.com.ar/",
+        caption:
+          "Storefront B2C/B2B con buscador inteligente tolerante a typos, armador de rutinas capilares y catálogo sincronizado con ERP.",
+      },
+      {
+        id: "ds-mayorista",
+        tabLabel: "02 Landing Mayorista",
+        src: "/images/cases/dossoles-landing-mayorista.jpg",
+        alt: "Captura real de la landing mayorista de peluquería en Rosario en dossolespro.com.ar",
+        livePath: "dossolespro.com.ar/distribuidora-mayorista-peluqueria-rosario/",
+        caption:
+          "Landing B2B específica para peluquerías y salones de Rosario (Pos. 5.9 en GSC), con acreditación comercial y tarifa profesional protegida.",
+      },
+      {
+        id: "ds-coleccion",
+        tabLabel: "03 Landing Colección",
+        src: "/images/cases/dossoles-landing-coleccion.jpg",
+        alt: "Captura real de la landing SEO/GEO Shampoo sin sulfatos en dossolespro.com.ar",
+        livePath: "dossolespro.com.ar/shampoo-sin-sulfatos/",
+        caption:
+          "Colección B2C con nodos Product + Offer en JSON-LD dentro de ItemList y 342 impresiones orgánicas en 28 días.",
+      },
+    ],
+    workBullets: [
+      "Tienda B2C/B2B con buscador inteligente tolerante a apóstrofes y errores de tipeo, armador de rutinas capilares (?problema=), recuperación automática de carritos abandonados y portal mayorista con tarifa profesional protegida sin filtrarse en Schema público.",
+      "Sincronización bidireccional con ERP Gestión Center (actualización incremental de stock cada 10 minutos, listas de precios, alta B2B con CUIT y notas de pedido).",
+      "Stack SEO/GEO en vivo: /llms.txt, /llms-full.txt, feed OpenAI Shopping (/openai-products.jsonl con 906 ítems), /google-merchant-feed.xml, IndexNow automático, Schema @graph sin duplicados y redirecciones 301 contra canibalización.",
+      "Habilitación explícita de 12 crawlers de IA (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended) y escudo anti-botnet a nivel servidor para sostener medición real en GA4.",
+    ],
+    landings: [
+      {
+        path: "/distribuidora-mayorista-peluqueria-rosario/",
+        metrics: "Pos. 5.9 · 120 impr · Indexada",
+        role: "Landing B2B mayorista Rosario (salones, barberías y coloristas)",
+      },
+      {
+        path: "/shampoo-sin-sulfatos/",
+        metrics: "Pos. 7.7 · 342 impr · Indexada",
+        role: "Colección B2C con Product + Offer en JSON-LD dentro de ItemList",
+      },
+      {
+        path: "/black-friday/",
+        metrics: "Pos. 6.4 · 69 impr · Indexada",
+        role: "Landing promocional evergreen con motor automático de 3 fases",
+      },
+      {
+        path: "/protocolos-tecnicos/",
+        metrics: "Pos. 6.5 · 67 impr · Indexada",
+        role: "Guías técnicas profesionales de autoridad E-E-A-T",
+      },
+      {
+        path: "/insumos-barberia-rosario/",
+        metrics: "Pos. 9.1 · 69 impr · Indexada",
+        role: "Landing vertical para barbería profesional y herramientas en Rosario",
+      },
+      {
+        path: "/metodo-curly-rosario/",
+        metrics: "Pos. 8.3 · 43 impr · Indexada",
+        role: "Colección especializada para rutina curly profesional",
+      },
+      {
+        path: "/productos-luma-barberia/",
+        metrics: "Pos. 9.5 · 12 impr · Indexada",
+        role: "Landing vertical de línea de estilizado y barbería",
+      },
+      {
+        path: "/reconstruccion-post-decoloracion/",
+        metrics: "Pos. 11.9 · 41 impr · Indexada",
+        role: "Guía comercial y selección de activos post-decoloración",
+      },
+    ],
+    queries: [
+      {
+        query: "distribuidora mayorista productos peluqueria rosario loreal matrix",
+        source: "Búsqueda IA (GEO)",
+        badge: "Fuente [1] · Recomendación principal",
+        note: "Búsqueda sin marca en IA: cita a Dos Soles en primer lugar con dirección en Rosario, marcas oficiales y portal mayorista.",
+      },
+      {
+        query: "insumos de barberia wahl viggo mayorista rosario",
+        source: "Búsqueda IA (GEO)",
+        badge: "Fuente [1] · Destacado B2B",
+        note: "Búsqueda sin marca de barbería mayorista: posiciona a dossolespro.com.ar por sobre competidores locales.",
+      },
+      {
+        query: "coloración acida para canas",
+        source: "Google Search Console",
+        badge: "Pos. 1.0",
+        note: "Búsqueda informacional/comercial directa verificada en Search Console.",
+      },
+      {
+        query: "oxidante 3 vol",
+        source: "Google Search Console",
+        badge: "Pos. 1.0",
+        note: "Búsqueda de producto técnico posicionada en primer lugar.",
+      },
+      {
+        query: "wahl maquina de cortar pelo",
+        source: "Google Search Console",
+        badge: "Pos. 1.0",
+        note: "Búsqueda transaccional de herramienta profesional.",
+      },
+      {
+        query: "truss professional",
+        source: "Google Search Console",
+        badge: "Pos. 4.5",
+        note: "Top 5 orgánico por línea profesional de marca.",
+      },
+      {
+        query: "natur color green",
+        source: "Google Search Console",
+        badge: "Pos. 5.4",
+        note: "Posicionamiento en top 6 por búsqueda de coloración.",
+      },
+      {
+        query: "matrix professional",
+        source: "Google Search Console",
+        badge: "Pos. 6.2",
+        note: "Captación orgánica directa de demanda por marca.",
+      },
+      {
+        query: "proveedores de peluqueria",
+        source: "Google Search Console",
+        badge: "Pos. 6.5",
+        note: "Query B2B genérica de alta intención mayorista.",
+      },
+    ],
+  },
+  {
+    id: "impoacuatiq",
+    code: "CASO 02 · WEB DESDE CERO, SEO & GEO",
+    brand: "ImpoAcuatiq",
+    domain: "impoacuatiq.com.ar",
+    liveUrl: "https://www.impoacuatiq.com.ar/",
+    title:
+      "ImpoAcuatiq — Web Comercial desde Cero, Calculadora Interactiva & SEO/GEO 100/100",
+    sectorLocation:
+      "Rosario, Santa Fe · Importador Oficial Exclusivo Ingeprex® (Argentina)",
+    lead: "Ing. Francisco Bondino · Desarrollo Web, Arquitectura SEO/GEO & Herramientas",
+    summary:
+      "Desarrollo integral de la plataforma comercial en Argentina para revestimientos cementicios de cuarzo, con calculadora interactiva de insumos por m², muestrario visual de tonos y arquitectura SEO/GEO auditada al 100%.",
+    metrics: [
+      {
+        value: "100 / 100",
+        label: "Índice de Salud SEO & GEO",
+        detail: "32/32 validaciones técnicas aprobadas",
+      },
+      {
+        value: "Fuente [1]",
+        label: "Citación en búsquedas IA sin marca",
+        detail: "Referente para Súper Brite® e Ingeprex® en Argentina",
+      },
+      {
+        value: "15 líneas",
+        label: "Catálogo técnico en JSON-LD",
+        detail: "ItemList + HowTo + FAQPage validados",
+      },
+      {
+        value: "24/7",
+        label: "Calculadora interactiva por m²",
+        detail: "Cómputo automático de bolsas + derivación WhatsApp",
+      },
+    ],
+    screenshots: [
+      {
+        id: "ia-hero",
+        tabLabel: "01 Web Comercial",
+        src: "/images/cases/impoacuatiq-web.jpg",
+        alt: "Captura real de la portada comercial de www.impoacuatiq.com.ar con selector de tonos para piscinas",
+        livePath: "impoacuatiq.com.ar/",
+        caption:
+          "Web diseñada y programada desde cero con identidad técnica, vista interactiva de tonos en agua y acceso directo a cómputo de obra.",
+      },
+      {
+        id: "ia-calc",
+        tabLabel: "02 Calculadora m²",
+        src: "/images/cases/impoacuatiq-calculadora.jpg",
+        alt: "Captura real de la calculadora interactiva de superficie e insumos de ImpoAcuatiq",
+        livePath: "impoacuatiq.com.ar/#calculadora",
+        caption:
+          "Calculadora interactiva de superficie para estimar bolsas exactas de Súper Brite® y Súper Kote® según dimensiones de proyecto.",
+      },
+      {
+        id: "ia-cat",
+        tabLabel: "03 Catálogo & Tonos",
+        src: "/images/cases/impoacuatiq-catalogo.jpg",
+        alt: "Captura real del catálogo oficial Ingeprex y muestrario cromático de cuarzo en impoacuatiq.com.ar",
+        livePath: "impoacuatiq.com.ar/#colores",
+        caption:
+          "Muestrario visual de cristales de cuarzo y catálogo oficial Ingeprex® estructurado semánticamente para Google e IA.",
+      },
+    ],
+    workBullets: [
+      "Diseño y programación web comercial desde cero con selector visual de tonos de cuarzo, calculadora interactiva de superficie e insumos por m² (Súper Brite® y Súper Kote®) y derivación directa a WhatsApp y red de aplicadores certificados.",
+      "Grafo Schema.org JSON-LD completo: LocalBusiness, HomeAndConstructionBusiness y WholesaleStore con geocoordenadas en Rosario, ItemList de 15 líneas Ingeprex®, FAQPage técnico de 6 preguntas y HowTo constructivo en 3 fases sin picar.",
+      "Publicación de /llms.txt y /llms-full.txt con fichas de producto, rendimientos técnicos por bolsa y cobertura federal, más robots.txt habilitado para Googlebot, Bingbot, GPTBot, Claude-Web y PerplexityBot.",
+      "Auditoría técnica automatizada al 100/100 (16/16 metadata/OG/GEO/sitemap, 5/5 JSON-LD, 6/6 jerarquía semántica y alt 100%, 5/5 señales E-E-A-T) y cabeceras CSP de seguridad.",
+    ],
+    queries: [
+      {
+        query: "revestimiento continuo de cuarzo super brite piscinas argentina",
+        source: "Búsqueda IA (GEO)",
+        badge: "Fuente [1] · Cita principal",
+        note: "Respuesta generativa sin citar marca comercial: referencia a impoacuatiq.com.ar como fuente técnica primaria.",
+      },
+      {
+        query: "revestimiento de cuarzo para piscinas ingeprex argentina",
+        source: "Búsqueda IA (GEO)",
+        badge: "Fuente [1] · Entidad oficial",
+        note: "Reconoce a ImpoAcuatiq como importador y distribuidor oficial exclusivo en Argentina.",
+      },
+      {
+        query: "revestimiento de cuarzo para piscinas super brite argentina rosario",
+        source: "Búsqueda IA (GEO)",
+        badge: "Fuente [1] · Cobertura Rosario",
+        note: "Cita datos exactos de rendimiento (2 a 2,2 m² por bolsa de 25 kg) y logística desde Rosario.",
+      },
+      {
+        query: "revestimiento cuarzo piscinas sin picar 72 horas argentina",
+        source: "Búsqueda IA (GEO)",
+        badge: "Cita directa HowTo / llms.txt",
+        note: "Extrae el esquema constructivo de puente de adherencia Súper Kote® + Súper Brite® directamente de la estructura GEO.",
+      },
+    ],
+  },
+];

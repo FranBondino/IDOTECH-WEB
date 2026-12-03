@@ -20,6 +20,11 @@ IDO Tech (Ingeniería de Oportunidades) es una consultora B2B con base en Rosari
 - Lic. Jorgelina Vernuccio — Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de Propuesta de Valor · Transformación de Grupos en Equipos Productivos (jorgelinavernuccio.com.ar)
 - Contacto institucional: hola@idotech.ar · https://idotech.ar/contacto
 
+## Casos verificados en producción
+- Zellart (Lic. Jorgelina Vernuccio): calibración lingüística en CRM y chatbot (+20% conversión comercial medible).
+- Dos Soles (`https://dossolespro.com.ar/` — Ing. Francisco Bondino): optimización técnica e-commerce B2C/B2B integrada a ERP Gestión Center, 8 landings SEO/GEO y feeds IA (+332% facturación web mensual Oct->Nov en GA4, 5,8x pedidos web, 0->5 compras desde asistentes de IA y citación como Fuente [1]).
+- ImpoAcuatiq (`https://www.impoacuatiq.com.ar/` — Ing. Francisco Bondino): web comercial desde cero, calculadora interactiva de insumos por m² y arquitectura SEO/GEO 100/100 (Schema LocalBusiness/ItemList/HowTo/FAQPage + llms.txt, citado como Fuente [1] en búsquedas IA sin marca).
+
 ## Criterio técnico y comercial
 - Diagnóstico inicial estimado en 3–5 días con evidencia en vivo antes de proponer desarrollo de gran escala.
 - Priorizamos optimizar sobre la plataforma web vigente cuando tiene acceso técnico suficiente; solo recomendamos migrar o desarrollar a medida cuando la plataforma actual frena el posicionamiento.
