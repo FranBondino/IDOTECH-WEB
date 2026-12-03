@@ -105,7 +105,7 @@ export const WHATSAPP_DEMO: Record<"before" | "after", WhatsappMessageState> = {
 };
 
 export interface CrmScenario {
-  id: "audio" | "migracion" | "b2b";
+  id: "audio" | "mayorista" | "objecion";
   tab: string;
   context: string;
   userQuote: string;
@@ -119,53 +119,53 @@ export const CRM_SCENARIOS: CrmScenario[] = [
   {
     id: "audio",
     tab: "Audio 22:40 hs",
-    context: "Director de clínica o academia envía nota de voz fuera de horario",
+    context: "Ejemplo · Clínica: un paciente envía un audio por WhatsApp fuera de horario",
     userQuote:
-      "“Buen día, vi su servicio en Google pero tenemos todo armado con turnos online y muchos clientes nos mandan audios por WhatsApp…”",
+      "“Hola, buenas noches. Quería saber si tienen turno esta semana para kinesiología por la tarde y si atienden por OSDE.”",
     coldBot:
-      "“Mensaje recibido. Nuestro horario de atención es de 9 a 17 hs. Deje su mail.”",
+      "“Disculpe, no puedo escuchar audios. Nuestro horario de atención es de lunes a viernes de 9 a 17 hs.”",
     calibratedBot:
-      "“Hola. Podemos transcribir los audios con Whisper y responder en segundos respetando tu sistema de turnos actual. ¿Qué especialidad o sede querés priorizar en una demo de 15 min?”",
+      "“Hola, buenas noches. Sí, trabajamos con OSDE y tenemos disponibilidad para kinesiología este jueves a las 17:30 o viernes a las 18:00. ¿Te reservo alguno de esos horarios?”",
     linguisticNotes: [
-      "Voseo profesional cálido",
-      "Reconoce la herramienta vigente",
-      "Cierra con pregunta de calificación",
+      "Entiende notas de voz (Whisper)",
+      "Responde con datos reales",
+      "Propone horario y cierra turno",
     ],
-    outcome: "Lead calificado en CRM + franja sugerida en Google Calendar",
+    outcome: "Turno confirmado en agenda + ficha registrada en el CRM",
   },
   {
-    id: "migracion",
-    tab: "Objeción migración",
-    context: "Gerencia teme tener que tirar su sitio actual",
+    id: "mayorista",
+    tab: "Consulta mayorista",
+    context: "Ejemplo · Distribuidora: un comercio consulta por precios mayoristas y envíos",
     userQuote:
-      "“Otra agencia nos presupuestó rehacer toda la web en otro CMS y perdimos meses sin avanzar.”",
+      "“Hola, tengo una peluquería en Rosario y quiero ver precios mayoristas, pero antes necesito saber cuál es el mínimo de compra y si hacen envíos.”",
     coldBot:
-      "“Ofrecemos desarrollo web completo a medida. Solicite cotización para nuevo sitio.”",
+      "“Para ver precios ingrese a la web y complete el formulario de registro. Un asesor se comunicará a la brevedad.”",
     calibratedBot:
-      "“Primero auditamos tu sitio en 3 a 5 días: si tu plataforma tiene acceso técnico suficiente, saneamos SEO y GEO directo ahí sin frenar tu operación; si es un entorno cerrado, recién ahí te mostramos cuándo conviene migrar.”",
+      "“Hola. Para salones en Rosario habilitamos lista profesional sin mínimo elevado y contamos con reparto local en el día. Si me pasás el nombre del salón o CUIT te activo el acceso y armamos el pedido.”",
     linguisticNotes: [
-      "Criterio técnico honesto y verificable",
-      "Propone diagnóstico de bajo riesgo",
-      "Lenguaje claro sin tecnicismo vacío",
+      "Sin vueltas ni formularios fríos",
+      "Responde ambas dudas juntas",
+      "Pide el dato exacto para avanzar",
     ],
-    outcome: "Aceptación de Diagnóstico Inicial sin fricción comercial",
+    outcome: "Cliente mayorista calificado y derivado con contexto al vendedor",
   },
   {
-    id: "b2b",
-    tab: "Consulta Inglés ESP",
-    context: "Equipo comercial necesita defender propuesta de valor en inglés",
+    id: "objecion",
+    tab: "Objeción de precio",
+    context: "Ejemplo · Academia: un interesado duda del valor antes de inscribirse",
     userQuote:
-      "“Necesitamos que los mandos medios presenten nuestra propuesta técnica en inglés sin sonar robóticos ni perder foco comercial.”",
+      "“Me interesa el curso, pero me parece caro pagarlo todo junto este mes. ¿Tienen cuotas o puedo arrancar el mes que viene?”",
     coldBot:
-      "“Ofrecemos cursos de inglés por niveles A1 a C2 dos veces por semana.”",
+      "“El arancel vigente es el informado en el folleto. Los pagos se realizan por adelantado para reservar vacante.”",
     calibratedBot:
-      "“No son clases particulares de inglés general: diseñamos entrenamiento ESP sobre tus propias presentaciones de propuesta de valor para gerentes y mandos medios.”",
+      "“Te entiendo perfecto. Podés asegurar tu lugar hoy abonando solo la matrícula y financiar las cuotas mensuales, o ver la comisión del mes próximo que todavía tiene cupo. ¿Qué opción te queda más cómoda?”",
     linguisticNotes: [
-      "Diferencia ESP de academia tradicional",
-      "Alinea lenguaje con objetivos de negocio",
-      "Habilita derivación a Lic. Jorgelina Vernuccio",
+      "Empatía sin sonar robótico",
+      "Ofrece alternativas reales",
+      "Sostiene la intención de compra",
     ],
-    outcome: "Reunión exploratoria de ESP & Team Building agendada",
+    outcome: "Cupo validado + link de matrícula enviado sin fricción manual",
   },
 ];
 

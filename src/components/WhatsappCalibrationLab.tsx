@@ -3,12 +3,10 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Bot, MessageSquareText, Sparkles } from "lucide-react";
-import { CRM_SCENARIOS } from "@/data/site-content";
+import { CRM_SCENARIOS, type CrmScenario } from "@/data/site-content";
 
 export function WhatsappCalibrationLab() {
-  const [scenarioId, setScenarioId] = useState<"audio" | "migracion" | "b2b">(
-    "audio"
-  );
+  const [scenarioId, setScenarioId] = useState<CrmScenario["id"]>("audio");
 
   const activeScenario =
     CRM_SCENARIOS.find((s) => s.id === scenarioId) ?? CRM_SCENARIOS[0];
@@ -18,17 +16,21 @@ export function WhatsappCalibrationLab() {
       <div>
         <div>
           <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-ido-terracota-claro uppercase">
-            Laboratorio conversacional · Dirección Lingüística
+            Ejemplo real en WhatsApp · Comparativa
           </span>
           <h3 className="mt-0.5 text-lg font-semibold tracking-[-0.015em] text-white">
-            Bot genérico vs. Calibración IDO Tech
+            Cómo responde un bot genérico vs. un asistente calibrado
           </h3>
+          <p className="mt-1 text-xs leading-relaxed text-ido-bruma/85">
+            Elegí un caso típico para ver cómo un cliente real recibe respuesta
+            en el WhatsApp de tu empresa.
+          </p>
         </div>
 
         <div
           className="mt-4 flex flex-wrap gap-1.5"
           role="tablist"
-          aria-label="Escenarios reales de conversación CRM"
+          aria-label="Escenarios reales de conversación en WhatsApp"
         >
           {CRM_SCENARIOS.map((sc) => {
             const active = sc.id === scenarioId;
@@ -66,9 +68,12 @@ export function WhatsappCalibrationLab() {
             className="mt-4 space-y-3"
           >
             <div className="rounded-xl border border-white/12 bg-black/25 p-3.5">
-              <div className="mb-1 flex items-center gap-1.5 font-mono text-[11px] font-medium text-ido-bruma">
-                <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{activeScenario.context}</span>
+              <div className="mb-1 flex items-center gap-1.5 font-mono text-[11px] font-semibold text-ido-bruma">
+                <MessageSquareText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>1. Mensaje del cliente</span>
+              </div>
+              <div className="mb-1.5 font-mono text-[10.5px] text-ido-bruma/80">
+                {activeScenario.context}
               </div>
               <p className="text-xs leading-relaxed text-white/95 sm:text-[13px]">
                 {activeScenario.userQuote}
@@ -77,7 +82,7 @@ export function WhatsappCalibrationLab() {
 
             <div className="rounded-xl border border-ido-terracota/45 bg-ido-terracota/12 p-3.5">
               <div className="mb-1 font-mono text-[11px] font-semibold text-ido-terracota-claro">
-                Bot estándar sin calibración (fuga de lead)
+                2. Bot genérico · pierde al cliente
               </div>
               <p className="text-xs leading-relaxed text-white/85 sm:text-[13px]">
                 {activeScenario.coldBot}
@@ -86,8 +91,8 @@ export function WhatsappCalibrationLab() {
 
             <div className="rounded-xl border border-ido-bruma/45 bg-ido-steel/50 p-3.5">
               <div className="mb-1 flex items-center gap-1.5 font-mono text-[11px] font-semibold text-ido-bruma">
-                <Bot className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Respuesta calibrada · IDO Tech</span>
+                <Bot className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>3. Asistente calibrado por IDO Tech</span>
               </div>
               <p className="text-xs leading-relaxed text-white sm:text-[13px]">
                 {activeScenario.calibratedBot}
@@ -112,7 +117,7 @@ export function WhatsappCalibrationLab() {
           className="h-4 w-4 shrink-0 text-ido-terracota-claro"
           aria-hidden="true"
         />
-        <span>Resultado en CRM: {activeScenario.outcome}</span>
+        <span>Qué pasa después: {activeScenario.outcome}</span>
       </div>
     </div>
   );

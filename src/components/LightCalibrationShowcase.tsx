@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { CRM_SCENARIOS } from "@/data/site-content";
+import { CRM_SCENARIOS, type CrmScenario } from "@/data/site-content";
 import { EDITORIAL_EASE, Reveal } from "./MotionPrimitives";
 
 export function LightCalibrationShowcase({
@@ -12,9 +12,7 @@ export function LightCalibrationShowcase({
 }: {
   kicker?: string;
 }) {
-  const [scenarioId, setScenarioId] = useState<"audio" | "migracion" | "b2b">(
-    "audio"
-  );
+  const [scenarioId, setScenarioId] = useState<CrmScenario["id"]>("audio");
   const reduced = useReducedMotion();
 
   const activeScenario =
@@ -36,12 +34,17 @@ export function LightCalibrationShowcase({
                 La diferencia entre automatizar respuestas y calibrar
                 conversaciones
               </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ido-slate sm:text-base">
+                Elegí una consulta típica de tus clientes por WhatsApp para
+                comparar un bot rígido frente a un asistente calibrado por IDO
+                Tech.
+              </p>
             </div>
 
             <div
               role="tablist"
               aria-label="Escenarios de calibración conversacional"
-              className="no-scrollbar -mx-1 flex w-full flex-nowrap gap-5 overflow-x-auto border-b border-ido-ink/12 px-1 lg:w-auto lg:gap-6"
+              className="no-scrollbar -mx-1 flex w-full shrink-0 flex-nowrap gap-5 overflow-x-auto border-b border-ido-ink/12 px-1 lg:w-auto lg:gap-6"
             >
               {CRM_SCENARIOS.map((sc) => {
                 const selected = sc.id === scenarioId;
@@ -84,7 +87,7 @@ export function LightCalibrationShowcase({
             <div className="grid divide-y divide-ido-ink/12 border-t border-b border-ido-ink/15 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
               <div className="py-8 lg:col-span-4 lg:pr-8">
                 <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-slate uppercase">
-                  Escenario real
+                  1. Consulta del cliente
                 </div>
                 <div className="mt-2 text-xs font-medium text-ido-steel">
                   {activeScenario.context}
@@ -96,7 +99,7 @@ export function LightCalibrationShowcase({
 
               <div className="py-8 lg:col-span-4 lg:px-8">
                 <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
-                  Bot genérico (pierde la consulta)
+                  2. Bot genérico (pierde la venta)
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-ido-slate">
                   {activeScenario.coldBot}
@@ -105,13 +108,23 @@ export function LightCalibrationShowcase({
 
               <div className="py-8 lg:col-span-4 lg:pl-8">
                 <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-steel uppercase">
-                  Calibración IDO Tech
+                  3. Asistente calibrado · IDO Tech
                 </div>
                 <p className="mt-4 text-sm leading-relaxed font-medium text-ido-ink">
                   {activeScenario.calibratedBot}
                 </p>
-                <div className="mt-5 border-t border-ido-ink/10 pt-3 font-mono text-[11px] text-ido-steel">
-                  CRM → {activeScenario.outcome}
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {activeScenario.linguisticNotes.map((note) => (
+                    <span
+                      key={note}
+                      className="rounded border border-ido-ink/15 bg-white px-2 py-0.5 font-mono text-[10.5px] font-medium text-ido-slate"
+                    >
+                      {note}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-4 border-t border-ido-ink/10 pt-3 font-mono text-[11px] text-ido-steel">
+                  Resultado → {activeScenario.outcome}
                 </div>
               </div>
             </div>
