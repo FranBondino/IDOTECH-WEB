@@ -299,10 +299,10 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
         id: "ia-hero",
         tabLabel: "01 Web Comercial",
         src: "/images/cases/impoacuatiq-web.jpg",
-        alt: "Captura real de la portada comercial de www.impoacuatiq.com.ar con selector de tonos para piscinas",
+        alt: "Captura real de la portada comercial de www.impoacuatiq.com.ar con revestimiento continuo de cuarzo para piscinas",
         livePath: "impoacuatiq.com.ar/",
         caption:
-          "Web diseñada y programada desde cero con identidad técnica, vista interactiva de tonos en agua y acceso directo a cómputo de obra.",
+          "Web diseñada y programada desde cero con identidad técnica editorial, beneficios medibles en portada y acceso directo a cómputo de obra.",
       },
       {
         id: "ia-calc",
@@ -311,16 +311,16 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
         alt: "Captura real de la calculadora interactiva de superficie e insumos de ImpoAcuatiq",
         livePath: "impoacuatiq.com.ar/#calculadora",
         caption:
-          "Calculadora interactiva de superficie para estimar bolsas exactas de Súper Brite® y Súper Kote® según dimensiones de proyecto.",
+          "Calculadora interactiva de superficie para estimar bolsas exactas de Súper Brite®, puente Súper Kote® y peso de flete según dimensiones.",
       },
       {
         id: "ia-cat",
-        tabLabel: "03 Catálogo & Tonos",
+        tabLabel: "03 Carta de Cuarzo",
         src: "/images/cases/impoacuatiq-catalogo.jpg",
-        alt: "Captura real del catálogo oficial Ingeprex y muestrario cromático de cuarzo en impoacuatiq.com.ar",
-        livePath: "impoacuatiq.com.ar/#colores",
+        alt: "Captura real de la carta cromática oficial de 8 mezclas de cuarzo natural en impoacuatiq.com.ar",
+        livePath: "impoacuatiq.com.ar/#carta-colores",
         caption:
-          "Muestrario visual de cristales de cuarzo y catálogo oficial Ingeprex® estructurado semánticamente para Google e IA.",
+          "Gama cromática interactiva de 8 mezclas de cuarzo natural (piscina llena y textura seca) conectada al catálogo técnico de 15 líneas Ingeprex®.",
       },
     ],
     workBullets: [

@@ -823,8 +823,13 @@ export const FORMACION_FAQS: FaqItem[] = [
 
 export const TESTIMONIAL_MILICIC = {
   author: "Dra. Sonia Milicic",
-  role: "Desarrolladora de bioaminoácidos",
+  role: "Desarrolladora de bioaminoácidos · Zellart",
   subject: "Testimonio verificado sobre la labor de Lic. Jorgelina Vernuccio",
+  websiteUrl: "https://zellart.org/",
+  websiteDomain: "zellart.org",
+  websiteShotSrc: "/images/cases/zellart-web.jpg",
+  websiteShotAlt:
+    "Captura real del sitio oficial zellart.org — Nutrición de precisión y Bio Aminoácidos",
   pullQuote:
     "Jorgelina fusiona ambas carreras —Licenciatura en Inglés y Tecnicatura en Psicología Social— lo que nos permitió desarrollar un chatbot productivo y profesional.",
   context:

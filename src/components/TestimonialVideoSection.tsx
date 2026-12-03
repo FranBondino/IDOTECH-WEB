@@ -3,7 +3,16 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, ChevronDown, FileText, Play, RotateCcw, Volume2 } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  FileText,
+  Globe2,
+  Play,
+  RotateCcw,
+  Volume2,
+} from "lucide-react";
 import { TESTIMONIAL_MILICIC } from "@/data/site-content";
 import { Reveal, ScrollParallax } from "./MotionPrimitives";
 
@@ -237,7 +246,78 @@ export function TestimonialVideoSection({
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 )}
+
+                <a
+                  href={TESTIMONIAL_MILICIC.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-4 py-2.5 font-mono text-xs font-semibold transition-colors sm:w-auto ${
+                    isDark
+                      ? "border-white/20 bg-white/6 text-white hover:border-white/40 hover:bg-white/10"
+                      : "border-ido-ink/20 bg-white text-ido-ink hover:border-ido-steel hover:text-ido-steel"
+                  }`}
+                >
+                  <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{TESTIMONIAL_MILICIC.websiteDomain}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </div>
+
+              {/* Live Zellart Official Website Evidence Card */}
+              <a
+                href={TESTIMONIAL_MILICIC.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group mt-6 flex flex-col gap-4 rounded-xl border p-3.5 transition-colors sm:flex-row sm:items-center ${
+                  isDark
+                    ? "border-white/15 bg-white/[0.04] hover:border-white/30 hover:bg-white/[0.07]"
+                    : "border-ido-ink/12 bg-white hover:border-ido-steel/45"
+                }`}
+              >
+                <div className="w-full shrink-0 overflow-hidden rounded-lg border border-ido-ink/15 sm:w-44">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#081920]">
+                    <img
+                      src={TESTIMONIAL_MILICIC.websiteShotSrc}
+                      alt={TESTIMONIAL_MILICIC.websiteShotAlt}
+                      width={1200}
+                      height={750}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                </div>
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div
+                    className={`font-mono text-[10.5px] font-semibold tracking-[0.14em] uppercase ${
+                      isDark ? "text-ido-terracota-claro" : "text-ido-terracota-text"
+                    }`}
+                  >
+                    Sitio web del caso · En vivo
+                  </div>
+                  <div
+                    className={`text-sm font-semibold ${
+                      isDark ? "text-white" : "text-ido-ink"
+                    }`}
+                  >
+                    Zellart — Nutrición de precisión · Bio Aminoácidos
+                  </div>
+                  <p
+                    className={`text-xs leading-relaxed ${
+                      isDark ? "text-ido-bruma/85" : "text-ido-slate"
+                    }`}
+                  >
+                    Ecosistema oficial de comunicación médica, capacitaciones y canal comercial calibrado por Lic. Jorgelina Vernuccio.
+                  </p>
+                  <div
+                    className={`inline-flex items-center gap-1 pt-0.5 font-mono text-[11px] font-semibold ${
+                      isDark ? "text-white" : "text-ido-steel"
+                    }`}
+                  >
+                    <span>Visitar {TESTIMONIAL_MILICIC.websiteDomain}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </div>
+                </div>
+              </a>
 
               <motion.div
                 id={transcriptPanelId}
