@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
-import { CheckCircle2, Compass } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { buildAboutPageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
 import { AboutTeamSection } from "@/components/AboutTeamSection";
@@ -87,7 +87,7 @@ export default function NosotrosPage() {
       <EngineeringCasesSection
         id="casos-francisco"
         kicker="Casos verificados · Dirección Técnica (Ing. Francisco Bondino)"
-        heading="Evidencia real en E-commerce, Web, SEO y GEO"
+        heading="Evidencia real en E-commerce, Web, SEO/GEO y Bots IA"
         surface="cream"
         showSeoLink
       />

@@ -21,7 +21,9 @@ export function AboutTeamSection({
   return (
     <section
       id="equipo"
-      className="overflow-x-clip border-b border-ido-ink/12 bg-ido-cream-alt/55 py-16 sm:py-24 lg:py-28"
+      className={`overflow-x-clip border-b border-ido-ink/12 bg-ido-cream-alt/55 ${
+        showHeader ? "py-16 sm:py-24 lg:py-28" : "py-12 sm:py-16 lg:py-20"
+      }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showHeader ? (
@@ -55,16 +57,26 @@ export function AboutTeamSection({
           </Reveal>
         ) : (
           <Reveal>
-            <div className="grid gap-6 border-b border-ido-ink/12 pb-10 lg:grid-cols-12">
-              <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase lg:col-span-4">
-                Por qué IDO Tech · Ingeniería de Oportunidades
+            <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
+                  Por qué IDO Tech
+                </div>
+                <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-ido-ink sm:text-[1.65rem]">
+                  Ingeniería de Oportunidades
+                </h2>
+                <p className="mt-2 font-mono text-xs text-ido-slate">
+                  Rosario, Santa Fe · Argentina &amp; LATAM
+                </p>
               </div>
-              <p className="font-display text-xl leading-snug font-medium tracking-[-0.02em] text-ido-ink sm:text-2xl lg:col-span-8">
-                IDO Tech (Ingeniería de Oportunidades) nace en Rosario, Santa
-                Fe, Argentina uniendo ingeniería de software y lingüística
-                aplicada en el mismo equipo, con trato directo con los socios
-                fundadores (sin ejecutivos de cuenta intermedios) y decisiones
-                basadas en evidencia verificable.
+              <p className="text-base leading-relaxed text-ido-slate sm:text-lg lg:col-span-8 lg:pt-1">
+                <strong className="font-semibold text-ido-ink">
+                  IDO Tech (Ingeniería de Oportunidades)
+                </strong>{" "}
+                nace en Rosario, Santa Fe, Argentina uniendo ingeniería de
+                software y lingüística aplicada en el mismo equipo, con trato
+                directo con los socios fundadores —sin ejecutivos de cuenta
+                intermedios— y decisiones basadas en evidencia verificable.
               </p>
             </div>
           </Reveal>
@@ -72,7 +84,7 @@ export function AboutTeamSection({
 
         {/* Sculptural Partner Dossier Columns with Matching Studio Portraits */}
         <div
-          className={`${showHeader ? "mt-14" : "mt-12"} grid border-t border-ido-ink/15 pt-12 lg:grid-cols-2 lg:divide-x lg:divide-ido-ink/12`}
+          className={`${showHeader ? "mt-14 pt-12" : "mt-10 pt-10"} grid border-t border-ido-ink/15 lg:grid-cols-2 lg:divide-x lg:divide-ido-ink/12`}
         >
           {TEAM_FOUNDERS.map((founder, idx) => (
             <Reveal
