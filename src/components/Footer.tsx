@@ -57,6 +57,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/demo-whatsapp"
+                  className="transition-colors hover:text-white"
+                >
+                  Demo Interactiva WhatsApp IA
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/servicios/desarrollo-software"
                   className="transition-colors hover:text-white"
                 >

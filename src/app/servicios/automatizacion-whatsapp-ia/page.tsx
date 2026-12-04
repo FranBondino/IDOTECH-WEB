@@ -4,6 +4,7 @@ import { AudioLines, BotMessageSquare, CalendarCheck2, Check, Languages } from "
 import { AUTOMATION_FAQS } from "@/data/site-content";
 import { buildServicePageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
+import { ClinicWhatsappSimulator } from "@/components/ClinicWhatsappSimulator";
 import { WhatsappCalibrationLab } from "@/components/WhatsappCalibrationLab";
 import { EngineeringCasesSection } from "@/components/EngineeringCasesSection";
 import { TestimonialVideoSection } from "@/components/TestimonialVideoSection";
@@ -110,8 +111,8 @@ export default function AutomatizacionWhatsappPage() {
             dataService: "automatizacion",
           },
           {
-            label: "Ver cómo integramos APIs",
-            href: "/servicios/desarrollo-software",
+            label: "Probar Simulador en Vivo",
+            href: "#simulador-vivo",
             variant: "secondary",
           },
         ]}
@@ -136,6 +137,12 @@ export default function AutomatizacionWhatsappPage() {
           </div>
         </div>
       </section>
+
+      <ClinicWhatsappSimulator
+        id="simulador-vivo"
+        surface="cream"
+        showStandaloneLink
+      />
 
       <section className="border-b border-white/10 bg-ido-ink py-16 text-white sm:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">

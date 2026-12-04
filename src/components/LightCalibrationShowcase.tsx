@@ -129,7 +129,14 @@ export function LightCalibrationShowcase({
               </div>
             </div>
 
-            <div className="mt-6 flex justify-end">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <Link
+                href="/demo-whatsapp"
+                className="inline-flex items-center gap-2 rounded-lg bg-ido-ink px-4 py-2.5 text-xs font-semibold text-ido-cream shadow-ido-sm transition-colors hover:bg-ido-steel sm:text-sm"
+              >
+                <span>Probar simulador interactivo en vivo</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
               <Link
                 href="/servicios/automatizacion-whatsapp-ia"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-ido-ink transition-colors hover:text-ido-steel sm:text-sm"

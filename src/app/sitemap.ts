@@ -28,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: "https://idotech.ar/demo-whatsapp",
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
       url: "https://idotech.ar/servicios/desarrollo-software",
       lastModified,
       changeFrequency: "monthly",

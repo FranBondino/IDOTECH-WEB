@@ -275,6 +275,14 @@ export function ServicesEditorialSection() {
                     >
                       Consultar
                     </Link>
+                    {item.serviceKey === "automatizacion" && (
+                      <Link
+                        href="/demo-whatsapp"
+                        className="font-mono text-[11px] font-semibold tracking-wider text-ido-steel uppercase underline-offset-4 hover:underline"
+                      >
+                        Probar demo en vivo
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>
@@ -343,6 +351,14 @@ export function ServicesEditorialSection() {
                     >
                       Consultar
                     </Link>
+                    {item.serviceKey === "automatizacion" && (
+                      <Link
+                        href="/demo-whatsapp"
+                        className="font-mono text-[11px] font-semibold tracking-wider text-ido-steel uppercase underline-offset-4 hover:underline"
+                      >
+                        Probar demo en vivo
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>
