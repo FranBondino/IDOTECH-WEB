@@ -157,7 +157,7 @@ export function HeroMonolithBridge() {
         }}
       />
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-8 pb-16 sm:gap-12 sm:px-6 sm:pt-12 sm:pb-24 lg:gap-14 lg:px-8 lg:pt-14 lg:pb-24">
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-7 px-4 pt-6 pb-14 sm:gap-9 sm:px-6 sm:pt-8 sm:pb-18 lg:gap-10 lg:px-8 lg:pt-8 lg:pb-20">
         {/* Top Metadata Hairline */}
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[10px] leading-relaxed tracking-[0.14em] uppercase sm:text-[11px]">
@@ -172,37 +172,17 @@ export function HeroMonolithBridge() {
           <div className="h-px w-full bg-white/12" aria-hidden="true" />
         </div>
 
-        {/* Monumental Display Headline + Executive Thesis */}
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <h1 className="text-[2.05rem] leading-[1.07] font-semibold tracking-[-0.036em] text-[#F7F5F0] sm:text-5xl lg:text-[3.55rem] lg:leading-[1.03] xl:text-[4.15rem]">
+        {/* Monumental Display Headline + Executive Thesis (Balanced Top-Aligned Split) */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="flex flex-col items-start gap-6 lg:col-span-6">
+            <h1 className="text-[2.15rem] leading-[1.06] font-semibold tracking-[-0.036em] text-[#F7F5F0] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.04] xl:text-[3.85rem]">
               Sistemas que posicionan.
               <br />
               <span className="text-ido-terracota-claro">
                 Lenguaje que convierte.
               </span>
             </h1>
-          </div>
 
-          <div className="flex flex-col items-start gap-6 lg:col-span-5">
-            <ul className="space-y-2 text-[14px] leading-snug text-ido-bruma/95 sm:text-[15px]">
-              {[
-                "Posicionamiento SEO en Google y en ChatGPT/IA (GEO), automatización de WhatsApp con IA con desarrollo de comunicación efectiva que generan visibilidad, confiabilidad, clientes, ventas y rentabilidad.",
-                "Desarrollo web y software a medida.",
-                "Mentorías y capacitación en IT/IA.",
-                "Mentorías y capacitaciones en Comunicación con Impacto y Liderazgo Colaborativo.",
-                "Team Building para transformar grupos en equipos, Focus Group y dinámicas grupales.",
-                "Inglés con Fines Específicos (ESP).",
-              ].map((bullet) => (
-                <li key={bullet} className="flex items-start gap-2.5">
-                  <span
-                    className="mt-2 h-1.5 w-1.5 shrink-0 bg-ido-terracota"
-                    aria-hidden="true"
-                  />
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
             <div className="flex w-full flex-col items-stretch gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <Link
                 href="/contacto?servicio=diagnostico"
@@ -241,6 +221,32 @@ export function HeroMonolithBridge() {
                 Trato directo con socios (sin intermediarios) · Ing. Bondino
                 &amp; Lic. Vernuccio
               </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="rounded-xl border border-white/10 bg-[#0B1215]/55 p-5 sm:p-6">
+              <div className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-ido-terracota-claro/90 uppercase">
+                QUÉ RESOLVEMOS · SOLUCIONES B2B
+              </div>
+              <ul className="mt-3.5 space-y-2.5 text-[14px] leading-snug text-ido-bruma/95 sm:text-[15px]">
+                {[
+                  "Posicionamiento SEO en Google y en ChatGPT/IA (GEO), automatización de WhatsApp con IA con desarrollo de comunicación efectiva que generan visibilidad, confiabilidad, clientes, ventas y rentabilidad.",
+                  "Desarrollo web y software a medida.",
+                  "Mentorías y capacitación en IT/IA.",
+                  "Mentorías y capacitaciones en Comunicación con Impacto y Liderazgo Colaborativo.",
+                  "Team Building para transformar grupos en equipos, Focus Group y dinámicas grupales.",
+                  "Inglés con Fines Específicos (ESP).",
+                ].map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2.5">
+                    <span
+                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-ido-terracota"
+                      aria-hidden="true"
+                    />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
