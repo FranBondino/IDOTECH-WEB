@@ -4,13 +4,13 @@ import { buildContactPageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
 import { ContactPageClient } from "@/components/ContactPageClient";
 
-const PAGE_URL = "https://idotech.ar/contacto";
+const PAGE_URL = "https://www.idotech.com.ar/contacto";
 
 export const metadata: Metadata = {
   title:
     "Contacto Directo — SEO, GEO, WhatsApp Automatizado & Formación | IDO Tech",
   description:
-    "Hablá directamente con IDO Tech desde Rosario, Santa Fe, Argentina. Escribinos a hola@idotech.ar, por WhatsApp o prepará tu consulta para diagnóstico.",
+    "Hablá directamente con IDO Tech desde Rosario, Santa Fe, Argentina. Escribinos a hola@idotech.com.ar, por WhatsApp o prepará tu consulta para diagnóstico.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Contacto Directo | IDO Tech · Rosario, Santa Fe, Argentina",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const SCHEMA = buildContactPageSchema([
-  { name: "Inicio", url: "https://idotech.ar/" },
+  { name: "Inicio", url: "https://www.idotech.com.ar/" },
   { name: "Contacto", url: PAGE_URL },
 ]);
 
@@ -41,7 +41,7 @@ export default function ContactoPage() {
         kicker="06 / Contacto Directo · Sin intermediarios"
         title="Empecemos por la"
         accentTitle="evidencia real de tu ecosistema"
-        subtitle="Elegí la línea prioritaria y prepará tu consulta lista para enviar por WhatsApp o a hola@idotech.ar."
+        subtitle="Elegí la línea prioritaria y prepará tu consulta lista para enviar por WhatsApp o a hola@idotech.com.ar."
       />
 
       <ContactPageClient />

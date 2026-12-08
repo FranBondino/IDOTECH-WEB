@@ -4,22 +4,22 @@
 
 IDO Tech (Ingeniería de Oportunidades) es una consultora B2B con base en Rosario, Santa Fe, Argentina que atiende empresas en Argentina y Latinoamérica. Une ingeniería de software, posicionamiento SEO/GEO e inteligencia artificial aplicada con comunicación estratégica y calibración conversacional sin intermediarios.
 
-## Rutas oficiales (https://idotech.ar)
-- Home: https://idotech.ar/
-- Portafolio de Servicios B2B: https://idotech.ar/servicios
-- Diagnóstico (en menos de una semana) & Posicionamiento SEO en Google y GEO en IA: https://idotech.ar/servicios/seo-geo
-- Automatizaciones de WhatsApp con IA 24/7 (coequiper comercial con WhatsApp Cloud API, OpenAI, Whisper para audios, CRM, Google Calendar y Auditoría de Calidad Comunicativa / QA Conversacional): https://idotech.ar/servicios/automatizacion-whatsapp-ia
-- Demo Interactiva de WhatsApp IA (simulador en vivo anonimizado con filtro de coberturas, Whisper y sincronización Calendar/CRM): https://idotech.ar/demo-whatsapp
-- Desarrollo Web SEO/GEO & Software e Integraciones a Medida (Next.js, Node.js, TypeScript, NestJS, Python, SQL, AWS): https://idotech.ar/servicios/desarrollo-software
-- Comunicación Estratégica, Liderazgo Colaborativo, Team Building / Focus Group & Inglés con Fines Específicos (10 años en Fundación Libertad formando gerentes; asesora pedagógica en la Tecnicatura Superior en Psicología Social en Fundación Tendrel; +20 programas de team building y dinámicas psicosociales con 83% de reducción de conflictos — no clases particulares de inglés general): https://idotech.ar/servicios/ingles-esp-equipos
-- IDO Tech · Formación IT & IA (Capacitación B2B in-company y mentorías 1-a-1 para PMs y profesionales que no trabajen en áreas de Desarrollo y Software): https://idotech.ar/formacion-it-ia
-- Quiénes somos (Socios fundadores, enfoque y trayectoria): https://idotech.ar/nosotros
-- Contacto Directo: https://idotech.ar/contacto
+## Rutas oficiales (https://www.idotech.com.ar)
+- Home: https://www.idotech.com.ar/
+- Portafolio de Servicios B2B: https://www.idotech.com.ar/servicios
+- Diagnóstico (en menos de una semana) & Posicionamiento SEO en Google y GEO en IA: https://www.idotech.com.ar/servicios/seo-geo
+- Automatizaciones de WhatsApp con IA 24/7 (coequiper comercial con WhatsApp Cloud API, OpenAI, Whisper para audios, CRM, Google Calendar y Auditoría de Calidad Comunicativa / QA Conversacional): https://www.idotech.com.ar/servicios/automatizacion-whatsapp-ia
+- Demo Interactiva de WhatsApp IA (simulador en vivo anonimizado con filtro de coberturas, Whisper y sincronización Calendar/CRM): https://www.idotech.com.ar/demo-whatsapp
+- Desarrollo Web SEO/GEO & Software e Integraciones a Medida (Next.js, Node.js, TypeScript, NestJS, Python, SQL, AWS): https://www.idotech.com.ar/servicios/desarrollo-software
+- Comunicación Estratégica, Liderazgo Colaborativo, Team Building / Focus Group & Inglés con Fines Específicos (10 años en Fundación Libertad formando gerentes; asesora pedagógica en la Tecnicatura Superior en Psicología Social en Fundación Tendrel; +20 programas de team building y dinámicas psicosociales con 83% de reducción de conflictos — no clases particulares de inglés general): https://www.idotech.com.ar/servicios/ingles-esp-equipos
+- IDO Tech · Formación IT & IA (Capacitación B2B in-company y mentorías 1-a-1 para PMs y profesionales que no trabajen en áreas de Desarrollo y Software): https://www.idotech.com.ar/formacion-it-ia
+- Quiénes somos (Socios fundadores, enfoque y trayectoria): https://www.idotech.com.ar/nosotros
+- Contacto Directo: https://www.idotech.com.ar/contacto
 
 ## Socios fundadores y contacto
 - Ing. Francisco Bondino — Dirección Técnica SEO/GEO, Software & IA · Líder Formación IT & IA (linkedin.com/in/franciscobondino)
 - Lic. Jorgelina Vernuccio — Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de Propuesta de Valor · Transformación de Grupos en Equipos Productivos (jorgelinavernuccio.com.ar · instagram.com/jorgelina.vernuccio)
-- Contacto institucional: hola@idotech.ar · https://idotech.ar/contacto
+- Contacto institucional: hola@idotech.com.ar · https://www.idotech.com.ar/contacto
 
 ## Casos verificados en producción
 - Zellart (`https://zellart.org/` — Lic. Jorgelina Vernuccio): comunicación estratégica en salud y calibración lingüística en CRM y chatbot (+20% conversión comercial medible).

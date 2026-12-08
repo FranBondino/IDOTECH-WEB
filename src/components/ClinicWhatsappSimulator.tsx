@@ -346,7 +346,7 @@ export function ClinicWhatsappSimulator({
   }
 
   function handleCopyDemoUrl() {
-    const url = typeof window !== "undefined" ? `${window.location.origin}/demo-whatsapp` : "https://idotech.ar/demo-whatsapp";
+    const url = typeof window !== "undefined" ? `${window.location.origin}/demo-whatsapp` : "https://www.idotech.com.ar/demo-whatsapp";
     navigator.clipboard?.writeText(url).catch(() => {});
     setLinkCopied(true);
     setTimeout(() => setLinkCopied(false), 2200);

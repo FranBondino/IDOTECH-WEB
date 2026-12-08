@@ -25,7 +25,7 @@ export function Footer() {
               Latinoamérica.
             </p>
             <p className="font-mono text-xs text-ido-bruma/80">
-              hola@idotech.ar
+              hola@idotech.com.ar
             </p>
           </StaggerItem>
 

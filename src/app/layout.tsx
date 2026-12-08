@@ -29,13 +29,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://idotech.ar"),
+  metadataBase: new URL("https://www.idotech.com.ar"),
   title:
     "IDO Tech · Agencia SEO y GEO en Rosario | Posicionamiento Google, IA y WhatsApp Automatizado",
   description:
     "Consultora B2B en Rosario, Santa Fe, Argentina. Posicionamiento SEO en Google y ChatGPT/Gemini (GEO), automatización de WhatsApp con IA y audios, desarrollo web SEO y software a medida, Formación IT & IA e Inglés Corporativo.",
   alternates: {
-    canonical: "https://idotech.ar/",
+    canonical: "https://www.idotech.com.ar/",
   },
   icons: {
     icon: "/favicon.svg",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: "IDO Tech · Sistemas que posicionan. Lenguaje que convierte.",
     description:
       "Posicionamiento SEO en Google e IA (GEO), WhatsApp automatizado que entiende audios, desarrollo web y software a medida, Inglés ESP y capacitación IT/IA desde Rosario para Argentina y Latinoamérica.",
-    url: "https://idotech.ar/",
+    url: "https://www.idotech.com.ar/",
     siteName: "IDO Tech",
     locale: "es_AR",
     type: "website",

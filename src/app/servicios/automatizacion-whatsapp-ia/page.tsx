@@ -12,7 +12,7 @@ import { FaqList } from "@/components/FaqList";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
-const PAGE_URL = "https://idotech.ar/servicios/automatizacion-whatsapp-ia";
+const PAGE_URL = "https://www.idotech.com.ar/servicios/automatizacion-whatsapp-ia";
 
 export const metadata: Metadata = {
   title:
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
 const SCHEMA = buildServicePageSchema({
   pageUrl: PAGE_URL,
   breadcrumbs: [
-    { name: "Inicio", url: "https://idotech.ar/" },
-    { name: "Servicios", url: "https://idotech.ar/servicios" },
+    { name: "Inicio", url: "https://www.idotech.com.ar/" },
+    { name: "Servicios", url: "https://www.idotech.com.ar/servicios" },
     { name: "Automatizaciones WhatsApp & IA", url: PAGE_URL },
   ],
   services: [
     {
-      id: "https://idotech.ar/#service-automatizacion",
+      id: "https://www.idotech.com.ar/#service-automatizacion",
       name: "Automatizaciones Calibradas con WhatsApp Cloud API e IA",
       description:
         "Asistentes 24/7 integrados con WhatsApp Cloud API, OpenAI, Whisper para audios, CRM y Google Calendar con regulación sociolingüística continua.",

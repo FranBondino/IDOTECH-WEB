@@ -9,7 +9,7 @@ import { ServicesBentoSection } from "@/components/ServicesBentoSection";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
-const PAGE_URL = "https://idotech.ar/servicios";
+const PAGE_URL = "https://www.idotech.com.ar/servicios";
 
 export const metadata: Metadata = {
   title:
@@ -26,29 +26,29 @@ export const metadata: Metadata = {
 };
 
 const SERVICE_SCHEMA_IDS: Record<string, string> = {
-  diagnostico: "https://idotech.ar/#service-diagnostico",
-  "seo-geo": "https://idotech.ar/#service-seo-geo",
-  automatizacion: "https://idotech.ar/#service-automatizacion",
-  "desarrollo-software": "https://idotech.ar/#service-desarrollo",
-  "ingles-esp-equipos": "https://idotech.ar/#service-ingles-esp",
+  diagnostico: "https://www.idotech.com.ar/#service-diagnostico",
+  "seo-geo": "https://www.idotech.com.ar/#service-seo-geo",
+  automatizacion: "https://www.idotech.com.ar/#service-automatizacion",
+  "desarrollo-software": "https://www.idotech.com.ar/#service-desarrollo",
+  "ingles-esp-equipos": "https://www.idotech.com.ar/#service-ingles-esp",
 };
 
 const SCHEMA = buildServicesHubSchema(
   [
-    { name: "Inicio", url: "https://idotech.ar/" },
+    { name: "Inicio", url: "https://www.idotech.com.ar/" },
     { name: "Servicios", url: PAGE_URL },
   ],
   [
     ...SERVICES_BENTO.map((s) => ({
-      id: SERVICE_SCHEMA_IDS[s.key] ?? `https://idotech.ar/#service-${s.key}`,
+      id: SERVICE_SCHEMA_IDS[s.key] ?? `https://www.idotech.com.ar/#service-${s.key}`,
       name: s.title,
-      url: `https://idotech.ar${s.href}`,
+      url: `https://www.idotech.com.ar${s.href}`,
       description: s.summary,
     })),
     {
-      id: "https://idotech.ar/#service-ingles-esp",
+      id: "https://www.idotech.com.ar/#service-ingles-esp",
       name: ESP_CORPORATE_SERVICE.title,
-      url: `https://idotech.ar${ESP_CORPORATE_SERVICE.href}`,
+      url: `https://www.idotech.com.ar${ESP_CORPORATE_SERVICE.href}`,
       description: ESP_CORPORATE_SERVICE.subtitle,
     },
   ]

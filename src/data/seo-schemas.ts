@@ -6,19 +6,19 @@ export interface BreadcrumbItem {
 }
 
 export const ORGANIZATION_REF = {
-  "@id": "https://idotech.ar/#organization",
+  "@id": "https://www.idotech.com.ar/#organization",
 };
 
 export const ORGANIZATION_NODE = {
   "@type": ["ProfessionalService", "Organization"],
-  "@id": "https://idotech.ar/#organization",
+  "@id": "https://www.idotech.com.ar/#organization",
   name: "IDO Tech",
   legalName: "IDO Tech · Rosario, Santa Fe, Argentina",
-  url: "https://idotech.ar",
+  url: "https://www.idotech.com.ar",
   slogan: "Sistemas que posicionan. Lenguaje que convierte.",
   description:
     "IDO Tech (Ingeniería de Oportunidades): consultora B2B en Rosario, Santa Fe, Argentina especializada en posicionamiento SEO en Google y en IA (GEO), automatizaciones de WhatsApp con IA y audios, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
-  email: "hola@idotech.ar",
+  email: "hola@idotech.com.ar",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Rosario",
@@ -87,9 +87,9 @@ export function buildServicesHubSchema(
       buildBreadcrumbSchema(breadcrumbs),
       {
         "@type": "CollectionPage",
-        "@id": "https://idotech.ar/servicios#webpage",
+        "@id": "https://www.idotech.com.ar/servicios#webpage",
         name: "Servicios B2B de IDO Tech — SEO, GEO, Automatización, Software y ESP",
-        url: "https://idotech.ar/servicios",
+        url: "https://www.idotech.com.ar/servicios",
         about: ORGANIZATION_REF,
       },
       ...services.map((s) => ({
@@ -106,13 +106,13 @@ export function buildServicesHubSchema(
 
 export const VIDEO_TESTIMONIAL_NODE = {
   "@type": "VideoObject",
-  "@id": "https://idotech.ar/#video-testimonio-milicic",
+  "@id": "https://www.idotech.com.ar/#video-testimonio-milicic",
   name: "Testimonio de la Dra. Sonia Milicic sobre Lic. Jorgelina Vernuccio — Comunicación y Chatbot Profesional",
   description:
     "La Dra. Sonia Milicic, desarrolladora de bioaminoácidos, destaca la labor de la Lic. Jorgelina Vernuccio uniendo Licenciatura en Inglés y Psicología Social para lograr comunicación efectiva y un chatbot productivo y profesional.",
   thumbnailUrl:
-    "https://idotech.ar/media/testimonio-dra-sonia-milicic-poster.jpg",
-  contentUrl: "https://idotech.ar/media/testimonio-dra-sonia-milicic.mp4",
+    "https://www.idotech.com.ar/media/testimonio-dra-sonia-milicic-poster.jpg",
+  contentUrl: "https://www.idotech.com.ar/media/testimonio-dra-sonia-milicic.mp4",
   duration: "PT34S",
   inLanguage: "es-AR",
   uploadDate: "2026-12-01",
@@ -160,7 +160,7 @@ export function buildCoursePageSchema(params: {
       buildBreadcrumbSchema(params.breadcrumbs),
       {
         "@type": "Course",
-        "@id": "https://idotech.ar/#course-formacion",
+        "@id": "https://www.idotech.com.ar/#course-formacion",
         name: params.courseName,
         url: params.pageUrl,
         description: params.courseDescription,
@@ -180,9 +180,9 @@ export function buildAboutPageSchema(breadcrumbs: BreadcrumbItem[]) {
       buildBreadcrumbSchema(breadcrumbs),
       {
         "@type": "AboutPage",
-        "@id": "https://idotech.ar/nosotros#aboutpage",
+        "@id": "https://www.idotech.com.ar/nosotros#aboutpage",
         name: "Quiénes somos — IDO Tech · Rosario, Santa Fe, Argentina",
-        url: "https://idotech.ar/nosotros",
+        url: "https://www.idotech.com.ar/nosotros",
         mainEntity: ORGANIZATION_REF,
       },
       VIDEO_TESTIMONIAL_NODE,
@@ -198,9 +198,9 @@ export function buildContactPageSchema(breadcrumbs: BreadcrumbItem[]) {
       buildBreadcrumbSchema(breadcrumbs),
       {
         "@type": "ContactPage",
-        "@id": "https://idotech.ar/contacto#contactpage",
+        "@id": "https://www.idotech.com.ar/contacto#contactpage",
         name: "Contacto Directo — IDO Tech · Rosario, Santa Fe, Argentina",
-        url: "https://idotech.ar/contacto",
+        url: "https://www.idotech.com.ar/contacto",
         mainEntity: ORGANIZATION_REF,
       },
     ],

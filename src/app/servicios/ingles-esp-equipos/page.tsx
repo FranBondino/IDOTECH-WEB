@@ -9,7 +9,7 @@ import { FaqList } from "@/components/FaqList";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
-const PAGE_URL = "https://idotech.ar/servicios/ingles-esp-equipos";
+const PAGE_URL = "https://www.idotech.com.ar/servicios/ingles-esp-equipos";
 
 export const metadata: Metadata = {
   title:
@@ -28,13 +28,13 @@ export const metadata: Metadata = {
 const SCHEMA = buildServicePageSchema({
   pageUrl: PAGE_URL,
   breadcrumbs: [
-    { name: "Inicio", url: "https://idotech.ar/" },
-    { name: "Servicios", url: "https://idotech.ar/servicios" },
+    { name: "Inicio", url: "https://www.idotech.com.ar/" },
+    { name: "Servicios", url: "https://www.idotech.com.ar/servicios" },
     { name: "Inglés ESP & Equipos Productivos", url: PAGE_URL },
   ],
   services: [
     {
-      id: "https://idotech.ar/#service-ingles-esp",
+      id: "https://www.idotech.com.ar/#service-ingles-esp",
       name: "Inglés con Fines Específicos (ESP), Comunicación de Propuesta de Valor y Team Building",
       description:
         "Entrenamiento corporativo para gerentes, supervisores y mandos medios en presentaciones para comunicar la propuesta de valor de su negocio y necesidades a definir, junto con transformación de grupos en equipos productivos mediante team building y dinámicas psicosociales.",

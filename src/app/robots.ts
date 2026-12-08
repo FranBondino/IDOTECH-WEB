@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/preview-hero",
     },
-    sitemap: "https://idotech.ar/sitemap.xml",
+    sitemap: "https://www.idotech.com.ar/sitemap.xml",
   };
 }

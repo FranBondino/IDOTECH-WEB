@@ -10,7 +10,7 @@ import { FaqList } from "@/components/FaqList";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
-const PAGE_URL = "https://idotech.ar/servicios/seo-geo";
+const PAGE_URL = "https://www.idotech.com.ar/servicios/seo-geo";
 
 export const metadata: Metadata = {
   title:
@@ -29,19 +29,19 @@ export const metadata: Metadata = {
 const SCHEMA = buildServicePageSchema({
   pageUrl: PAGE_URL,
   breadcrumbs: [
-    { name: "Inicio", url: "https://idotech.ar/" },
-    { name: "Servicios", url: "https://idotech.ar/servicios" },
+    { name: "Inicio", url: "https://www.idotech.com.ar/" },
+    { name: "Servicios", url: "https://www.idotech.com.ar/servicios" },
     { name: "Diagnóstico & SEO + GEO", url: PAGE_URL },
   ],
   services: [
     {
-      id: "https://idotech.ar/#service-diagnostico",
+      id: "https://www.idotech.com.ar/#service-diagnostico",
       name: "Diagnóstico Digital SEO & GEO con Evidencia (en menos de una semana)",
       description:
         "Auditoría en vivo en menos de una semana sobre indexación, HTML, píxeles y visibilidad real en Google, ChatGPT, Gemini y Perplexity.",
     },
     {
-      id: "https://idotech.ar/#service-seo-geo",
+      id: "https://www.idotech.com.ar/#service-seo-geo",
       name: "Posicionamiento SEO en Google y GEO en Motores de IA",
       description:
         "Saneamiento técnico, Schema JSON-LD, arquitectura semántica y analítica GA4/GTM priorizando tu plataforma vigente o evaluando migración cuando es técnicamente necesaria.",

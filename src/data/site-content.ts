@@ -7,7 +7,7 @@ export type ServiceKey =
   | "formacion";
 
 export const COMPANY_CONTACT = {
-  email: "hola@idotech.ar",
+  email: "hola@idotech.com.ar",
   whatsappBaseUrl: "https://wa.me/5493415596906",
   whatsappHref:
     "https://wa.me/5493415596906?text=Hola%20equipo%20de%20IDO%20Tech%2C%20quiero%20hacer%20una%20consulta.",
@@ -605,14 +605,14 @@ export const JSON_LD_GRAPH = {
   "@graph": [
     {
       "@type": ["ProfessionalService", "Organization"],
-      "@id": "https://idotech.ar/#organization",
+      "@id": "https://www.idotech.com.ar/#organization",
       name: "IDO Tech",
       legalName: "IDO Tech · Rosario, Santa Fe, Argentina",
-      url: "https://idotech.ar",
+      url: "https://www.idotech.com.ar",
       slogan: "Sistemas que posicionan. Lenguaje que convierte.",
       description:
         "IDO Tech (Ingeniería de Oportunidades): consultora B2B en Rosario, Santa Fe, Argentina especializada en posicionamiento SEO en Google y motores de IA (GEO), automatizaciones de WhatsApp con IA y audios, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
-      email: "hola@idotech.ar",
+      email: "hola@idotech.com.ar",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Rosario",
@@ -648,62 +648,62 @@ export const JSON_LD_GRAPH = {
     },
     {
       "@type": "Service",
-      "@id": "https://idotech.ar/#service-diagnostico",
+      "@id": "https://www.idotech.com.ar/#service-diagnostico",
       name: "Diagnóstico Digital SEO & GEO con Evidencia",
-      url: "https://idotech.ar/servicios/seo-geo#diagnostico",
-      provider: { "@id": "https://idotech.ar/#organization" },
+      url: "https://www.idotech.com.ar/servicios/seo-geo#diagnostico",
+      provider: { "@id": "https://www.idotech.com.ar/#organization" },
       description:
         "Auditoría en vivo en menos de una semana sobre indexación, viabilidad de plataforma, píxeles y visibilidad en Google, ChatGPT, Gemini y Perplexity para proteger la rentabilidad antes de invertir.",
     },
     {
       "@type": "Service",
-      "@id": "https://idotech.ar/#service-seo-geo",
+      "@id": "https://www.idotech.com.ar/#service-seo-geo",
       name: "Posicionamiento SEO en Google y GEO en Motores de IA",
-      url: "https://idotech.ar/servicios/seo-geo",
-      provider: { "@id": "https://idotech.ar/#organization" },
+      url: "https://www.idotech.com.ar/servicios/seo-geo",
+      provider: { "@id": "https://www.idotech.com.ar/#organization" },
       description:
         "Saneamiento técnico, Schema JSON-LD, arquitectura semántica y analítica GA4/GTM priorizando tu plataforma vigente o proponiendo migración solo cuando es técnicamente necesaria.",
     },
     {
       "@type": "Service",
-      "@id": "https://idotech.ar/#service-automatizacion",
+      "@id": "https://www.idotech.com.ar/#service-automatizacion",
       name: "Automatizaciones Calibradas con WhatsApp Cloud API e IA",
-      url: "https://idotech.ar/servicios/automatizacion-whatsapp-ia",
-      provider: { "@id": "https://idotech.ar/#organization" },
+      url: "https://www.idotech.com.ar/servicios/automatizacion-whatsapp-ia",
+      provider: { "@id": "https://www.idotech.com.ar/#organization" },
       description:
         "Asistentes 24/7 integrados con WhatsApp Cloud API, OpenAI, Whisper, CRM y Google Calendar con regulación sociolingüística para transformar consultas en ventas.",
     },
     {
       "@type": "Service",
-      "@id": "https://idotech.ar/#service-desarrollo",
+      "@id": "https://www.idotech.com.ar/#service-desarrollo",
       name: "Desarrollo Web SEO/GEO e Integraciones de Software a Medida",
-      url: "https://idotech.ar/servicios/desarrollo-software",
-      provider: { "@id": "https://idotech.ar/#organization" },
+      url: "https://www.idotech.com.ar/servicios/desarrollo-software",
+      provider: { "@id": "https://www.idotech.com.ar/#organization" },
       description:
         "Creación desde cero de sitios y landings con arquitectura SEO/GEO nativa e integraciones y software a medida entre web, CRM, ERP, turneros y APIs.",
     },
     {
       "@type": "Service",
-      "@id": "https://idotech.ar/#service-ingles-esp",
+      "@id": "https://www.idotech.com.ar/#service-ingles-esp",
       name: "Inglés con Fines Específicos (ESP), Comunicación de Propuesta de Valor y Team Building",
-      url: "https://idotech.ar/servicios/ingles-esp-equipos",
-      provider: { "@id": "https://idotech.ar/#organization" },
+      url: "https://www.idotech.com.ar/servicios/ingles-esp-equipos",
+      provider: { "@id": "https://www.idotech.com.ar/#organization" },
       description:
         "Entrenamiento corporativo para gerentes, supervisores y mandos medios en presentaciones para comunicar la propuesta de valor de su negocio y necesidades a definir, junto con transformación de grupos en equipos productivos mediante team building y dinámicas psicosociales.",
     },
     {
       "@type": "Course",
-      "@id": "https://idotech.ar/#course-formacion",
+      "@id": "https://www.idotech.com.ar/#course-formacion",
       name: "IDO Tech · Formación IT & IA para PMs y Perfiles No Técnicos",
-      url: "https://idotech.ar/formacion-it-ia",
+      url: "https://www.idotech.com.ar/formacion-it-ia",
       description:
         "Capacitaciones B2B in-company y mentorías 1-a-1 prácticas sobre arquitectura IT, adopción de IA, costos y calidad para equipos de producto y negocio.",
-      provider: { "@id": "https://idotech.ar/#organization" },
+      provider: { "@id": "https://www.idotech.com.ar/#organization" },
       inLanguage: ["es"],
     },
     {
       "@type": "FAQPage",
-      "@id": "https://idotech.ar/#faq",
+      "@id": "https://www.idotech.com.ar/#faq",
       mainEntity: FAQ_ITEMS.map((item) => ({
         "@type": "Question",
         name: item.question,

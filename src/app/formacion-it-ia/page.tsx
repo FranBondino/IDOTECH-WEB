@@ -9,7 +9,7 @@ import { FaqList } from "@/components/FaqList";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
-const PAGE_URL = "https://idotech.ar/formacion-it-ia";
+const PAGE_URL = "https://www.idotech.com.ar/formacion-it-ia";
 
 export const metadata: Metadata = {
   title:
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 const SCHEMA = buildCoursePageSchema({
   pageUrl: PAGE_URL,
   breadcrumbs: [
-    { name: "Inicio", url: "https://idotech.ar/" },
+    { name: "Inicio", url: "https://www.idotech.com.ar/" },
     { name: "Formación IT & IA", url: PAGE_URL },
   ],
   courseName: "IDO Tech · Formación IT & IA para PMs y Perfiles No Técnicos",

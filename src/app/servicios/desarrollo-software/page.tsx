@@ -9,7 +9,7 @@ import { FaqList } from "@/components/FaqList";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
-const PAGE_URL = "https://idotech.ar/servicios/desarrollo-software";
+const PAGE_URL = "https://www.idotech.com.ar/servicios/desarrollo-software";
 
 export const metadata: Metadata = {
   title:
@@ -28,13 +28,13 @@ export const metadata: Metadata = {
 const SCHEMA = buildServicePageSchema({
   pageUrl: PAGE_URL,
   breadcrumbs: [
-    { name: "Inicio", url: "https://idotech.ar/" },
-    { name: "Servicios", url: "https://idotech.ar/servicios" },
+    { name: "Inicio", url: "https://www.idotech.com.ar/" },
+    { name: "Servicios", url: "https://www.idotech.com.ar/servicios" },
     { name: "Desarrollo Web & Software", url: PAGE_URL },
   ],
   services: [
     {
-      id: "https://idotech.ar/#service-desarrollo",
+      id: "https://www.idotech.com.ar/#service-desarrollo",
       name: "Desarrollo Web SEO/GEO e Integraciones de Software a Medida",
       description:
         "Creación desde cero de sitios y landings con arquitectura SEO/GEO nativa e integraciones y software a medida entre web, CRM, ERP, turneros y APIs.",

@@ -9,7 +9,7 @@ import { EngineeringCasesSection } from "@/components/EngineeringCasesSection";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
 
-const PAGE_URL = "https://idotech.ar/nosotros";
+const PAGE_URL = "https://www.idotech.com.ar/nosotros";
 
 export const metadata: Metadata = {
   title:
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 const SCHEMA = buildAboutPageSchema([
-  { name: "Inicio", url: "https://idotech.ar/" },
+  { name: "Inicio", url: "https://www.idotech.com.ar/" },
   { name: "Quiénes somos", url: PAGE_URL },
 ]);
 

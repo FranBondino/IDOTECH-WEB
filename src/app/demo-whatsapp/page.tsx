@@ -6,7 +6,7 @@ import { PageHero } from "@/components/PageHero";
 import { ClinicWhatsappSimulator } from "@/components/ClinicWhatsappSimulator";
 import { CtaBanner } from "@/components/CtaBanner";
 
-const PAGE_URL = "https://idotech.ar/demo-whatsapp";
+const PAGE_URL = "https://www.idotech.com.ar/demo-whatsapp";
 
 export const metadata: Metadata = {
   title:
@@ -27,8 +27,8 @@ const DEMO_SCHEMA = {
   "@graph": [
     ORGANIZATION_NODE,
     buildBreadcrumbSchema([
-      { name: "Inicio", url: "https://idotech.ar/" },
-      { name: "Automatizaciones WhatsApp & IA", url: "https://idotech.ar/servicios/automatizacion-whatsapp-ia" },
+      { name: "Inicio", url: "https://www.idotech.com.ar/" },
+      { name: "Automatizaciones WhatsApp & IA", url: "https://www.idotech.com.ar/servicios/automatizacion-whatsapp-ia" },
       { name: "Demo Interactiva WhatsApp IA", url: PAGE_URL },
     ]),
     {
