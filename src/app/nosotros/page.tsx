@@ -4,6 +4,7 @@ import { CheckCircle2 } from "lucide-react";
 import { buildAboutPageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
 import { AboutTeamSection } from "@/components/AboutTeamSection";
+import { MissionVisionValuesSection } from "@/components/MissionVisionValuesSection";
 import { TestimonialVideoSection } from "@/components/TestimonialVideoSection";
 import { EngineeringCasesSection } from "@/components/EngineeringCasesSection";
 import { CtaBanner } from "@/components/CtaBanner";
@@ -77,6 +78,8 @@ export default function NosotrosPage() {
       />
 
       <AboutTeamSection showHeader={false} />
+
+      <MissionVisionValuesSection id="identidad" />
 
       <TestimonialVideoSection
         tone="dark"

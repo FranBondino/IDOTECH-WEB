@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { InstagramMark } from "./InstagramMark";
-import { TEAM_FOUNDERS } from "@/data/site-content";
+import { COMPANY_IDENTITY, TEAM_FOUNDERS } from "@/data/site-content";
 import { Reveal } from "./MotionPrimitives";
 
 const PARTNER_INDICES = [
@@ -182,6 +182,51 @@ export function AboutTeamSection({
             </Reveal>
           ))}
         </div>
+
+        {showDirectoryLink && (
+          <Reveal delay={0.1}>
+            <div className="mt-12 border-t border-ido-ink/12 pt-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
+                  Valores · Identidad IDO Tech
+                </div>
+                <Link
+                  href="/nosotros#identidad"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-ido-steel transition-colors hover:text-ido-ink sm:text-sm"
+                >
+                  <span>Leer nuestra Misión y Visión</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                {COMPANY_IDENTITY.values.map((val) => (
+                  <div
+                    key={val.code}
+                    className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3 ${
+                      val.featured
+                        ? "border-ido-steel/35 bg-ido-mist/75 sm:col-span-2 lg:col-span-1"
+                        : "border-ido-ink/12 bg-white"
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-[11px] font-semibold ${
+                        val.featured
+                          ? "text-ido-steel"
+                          : "text-ido-terracota-text"
+                      }`}
+                    >
+                      {val.code}
+                    </span>
+                    <span className="text-xs font-semibold leading-snug text-ido-ink">
+                      {val.title}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

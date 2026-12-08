@@ -515,6 +515,34 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
   },
 ];
 
+export interface CompanyValueItem {
+  code: string;
+  title: string;
+  featured?: boolean;
+}
+
+export const COMPANY_IDENTITY: {
+  missionKicker: string;
+  mission: string;
+  visionKicker: string;
+  vision: string;
+  values: CompanyValueItem[];
+} = {
+  missionKicker: "Nuestro propósito en acción",
+  mission:
+    "IDO Tech nace de la firme convicción de que la tecnología por sí sola no basta para construir negocios sólidos y rentables. Es en la fusión entre la ingeniería de software, la inteligencia artificial y la comunicación humana donde surge el verdadero impacto comercial. Acompañamos a empresas y organizaciones a ganar visibilidad, integrar soluciones digitales, y potenciar a sus equipos sin perder la cercanía en cada vínculo.",
+  visionKicker: "El puente que queremos liderar",
+  vision:
+    "Buscamos consolidarnos como el socio referente en Argentina y Latinoamérica para organizaciones que eligen integrar la inteligencia artificial como una aliada estratégica e impulsar la expansión de cada unidad de negocio. Imaginamos un futuro sin miedo ni fronteras, donde la innovación tecnológica potencie lo mejor del talento humano y nunca lo reemplace. Ese es el puente que queremos liderar.",
+  values: [
+    { code: "01", title: "Idoneidad y profesionalismo" },
+    { code: "02", title: "Compromiso con resultados reales" },
+    { code: "03", title: "Innovación con propósito" },
+    { code: "04", title: "Potencial del capital humano" },
+    { code: "05", title: "IA con comunicación efectiva", featured: true },
+  ],
+};
+
 export interface FaqItem {
   question: string;
   answer: string;
