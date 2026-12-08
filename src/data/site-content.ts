@@ -429,6 +429,7 @@ export const FORMACION_MODULES: FormacionModule[] = [
 export interface TeamFounder {
   name: string;
   role: string;
+  shortRole: string;
   initials: string;
   avatarSrc: string;
   photoSrc: string;
@@ -438,6 +439,7 @@ export interface TeamFounder {
   actionPhotoAlt: string;
   actionCaption: string;
   executiveBio: string;
+  homeHighlights: string[];
   bullets: string[];
   primaryLink: { label: string; href: string };
   secondaryLink?: { label: string; href: string };
@@ -447,6 +449,7 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
   {
     name: "Ing. Francisco Bondino",
     role: "Dirección Técnica SEO/GEO, Software & IA · Líder Formación IT & IA",
+    shortRole: "Dirección Técnica SEO/GEO, Software & Formación IT/IA",
     initials: "FB",
     avatarSrc: "/images/team/francisco-bondino.jpg",
     photoSrc: "/images/team/francisco-bondino.jpg",
@@ -459,6 +462,11 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
     actionCaption: "Arquitectura de sistemas, SEO/GEO e IA aplicada",
     executiveBio:
       "Ingeniero en Sistemas Informáticos (UAI, Rosario), idiomas ES/EN C2/JP N3; Líder en Sistemas y Automatización en Clave Consultora. Durante su etapa en IGA Red Internacional optimizó el agente comercial Sofía (WhatsApp + Instagram), logrando pasar de 9 a un promedio de ~33 matrículas cerradas en Rosario con flujo completo de cupo, cobro, matriculación y firma digital en múltiples filiales; como socio de IDO Tech optimizó Dos Soles (+332% facturación web mensual y compras vía IA) y desarrolló ImpoAcuatiq (SEO/GEO 100/100).",
+    homeHighlights: [
+      "Ingeniero en Sistemas (UAI) · ES / EN C2 / JP N3 · Líder en Clave Consultora.",
+      "Durante su etapa en IGA optimizó el bot Sofía (WhatsApp + Instagram): de 9 a ~33 matrículas/mes en Rosario.",
+      "Autor técnico de Dos Soles (+332% facturación web) e ImpoAcuatiq (SEO/GEO 100/100).",
+    ],
     bullets: [
       "Ingeniero en Sistemas Informáticos (UAI, Rosario). Idiomas: ES nativo · EN C2 · JP JLPT N3. Durante su etapa en IGA Red Internacional optimizó el agente comercial Sofía (WhatsApp + Instagram), elevando sus cierres de 9 a un promedio de ~33 matrículas en Rosario con cobro, alta y firma digital en múltiples filiales.",
       "Líder en Sistemas y Automatización en Clave Consultora; autor de los casos verificados Dos Soles (+332% facturación web mensual, 8 landings SEO/GEO y compras vía IA) e ImpoAcuatiq (web desde cero, calculadora por m² y SEO/GEO 100/100).",
@@ -472,6 +480,7 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
   {
     name: "Lic. Jorgelina Vernuccio",
     role: "Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de propuesta de valor · Transformación de grupos en equipos productivos mediante team building y dinámicas psicosociales",
+    shortRole: "Dirección Lingüística, Comunicación, Equipos & Inglés ESP",
     initials: "JV",
     avatarSrc: "/images/team/jorgelina-avatar.jpg",
     photoSrc: "/images/team/jorgelina-vernuccio.jpg",
@@ -485,6 +494,11 @@ export const TEAM_FOUNDERS: TeamFounder[] = [
       "Comunicación estratégica, presentaciones ejecutivas y dinámicas de equipos",
     executiveBio:
       "16 años de trayectoria académica y corporativa. Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado en Educación (UCA), Liderazgo (UTN), Técnicas Cognitivas (Favaloro), Terapia Centrada en la Compasión (IPPC) y Marketing de Salud (UADE). Responsable de Comunicación y Gestión en Zellart (+20% de conversión comercial medible en CRM). Trabajó 10 años como profesora titular de Inglés de Negocios para gerentes en Fundación Libertad, es asesora pedagógica en la Tecnicatura Superior en Psicología Social dictada en Fundación Tendrel y Prof. Titular en Inst. Sup. N° 4073 y de Sociolingüística; +20 programas organizacionales (83% reducción de conflictos).",
+    homeHighlights: [
+      "Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, UTN, Favaloro y UADE (16 años de trayectoria).",
+      "Comunicación y CRM en Zellart (+20% conversión comercial medible).",
+      "10 años en Inglés de Negocios (Fund. Libertad) y +20 programas de equipos (83% menos conflictos).",
+    ],
     bullets: [
       "16 años de trayectoria. Lic. en Lengua Inglesa (UNL), Operadora Psicosocial, Posgrado en Educación (UCA), Liderazgo y Negociación (UTN), Técnicas Cognitivas (Univ. Favaloro), Terapia Centrada en la Compasión (IPPC) y Marketing Aplicado a la Salud (UADE).",
       "Responsable de Comunicación y Gestión en Zellart (+20% de conversión comercial medible en CRM). Trabajó 10 años como profesora titular de Inglés de Negocios para gerentes en Fundación Libertad, es asesora pedagógica en la Tecnicatura Superior en Psicología Social dictada en Fundación Tendrel y Prof. Titular de Sociolingüística e Inglés Técnico (Inst. Sup. N° 4073).",
@@ -511,36 +525,36 @@ export const FAQ_ITEMS: FaqItem[] = [
     question:
       "¿Necesito migrar mi sitio web actual para mejorar el posicionamiento SEO en Google y en IA (GEO)?",
     answer:
-      "No siempre. En IDO Tech evaluamos primero en el diagnóstico si tu plataforma actual permite acceder y ordenar el código, las etiquetas y los datos estructurados; cuando es viable optimizamos directo ahí, y solo sugerimos migrar o desarrollar a medida si usás una plataforma cerrada que impide posicionar.",
+      "No siempre. Primero auditamos si tu plataforma permite editar código, etiquetas y datos estructurados; si es viable optimizamos directo ahí, y solo sugerimos migrar si la herramienta es cerrada.",
   },
   {
     question:
       "¿Qué diferencia hay entre el SEO tradicional y el posicionamiento GEO en motores de IA?",
     answer:
-      "El SEO tradicional ordena la indexación y relevancia para aparecer cuando tus clientes buscan en Google; el GEO estructura entidades claras, Schema JSON-LD y respaldo E-E-A-T para que ChatGPT, Gemini y Perplexity comprendan y recomienden tu empresa con precisión.",
+      "El SEO ordena indexación y relevancia para aparecer en Google; el GEO estructura entidades claras, Schema JSON-LD y respaldo E-E-A-T para que ChatGPT, Gemini y Perplexity recomienden tu empresa.",
   },
   {
     question:
       "¿Cómo evitan que un asistente automático en WhatsApp suene frío o cometa errores comerciales?",
     answer:
-      "Cada flujo combina integración técnica robusta (WhatsApp Cloud API, OpenAI, Whisper para audios, CRM y Google Calendar) con calibración sociolingüística y psicopedagógica de respuestas, manejo de objeciones y derivación humana dirigida por Lic. Jorgelina Vernuccio.",
+      "Combinamos WhatsApp Cloud API, OpenAI, Whisper (audios), CRM y Google Calendar con calibración sociolingüística y derivación humana dirigida por Lic. Jorgelina Vernuccio.",
   },
   {
     question:
       "¿Cómo funcionan las capacitaciones de IDO Tech · Formación IT & IA para perfiles no técnicos?",
     answer:
-      "Ofrecemos programas prácticos in-company para equipos de producto, PMs y mandos medios, además de mentorías 1-a-1. Trabajamos sobre casos reales de negocio, criterios claros de costos, evaluación y despliegue de tecnología e IA en vivo.",
+      "Ofrecemos programas prácticos in-company para equipos de producto, PMs y mandos medios, además de mentorías 1-a-1 sobre casos reales, costos y despliegue de IA en vivo.",
   },
   {
     question: "¿Prometen primeros puestos en Google en un plazo fijo?",
     answer:
-      "No. Ninguna consultora seria puede garantizar posiciones fijas porque los algoritmos de búsqueda e IA cambian constantemente. Trabajamos sobre evidencia verificable del ecosistema del cliente, trazabilidad de conversiones reales y mejoras técnicas y semánticas medibles.",
+      "No. Ninguna consultora seria puede garantizar posiciones fijas porque los algoritmos cambian. Trabajamos sobre evidencia verificable, trazabilidad comercial y mejoras técnicas medibles.",
   },
   {
     question:
       "¿El servicio de inglés corporativo consiste en clases particulares de inglés general?",
     answer:
-      "No. No dictamos clases particulares de inglés general. Ofrecemos Inglés con Fines Específicos (ESP) diseñado para entrenar a gerentes, supervisores y mandos medios en realizar presentaciones ejecutivas para comunicar la propuesta de valor de su negocio y abordar necesidades comunicacionales a definir, articulable con dinámicas psicosociales y team building para transformar grupos en equipos productivos.",
+      "No. Es Inglés con Fines Específicos (ESP) para entrenar a gerentes y mandos medios en presentaciones de propuesta de valor, articulable con team building y dinámicas psicosociales.",
   },
 ];
 
@@ -843,7 +857,7 @@ export const TESTIMONIAL_MILICIC = {
   pullQuote:
     "Jorgelina fusiona ambas carreras —Licenciatura en Inglés y Tecnicatura en Psicología Social— lo que nos permitió desarrollar un chatbot productivo y profesional.",
   context:
-    "Trabajo integral en Zellart (Dra. Sonia Milicic) en tres frentes: comunicación de capacitaciones para profesionales médicos, traducción de lenguaje técnico-científico a mensajes claros para pacientes y calibración del CRM y chatbot (+20% de conversión comercial) — base metodológica que aplicamos hoy en proyectos B2B de IDO Tech.",
+    "Calibración del canal comercial y chatbot en Zellart (+20% de conversión en CRM) dirigida por Lic. Jorgelina Vernuccio — base metodológica que aplicamos en IDO Tech.",
   transcript:
     "Hola, soy la doctora Sonia Milicic, desarrolladora de bioaminoácidos, y quiero destacar la labor de la licenciada Jorgelina Vernuccio en la comunicación efectiva con los pacientes, profesionales y también proveedores. Jorgelina fusiona ambas carreras: Licenciatura en Inglés y Tecnicatura en Psicología Social, lo que nos permitió desarrollar un chatbot productivo y profesional. Muchas gracias.",
   highlights: [

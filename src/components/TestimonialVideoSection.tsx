@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   ChevronDown,
   FileText,
-  Globe2,
   Play,
   RotateCcw,
   Volume2,
@@ -246,21 +245,6 @@ export function TestimonialVideoSection({
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 )}
-
-                <a
-                  href={TESTIMONIAL_MILICIC.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-4 py-2.5 font-mono text-xs font-semibold transition-colors sm:w-auto ${
-                    isDark
-                      ? "border-white/20 bg-white/6 text-white hover:border-white/40 hover:bg-white/10"
-                      : "border-ido-ink/20 bg-white text-ido-ink hover:border-ido-steel hover:text-ido-steel"
-                  }`}
-                >
-                  <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{TESTIMONIAL_MILICIC.websiteDomain}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
               </div>
 
               {/* Live Zellart Official Website Evidence Card */}
@@ -306,7 +290,7 @@ export function TestimonialVideoSection({
                       isDark ? "text-ido-bruma/85" : "text-ido-slate"
                     }`}
                   >
-                    Ecosistema oficial de comunicación médica, capacitaciones y canal comercial calibrado por Lic. Jorgelina Vernuccio.
+                    Comunicación médica, capacitaciones y canal comercial calibrado por Lic. Jorgelina Vernuccio.
                   </p>
                   <div
                     className={`inline-flex items-center gap-1 pt-0.5 font-mono text-[11px] font-semibold ${

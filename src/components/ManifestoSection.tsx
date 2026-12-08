@@ -20,7 +20,7 @@ export function ManifestoSection() {
   return (
     <section
       aria-labelledby="manifiesto-heading"
-      className="border-b border-ido-ink/12 bg-ido-cream py-14 sm:py-18 lg:py-20"
+      className="border-b border-ido-ink/12 bg-ido-cream py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
@@ -39,13 +39,11 @@ export function ManifestoSection() {
               convierte, y el marketing sin código no posiciona.
             </p>
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ido-slate sm:text-lg">
+            <p className="mt-3.5 max-w-2xl text-base leading-relaxed text-ido-slate sm:text-lg">
               En{" "}
-              <strong className="font-semibold text-ido-ink">
-                IDO Tech (Ingeniería de Oportunidades)
-              </strong>{" "}
+              <strong className="font-semibold text-ido-ink">IDO Tech</strong>{" "}
               unimos ingeniería de software, SEO/GEO e IA con comunicación
-              estratégica en el mismo equipo.
+              estratégica en un mismo equipo.
             </p>
 
             <div className="mt-8 grid gap-6 border-t border-ido-ink/12 pt-6 sm:grid-cols-3">

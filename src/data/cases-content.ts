@@ -96,7 +96,7 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
       "Rosario, Santa Fe · Distribuidora Mayorista & Minorista Capilar/Barbería",
     lead: "Ing. Francisco Bondino · Dirección Técnica Web, SEO/GEO & Integraciones",
     summary:
-      "Rediseño técnico de tienda e-commerce B2C/B2B integrada en tiempo real con ERP Gestión Center, creación de 8 landings SEO/GEO especializadas, feeds de productos para Google/OpenAI y limpieza anti-botnet.",
+      "Rediseño de e-commerce B2C/B2B conectado en tiempo real con ERP Gestión Center, 8 landings SEO/GEO y feeds para Google e IA.",
     metrics: [
       {
         value: "+332%",
@@ -194,10 +194,10 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
       },
     ],
     workBullets: [
-      "Tienda B2C/B2B con buscador inteligente tolerante a apóstrofes y errores de tipeo, armador de rutinas capilares (?problema=), recuperación automática de carritos abandonados y portal mayorista con tarifa profesional protegida sin filtrarse en Schema público.",
-      "Sincronización bidireccional con ERP Gestión Center (actualización incremental de stock cada 10 minutos, listas de precios, alta B2B con CUIT y notas de pedido).",
-      "Stack SEO/GEO en vivo: /llms.txt, /llms-full.txt, feed OpenAI Shopping (/openai-products.jsonl con 906 ítems), /google-merchant-feed.xml, IndexNow automático, Schema @graph sin duplicados y redirecciones 301 contra canibalización.",
-      "Habilitación explícita de 12 crawlers de IA (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended) y escudo anti-botnet a nivel servidor para sostener medición real en GA4.",
+      "Storefront B2C/B2B con buscador tolerante a typos, armador de rutinas (?problema=), recuperación de carritos y tarifa mayorista protegida.",
+      "Sincronización bidireccional con ERP Gestión Center (stock cada 10 min, listas de precios, alta B2B con CUIT y notas de pedido).",
+      "Stack SEO/GEO: /llms.txt, feed OpenAI Shopping (906 ítems), Google Merchant, IndexNow, Schema @graph y 301 sin canibalización.",
+      "Habilitación de 12 crawlers de IA (GPTBot, PerplexityBot, ClaudeBot) y escudo anti-botnet para medición real en GA4.",
     ],
     landings: [
       {
@@ -339,7 +339,7 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
       "Rosario, Santa Fe · Importador Oficial Exclusivo Ingeprex® (Argentina)",
     lead: "Ing. Francisco Bondino · Desarrollo Web, Arquitectura SEO/GEO & Herramientas",
     summary:
-      "Desarrollo integral de la plataforma comercial en Argentina para revestimientos cementicios de cuarzo, con calculadora interactiva de insumos por m², muestrario visual de tonos y arquitectura SEO/GEO auditada al 100%.",
+      "Plataforma comercial desde cero para revestimientos cementicios de cuarzo, con calculadora por m², muestrario visual y SEO/GEO 100/100.",
     metrics: [
       {
         value: "100 / 100",
@@ -392,10 +392,10 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
       },
     ],
     workBullets: [
-      "Diseño y programación web comercial desde cero con selector visual de tonos de cuarzo, calculadora interactiva de superficie e insumos por m² (Súper Brite® y Súper Kote®) y derivación directa a WhatsApp y red de aplicadores certificados.",
-      "Grafo Schema.org JSON-LD completo: LocalBusiness, HomeAndConstructionBusiness y WholesaleStore con geocoordenadas en Rosario, ItemList de 15 líneas Ingeprex®, FAQPage técnico de 6 preguntas y HowTo constructivo en 3 fases sin picar.",
-      "Publicación de /llms.txt y /llms-full.txt con fichas de producto, rendimientos técnicos por bolsa y cobertura federal, más robots.txt habilitado para Googlebot, Bingbot, GPTBot, Claude-Web y PerplexityBot.",
-      "Auditoría técnica automatizada al 100/100 (16/16 metadata/OG/GEO/sitemap, 5/5 JSON-LD, 6/6 jerarquía semántica y alt 100%, 5/5 señales E-E-A-T) y cabeceras CSP de seguridad.",
+      "Web comercial desde cero con muestrario de cuarzo, calculadora por m² (Súper Brite® y Súper Kote®) y derivación directa a WhatsApp.",
+      "Schema JSON-LD completo: LocalBusiness en Rosario, ItemList de 15 líneas Ingeprex®, FAQPage (6) y HowTo constructivo sin picar.",
+      "Publicación de /llms.txt y /llms-full.txt con rendimientos por bolsa, más robots.txt abierto a Googlebot, GPTBot y PerplexityBot.",
+      "Auditoría técnica automatizada 100/100 (32/32 validaciones en metadata, JSON-LD, semántica y E-E-A-T) + cabeceras CSP.",
     ],
     queries: [
       {
@@ -447,7 +447,7 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
       "Rosario y Múltiples Filiales LATAM · Red Internacional de Gastronomía",
     lead: "Ing. Francisco Bondino · Optimización del agente durante su etapa en IGA",
     summary:
-      "Durante su etapa en IGA Red Internacional, Ing. Francisco Bondino lideró la optimización integral de Sofía, el agente comercial conectado en simultáneo a WhatsApp e Instagram, logrando que pase de cerrar 9 matrículas a un promedio de ~33 en la sede de Rosario con el flujo completo de punta a punta —averiguación de cupo, cobro, matriculación del alumno y envío del contrato para firma digital— operativo en múltiples filiales.",
+      "Durante su etapa en IGA Red Internacional, Ing. Francisco Bondino optimizó a Sofía (WhatsApp + Instagram), pasando de 9 a ~33 matrículas/mes en Rosario con flujo completo punta a punta en múltiples filiales.",
     metrics: [
       {
         value: "9 -> ~33",
@@ -503,10 +503,10 @@ export const ENGINEERING_CASES: EngineeringCase[] = [
       },
     ],
     workBullets: [
-      "Optimización del agente comercial Sofía —conectado en simultáneo a WhatsApp e Instagram— para mejorar la conversión y llevarlo de 9 a un promedio de ~33 matrículas cerradas en la sede de Rosario.",
-      "Integración en vivo con la base y reglas de cada filial para verificar cupos disponibles, comisiones y horarios antes de iniciar la inscripción.",
-      "Cierre transaccional completo dentro de la conversación: cobro en línea de la matrícula, validación del pago y alta automática del alumno en el sistema de gestión.",
-      "Generación y envío automático del contrato académico listo para firma digital, eliminando pasos manuales entre captación e inscripción en múltiples filiales.",
+      "Optimización de Sofía (WhatsApp + Instagram) para elevar cierres de 9 a ~33 matrículas promedio en la sede Rosario.",
+      "Consulta en vivo de vacantes, comisiones y horarios por filial antes de iniciar la inscripción.",
+      "Cierre dentro del chat: cobro en línea, validación automática del pago y matriculación del alumno.",
+      "Envío automático del contrato académico para firma digital en múltiples filiales sin pasos manuales.",
     ],
     flowStages: [
       {

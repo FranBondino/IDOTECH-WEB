@@ -38,11 +38,9 @@ export function AboutTeamSection({
                   Trato directo con los socios fundadores
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-ido-slate sm:text-lg">
-                  <strong>IDO Tech (Ingeniería de Oportunidades)</strong> nace
-                  en Rosario, Santa Fe, Argentina uniendo ingeniería de software
-                  y lingüística aplicada en el mismo equipo, con trato directo
-                  con los socios fundadores (sin ejecutivos de cuenta
-                  intermedios) y decisiones basadas en evidencia verificable.
+                  Unimos ingeniería de software y lingüística aplicada en
+                  Rosario, con trato directo con los socios fundadores y
+                  decisiones basadas en evidencia.
                 </p>
               </div>
               {showDirectoryLink && (
@@ -125,12 +123,26 @@ export function AboutTeamSection({
                   </h3>
 
                   <div className="mt-1.5 text-sm font-medium text-ido-steel">
-                    {founder.role}
+                    {showDirectoryLink ? founder.shortRole : founder.role}
                   </div>
 
-                  <p className="mt-5 border-t border-ido-ink/10 pt-5 text-sm leading-[1.7] text-ido-slate">
-                    {founder.executiveBio}
-                  </p>
+                  {showDirectoryLink ? (
+                    <ul className="mt-5 space-y-2 border-t border-ido-ink/10 pt-5 text-sm leading-relaxed text-ido-slate">
+                      {founder.homeHighlights.map((highlight) => (
+                        <li key={highlight} className="flex items-start gap-2.5">
+                          <span
+                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-ido-terracota"
+                            aria-hidden="true"
+                          />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-5 border-t border-ido-ink/10 pt-5 text-sm leading-[1.7] text-ido-slate">
+                      {founder.executiveBio}
+                    </p>
+                  )}
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-6 text-xs font-semibold">

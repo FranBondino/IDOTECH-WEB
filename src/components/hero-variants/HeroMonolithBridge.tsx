@@ -1,137 +1,115 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { animate, createScope, stagger } from "animejs";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  Cpu,
+  Globe2,
+  MessageSquareText,
+  Play,
+  Search,
+  Users,
+} from "lucide-react";
 import { BrandIsotype } from "../BrandLogo";
 
-interface SystemRow {
-  label: string;
+interface HeroServiceLine {
+  step: string;
+  title: string;
   detail: string;
+  href: string;
+  badge?: string;
+  badgeTone?: "warm" | "cool";
+  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
 }
 
-interface BridgeScenario {
-  id: string;
-  tab: string;
-  systemsEyebrow: string;
-  systemsTitle: string;
-  systemsRows: SystemRow[];
-  languageEyebrow: string;
-  languageBody: string;
-  outcomeTitle: string;
-  impactLine: string;
-}
+const HERO_SERVICE_LINES: HeroServiceLine[] = [
+  {
+    step: "01",
+    title: "SEO en Google & IA (GEO)",
+    detail: "Auditoría en <1 semana y visibilidad orgánica sin migraciones innecesarias.",
+    href: "/servicios/seo-geo",
+    badge: "< 1 SEM",
+    badgeTone: "warm",
+    icon: Search,
+  },
+  {
+    step: "02",
+    title: "WhatsApp con IA 24/7",
+    detail: "Entiende audios con Whisper, califica consultas y agenda en tu CRM.",
+    href: "/servicios/automatizacion-whatsapp-ia",
+    badge: "24/7",
+    badgeTone: "cool",
+    icon: MessageSquareText,
+  },
+  {
+    step: "03",
+    title: "Web SEO & Software a medida",
+    detail: "Sitios rápidos desde cero e integraciones entre web, CRM, ERP y turneros.",
+    href: "/servicios/desarrollo-software",
+    icon: Code2,
+  },
+  {
+    step: "04",
+    title: "Formación IT & IA",
+    detail: "Talleres in-company y mentorías 1-a-1 para equipos y PMs no técnicos.",
+    href: "/formacion-it-ia",
+    icon: Cpu,
+  },
+  {
+    step: "05",
+    title: "Comunicación & Equipos Productivos",
+    detail: "Liderazgo colaborativo, team building, focus group y dinámicas psicosociales.",
+    href: "/servicios/ingles-esp-equipos#equipos",
+    icon: Users,
+  },
+  {
+    step: "06",
+    title: "Inglés con Fines Específicos (ESP)",
+    detail: "Presentaciones ejecutivas de propuesta de valor para gerentes y mandos.",
+    href: "/servicios/ingles-esp-equipos",
+    icon: Globe2,
+  },
+];
 
-const BRIDGE_SCENARIOS: BridgeScenario[] = [
+const HERO_PROOF_STATS = [
   {
-    id: "seo",
-    tab: "SEO + GEO",
-    systemsEyebrow: "[ POSICIONAMIENTO EN GOOGLE E IA",
-    systemsTitle: "Visibilidad orgánica y auditoría técnica real",
-    systemsRows: [
-      {
-        label: "Tu web actual",
-        detail: "Optimizamos tu sitio si admite edición técnica; si es cerrada, evaluamos migrar",
-      },
-      {
-        label: "Google y buscadores IA",
-        detail: "Ordenamos código, datos estructurados y contenidos para búsquedas reales",
-      },
-      {
-        label: "Medición comercial",
-        detail: "GA4, GTM, Google Ads y LinkedIn trazando consultas reales",
-      },
-    ],
-    languageEyebrow: "MENSAJE CLARO QUE CONVIERTE",
-    languageBody:
-      "Alineamos la propuesta de tu empresa con las búsquedas reales de tus clientes para que Google, ChatGPT, Gemini y Perplexity entiendan exactamente qué hacés y por qué elegirte.",
-    outcomeTitle: "Criterio técnico honesto · Diagnóstico en menos de una semana",
-    impactLine:
-      "Más visibilidad orgánica, confiabilidad y consultas calificadas para tu negocio.",
+    value: "+332%",
+    label: "Facturación web",
+    source: "Dos Soles · GA4",
   },
   {
-    id: "whatsapp",
-    tab: "WhatsApp IA",
-    systemsEyebrow: "[ AUTOMATIZACIÓN WHATSAPP CON IA",
-    systemsTitle: "Atención que entiende audios y agenda sola",
-    systemsRows: [
-      {
-        label: "Notas de voz",
-        detail: "Transcripción automática de audios en español argentino con Whisper",
-      },
-      {
-        label: "Atención 24/7",
-        detail: "Respuesta en segundos las 24 hs sin perder consultas fuera de horario",
-      },
-      {
-        label: "CRM y Calendar",
-        detail: "Calificación automática de leads y reunión confirmada en agenda",
-      },
-    ],
-    languageEyebrow: "ATENCIÓN CERCANA SIN SONAR ROBÓTICO",
-    languageBody:
-      "Cada respuesta está calibrada por Lic. Jorgelina Vernuccio: tono humano, manejo de objeciones reales y derivación oportuna al equipo comercial.",
-    outcomeTitle: "Atención continua 24/7 · Caso Zellart (+20% en CRM)",
-    impactLine:
-      "Más ventas y menos carga operativa sin perder leads fuera de horario.",
+    value: "9 → ~33",
+    label: "Matrículas / mes",
+    source: "Bot Sofía · IGA",
   },
   {
-    id: "formacion",
-    tab: "Equipos & IA",
-    systemsEyebrow: "[ SOFTWARE A MEDIDA Y FORMACIÓN IT & IA",
-    systemsTitle: "Desarrollo web SEO, software y capacitación",
-    systemsRows: [
-      {
-        label: "Web SEO y software",
-        detail: "Sitios rápidos desde cero e integraciones entre web, CRM, ERP y turneros",
-      },
-      {
-        label: "Formación IT & IA",
-        detail: "Talleres in-company y mentorías 1-a-1 para equipos no técnicos y PMs",
-      },
-      {
-        label: "Foco en negocio",
-        detail: "Decisiones claras de tecnología, costos y prioridades sin jerga innecesaria",
-      },
-    ],
-    languageEyebrow: "INGLÉS CORPORATIVO Y EQUIPOS PRODUCTIVOS",
-    languageBody:
-      "No son clases particulares de inglés general: entrenamos a gerentes, supervisores y mandos medios en presentaciones de propuesta de valor y dinámicas psicosociales de equipos.",
-    outcomeTitle: "Modalidad in-company y mentorías 1-a-1",
-    impactLine:
-      "Equipos alineados, mejor comunicación ejecutiva y mayor rentabilidad.",
+    value: "+20%",
+    label: "Conversión CRM",
+    source: "Zellart · Calibrado",
   },
 ];
 
 export function HeroMonolithBridge() {
-  const [activeId, setActiveId] = useState<string>(BRIDGE_SCENARIOS[0].id);
-  const bridgeRef = useRef<HTMLDivElement>(null);
-  const hasSwitchedRef = useRef(false);
+  const panelRef = useRef<HTMLDivElement>(null);
 
-  const active =
-    BRIDGE_SCENARIOS.find((s) => s.id === activeId) ?? BRIDGE_SCENARIOS[0];
-
-  // Calm, crisp transition when switching scenarios (initial SSR render stays immediately visible)
   useEffect(() => {
-    if (!hasSwitchedRef.current) {
-      hasSwitchedRef.current = true;
-      return;
-    }
-
-    const bridge = bridgeRef.current;
-    if (!bridge) return;
+    const panel = panelRef.current;
+    if (!panel) return;
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (reducedMotion) return;
 
-    const scope = createScope({ root: bridge }).add(() => {
-      animate(".bridge-panel-item", {
-        opacity: [0, 1],
-        translateY: [6, 0],
-        duration: 320,
+    const scope = createScope({ root: panel }).add(() => {
+      animate(".hero-service-row", {
+        opacity: [0.85, 1],
+        translateY: [8, 0],
+        duration: 420,
         delay: stagger(45),
         ease: "outCubic",
       });
@@ -140,42 +118,51 @@ export function HeroMonolithBridge() {
     return () => {
       scope.revert();
     };
-  }, [activeId]);
+  }, []);
 
   return (
     <section
       id="inicio"
       className="relative overflow-hidden border-b border-white/10 bg-ido-ink text-[#E4E2DD]"
     >
-      {/* Subtle Atmospheric Radial Depth Lighting */}
+      {/* Atmospheric Radial Depth Lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(52% 46% at 50% 62%, rgba(224, 109, 83, 0.14) 0%, rgba(130, 39, 20, 0.06) 38%, rgba(13, 38, 48, 0) 76%), radial-gradient(40% 42% at 90% 8%, rgba(191, 212, 210, 0.08) 0%, rgba(13, 38, 48, 0) 72%)",
+            "radial-gradient(54% 58% at 76% 48%, rgba(224, 109, 83, 0.16) 0%, rgba(130, 39, 20, 0.06) 40%, rgba(13, 38, 48, 0) 76%), radial-gradient(42% 44% at 92% 8%, rgba(191, 212, 210, 0.08) 0%, rgba(13, 38, 48, 0) 72%)",
         }}
       />
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-7 px-4 pt-6 pb-14 sm:gap-9 sm:px-6 sm:pt-8 sm:pb-18 lg:gap-10 lg:px-8 lg:pt-8 lg:pb-20">
-        {/* Top Metadata Hairline */}
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[10px] leading-relaxed tracking-[0.14em] uppercase sm:text-[11px]">
-            <span className="text-ido-bruma/85">
-              IDO Tech — Ingeniería de Oportunidades · Rosario, Santa Fe ·
-              Argentina y LATAM
-            </span>
-            <span className="hidden text-ido-terracota-claro/90 sm:inline">
-              SEO · GEO · WHATSAPP IA
-            </span>
-          </div>
-          <div className="h-px w-full bg-white/12" aria-hidden="true" />
-        </div>
+      {/* Subtle Micro-Architectural Grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.045]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(247, 245, 240, 0.9) 1px, transparent 1px), linear-gradient(to bottom, rgba(247, 245, 240, 0.9) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+          maskImage:
+            "radial-gradient(ellipse 80% 72% at 62% 45%, #000 30%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 80% 72% at 62% 45%, #000 30%, transparent 100%)",
+        }}
+      />
 
-        {/* Monumental Display Headline + Executive Thesis (Balanced Top-Aligned Split) */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+      {/* Monumental Watermark V2 Pro Isotype */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 bottom-[-48px] hidden opacity-[0.035] lg:block"
+      >
+        <BrandIsotype variant="dark" size={360} />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Monumental Display Headline + CTAs + Verified Proof */}
           <div className="flex flex-col items-start gap-6 lg:col-span-6">
-            <h1 className="text-[2.15rem] leading-[1.06] font-semibold tracking-[-0.036em] text-[#F7F5F0] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.04] xl:text-[3.85rem]">
+            <h1 className="text-[2.35rem] leading-[1.04] font-bold tracking-[-0.038em] text-[#F7F5F0] sm:text-5xl lg:text-[3.55rem] xl:text-[4rem]">
               Sistemas que posicionan.
               <br />
               <span className="text-ido-terracota-claro">
@@ -183,193 +170,160 @@ export function HeroMonolithBridge() {
               </span>
             </h1>
 
-            <div className="flex w-full flex-col items-stretch gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+            <p className="max-w-xl text-base leading-relaxed text-ido-bruma/95 sm:text-[1.08rem]">
+              Consultora B2B en Rosario para Argentina y LATAM: unimos
+              ingeniería en Google, IA y WhatsApp con comunicación estratégica
+              aplicada.
+            </p>
+
+            <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
                 href="/contacto?servicio=diagnostico"
                 data-service="diagnostico"
-                className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#E4E2DD] px-6 py-3.5 text-sm font-semibold text-ido-ink transition-colors hover:bg-white sm:w-auto"
+                className="group inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#F7F5F0] px-6 py-3.5 text-sm font-semibold text-ido-ink shadow-[0_12px_32px_rgba(0,0,0,0.28)] transition-colors hover:bg-white sm:w-auto"
               >
                 <span>Diagnóstico en menos de una semana</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
-              <a
-                href="#servicios"
-                className="inline-flex justify-center py-1 text-sm font-medium text-ido-bruma underline decoration-white/25 underline-offset-4 transition-colors hover:text-white"
+
+              <Link
+                href="/demo-whatsapp"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/18 bg-white/[0.05] px-5 py-3.5 text-sm font-medium text-[#F7F5F0] transition-colors hover:border-ido-terracota/55 hover:bg-white/[0.09] sm:w-auto"
               >
-                Explorar servicios
-              </a>
+                <Play
+                  className="h-3.5 w-3.5 fill-current text-ido-terracota-claro"
+                  aria-hidden="true"
+                />
+                <span>Probar demo WhatsApp</span>
+              </Link>
             </div>
 
-            <div className="flex items-center gap-3 pt-1">
+            {/* Direct Partner Trust Stamp */}
+            <div className="flex items-center gap-3 pt-0.5">
               <div className="flex shrink-0 -space-x-2">
                 <img
                   src="/images/team/francisco-bondino.jpg"
                   alt="Ing. Francisco Bondino"
-                  width={32}
-                  height={32}
-                  className="h-8 w-8 rounded-full border-2 border-ido-ink object-cover object-top"
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 rounded-full border-2 border-ido-ink object-cover object-top ring-1 ring-white/15"
                 />
                 <img
                   src="/images/team/jorgelina-avatar.jpg"
                   alt="Lic. Jorgelina Vernuccio"
-                  width={32}
-                  height={32}
-                  className="h-8 w-8 rounded-full border-2 border-ido-ink object-cover object-top"
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 rounded-full border-2 border-ido-ink object-cover object-top ring-1 ring-white/15"
                 />
               </div>
-              <span className="font-mono text-[11px] leading-snug text-ido-bruma/85">
-                Trato directo con socios (sin intermediarios) · Ing. Bondino
-                &amp; Lic. Vernuccio
+              <span className="font-mono text-[11.5px] leading-snug text-ido-bruma/90">
+                Trato directo con socios fundadores · Ing. Bondino &amp; Lic.
+                Vernuccio
               </span>
             </div>
-          </div>
 
-          <div className="lg:col-span-6">
-            <div className="rounded-xl border border-white/10 bg-[#0B1215]/55 p-5 sm:p-6">
-              <div className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-ido-terracota-claro/90 uppercase">
-                QUÉ RESOLVEMOS · SOLUCIONES B2B
-              </div>
-              <ul className="mt-3.5 space-y-2.5 text-[14px] leading-snug text-ido-bruma/95 sm:text-[15px]">
-                {[
-                  "Posicionamiento SEO en Google y en ChatGPT/IA (GEO), automatización de WhatsApp con IA con desarrollo de comunicación efectiva que generan visibilidad, confiabilidad, clientes, ventas y rentabilidad.",
-                  "Desarrollo web y software a medida.",
-                  "Mentorías y capacitación en IT/IA.",
-                  "Mentorías y capacitaciones en Comunicación con Impacto y Liderazgo Colaborativo.",
-                  "Team Building para transformar grupos en equipos, Focus Group y dinámicas grupales.",
-                  "Inglés con Fines Específicos (ESP).",
-                ].map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2.5">
-                    <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-ido-terracota"
-                      aria-hidden="true"
-                    />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Wide 12-Column Matte Obsidian Value Bridge */}
-        <div
-          ref={bridgeRef}
-          className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#0B1215]/94 shadow-[0_24px_64px_rgba(0,0,0,0.42)] backdrop-blur-xl"
-        >
-          {/* Bridge Header Strip: all 3 tabs visible with zero clipping on 360px+ */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/8 bg-[#0D2630]/55 px-3 py-2 sm:px-8 lg:px-10">
-            <div
-              role="tablist"
-              aria-label="Cómo integramos sistemas y lenguaje"
-              className="grid w-full grid-cols-3 gap-1 sm:inline-flex sm:w-auto sm:gap-7"
+            {/* Verified Proof Micro-Bar */}
+            <a
+              href="#casos-ingenieria"
+              aria-label="Ver casos reales verificados"
+              className="mt-1 grid w-full max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-5 transition-colors hover:border-white/20"
             >
-              {BRIDGE_SCENARIOS.map((sc) => {
-                const selected = sc.id === active.id;
-                return (
-                  <button
-                    key={sc.id}
-                    id={`monolith-tab-${sc.id}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    aria-controls={`monolith-panel-${sc.id}`}
-                    onClick={() => setActiveId(sc.id)}
-                    className={`relative min-h-[42px] px-1 py-2.5 text-center font-mono text-[10.5px] tracking-[0.06em] uppercase transition-colors sm:px-0 sm:text-[11px] sm:tracking-[0.1em] sm:whitespace-nowrap ${
-                      selected
-                        ? "font-semibold text-[#F7F5F0]"
-                        : "text-ido-bruma/70 hover:text-[#F7F5F0]"
-                    }`}
-                  >
-                    {sc.tab}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute right-1 bottom-0 left-1 h-[2px] bg-ido-terracota transition-opacity sm:right-0 sm:left-0 ${
-                        selected ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-
-            <span className="hidden font-mono text-[10.5px] tracking-[0.14em] text-ido-bruma/70 uppercase md:inline-block">
-              SISTEMAS [ + LENGUAJE
-            </span>
+              {HERO_PROOF_STATS.map((stat) => (
+                <div key={stat.label} className="min-w-0">
+                  <div className="font-mono text-lg font-bold tracking-tight text-[#F7F5F0] sm:text-2xl">
+                    {stat.value}
+                  </div>
+                  <div className="mt-0.5 text-[11.5px] font-medium text-ido-terracota-claro sm:text-xs">
+                    {stat.label}
+                  </div>
+                  <div className="font-mono text-[10.5px] text-ido-bruma/70">
+                    {stat.source}
+                  </div>
+                </div>
+              ))}
+            </a>
           </div>
 
-          {/* 3-Chamber Horizontal (desktop) / Vertical (mobile/tablet) Bridge */}
-          <div
-            id={`monolith-panel-${active.id}`}
-            role="tabpanel"
-            aria-labelledby={`monolith-tab-${active.id}`}
-            className="grid grid-cols-1 items-center gap-5 p-4 sm:gap-6 sm:p-8 lg:min-h-[296px] lg:grid-cols-12 lg:gap-8 lg:p-10"
-          >
-            {/* Left Chamber: Clear Systems Value Card */}
-            <div className="flex min-w-0 flex-col gap-3 lg:col-span-5">
-              <div className="bridge-panel-item rounded-lg border border-white/10 bg-[#0D2630]/65 p-5 sm:p-6">
-                <span className="block font-mono text-[10.5px] leading-snug tracking-[0.12em] text-ido-bruma/85 uppercase">
-                  {active.systemsEyebrow}
-                </span>
-                <h2 className="mt-2 font-display text-lg font-semibold tracking-[-0.02em] text-[#F7F5F0] sm:text-xl">
-                  {active.systemsTitle}
-                </h2>
-                <dl className="mt-4 divide-y divide-white/8 border-t border-white/10">
-                  {active.systemsRows.map((row) => (
-                    <div
-                      key={row.label}
-                      className="grid gap-1 py-2.5 sm:grid-cols-12 sm:items-baseline sm:gap-3"
-                    >
-                      <dt className="font-mono text-[11px] font-medium text-ido-terracota-claro sm:col-span-5">
-                        {row.label}
-                      </dt>
-                      <dd className="text-[13px] leading-snug text-ido-bruma sm:col-span-7">
-                        {row.detail}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-
-            {/* Center Chamber: Calm Canonical V2 Pro Connector */}
-            <div className="relative flex items-center justify-center py-2 lg:col-span-2 lg:py-4">
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-1/2 hidden h-px -translate-y-1/2 bg-gradient-to-r from-ido-bruma/15 via-ido-terracota/55 to-ido-bruma/15 lg:block"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-ido-bruma/15 via-ido-terracota/55 to-ido-bruma/15 lg:hidden"
-              />
-
-              <div className="relative z-10 flex h-13 w-14 items-center justify-center rounded-lg border border-white/12 bg-[#0B1215]">
-                <BrandIsotype variant="dark" size={34} />
-              </div>
-            </div>
-
-            {/* Right Chamber: Calibrated Language & Concrete Business Outcome */}
-            <div className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:col-span-5">
-              <span className="bridge-panel-item font-mono text-[10.5px] leading-snug tracking-[0.12em] text-ido-terracota-claro/90 uppercase sm:text-[11px]">
-                {active.languageEyebrow}
-              </span>
-
-              <p className="bridge-panel-item text-[15px] leading-[1.6] font-normal text-[#F7F5F0] sm:text-[1.08rem]">
-                {active.languageBody}
-              </p>
-
-              <div className="bridge-panel-item flex items-start gap-3.5 border-t border-white/10 pt-4">
-                <div
-                  aria-hidden="true"
-                  className="mt-2 h-[2px] w-6 shrink-0 bg-ido-terracota"
-                />
-                <div className="flex min-w-0 flex-col gap-1">
-                  <span className="text-sm font-semibold tracking-[-0.01em] text-ido-terracota-claro">
-                    {active.outcomeTitle}
+          {/* Right Column: Architectural Interactive 6-Line Panel */}
+          <div ref={panelRef} className="lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#071820]/82 shadow-[0_28px_72px_rgba(0,0,0,0.44)] backdrop-blur-md">
+              {/* Panel Header */}
+              <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#0D2630]/60 px-5 py-3.5 sm:px-6">
+                <div className="flex items-center gap-2.5">
+                  <BrandIsotype variant="dark" size={22} />
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-claro uppercase">
+                    Qué resolvemos
                   </span>
-                  <p className="text-xs leading-relaxed text-ido-bruma/85 sm:text-[13px]">
-                    {active.impactLine}
-                  </p>
                 </div>
+                <span className="rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold tracking-wider text-ido-bruma/85 uppercase">
+                  6 líneas B2B
+                </span>
+              </div>
+
+              {/* 6 Interactive Service Rows */}
+              <ul className="divide-y divide-white/[0.08]">
+                {HERO_SERVICE_LINES.map((line) => {
+                  const Icon = line.icon;
+                  return (
+                    <li key={line.step} className="hero-service-row">
+                      <Link
+                        href={line.href}
+                        className="group flex items-center gap-3.5 px-5 py-3.5 transition-colors hover:bg-white/[0.045] sm:px-6"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#0D2630]/80 text-ido-bruma transition-colors group-hover:border-ido-terracota/45 group-hover:bg-ido-terracota/15 group-hover:text-ido-terracota-claro">
+                          <Icon className="h-4 w-4" aria-hidden={true} />
+                        </span>
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-[11px] font-semibold text-ido-bruma/60">
+                              {line.step}
+                            </span>
+                            <span className="text-[14.5px] font-semibold tracking-[-0.01em] text-[#F7F5F0] transition-colors group-hover:text-white">
+                              {line.title}
+                            </span>
+                            {line.badge && (
+                              <span
+                                className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                                  line.badgeTone === "warm"
+                                    ? "border-ido-terracota/30 bg-ido-terracota/18 text-ido-terracota-claro"
+                                    : "border-white/15 bg-white/[0.08] text-ido-bruma"
+                                }`}
+                              >
+                                {line.badge}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-0.5 text-xs leading-snug text-ido-bruma/80">
+                            {line.detail}
+                          </p>
+                        </div>
+
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0 text-ido-bruma/45 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ido-terracota-claro"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {/* Panel Footer */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#0D2630]/55 px-5 py-3 sm:px-6">
+                <span className="font-mono text-[11px] tracking-[0.08em] text-ido-bruma/75 uppercase">
+                  Ingeniería técnica [ + Lenguaje calibrado
+                </span>
+                <a
+                  href="#servicios"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-ido-terracota-claro transition-colors hover:text-white"
+                >
+                  <span>Explorar detalle</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
