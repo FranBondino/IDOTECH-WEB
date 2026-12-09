@@ -872,30 +872,3 @@ export const FORMACION_FAQS: FaqItem[] = [
       "Sí. Es articulable con módulos dictados junto a Lic. Jorgelina Vernuccio orientados a alinear negocio e ingeniería y defender iniciativas ante directorio o clientes.",
   },
 ];
-
-export const TESTIMONIAL_MILICIC = {
-  author: "Dra. Sonia Milicic",
-  role: "Desarrolladora de bioaminoácidos · Zellart",
-  subject: "Testimonio verificado sobre la labor de Lic. Jorgelina Vernuccio",
-  websiteUrl: "https://zellart.org/",
-  websiteDomain: "zellart.org",
-  websiteShotSrc: "/images/cases/zellart-web.jpg",
-  websiteShotAlt:
-    "Captura real del sitio oficial zellart.org — Nutrición de precisión y Bio Aminoácidos",
-  pullQuote:
-    "Jorgelina fusiona ambas carreras —Licenciatura en Inglés y Tecnicatura en Psicología Social— lo que nos permitió desarrollar un chatbot productivo y profesional.",
-  context:
-    "Calibración del canal comercial y chatbot en Zellart (+20% de conversión en CRM) dirigida por Lic. Jorgelina Vernuccio — base metodológica que aplicamos en IDO Tech.",
-  transcript:
-    "Hola, soy la doctora Sonia Milicic, desarrolladora de bioaminoácidos, y quiero destacar la labor de la licenciada Jorgelina Vernuccio en la comunicación efectiva con los pacientes, profesionales y también proveedores. Jorgelina fusiona ambas carreras: Licenciatura en Inglés y Tecnicatura en Psicología Social, lo que nos permitió desarrollar un chatbot productivo y profesional. Muchas gracias.",
-  highlights: [
-    "Comunicación efectiva",
-    "Chatbot productivo y profesional",
-    "+20% conv. CRM (Zellart)",
-  ],
-  videoSrc: "/media/testimonio-dra-sonia-milicic.mp4",
-  posterSrc: "/media/testimonio-dra-sonia-milicic-poster.jpg",
-  captionsSrc: "/media/testimonio-dra-sonia-milicic.vtt",
-  durationLabel: "0:34",
-  durationIso: "PT34S",
-};

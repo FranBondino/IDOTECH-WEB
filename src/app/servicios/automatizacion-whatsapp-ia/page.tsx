@@ -7,7 +7,6 @@ import { PageHero } from "@/components/PageHero";
 import { ClinicWhatsappSimulator } from "@/components/ClinicWhatsappSimulator";
 import { WhatsappCalibrationLab } from "@/components/WhatsappCalibrationLab";
 import { EngineeringCasesSection } from "@/components/EngineeringCasesSection";
-import { TestimonialVideoSection } from "@/components/TestimonialVideoSection";
 import { FaqList } from "@/components/FaqList";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
@@ -44,7 +43,6 @@ const SCHEMA = buildServicePageSchema({
     },
   ],
   faqs: AUTOMATION_FAQS,
-  includeVideoTestimonial: true,
 });
 
 const STACK_PILLARS = [
@@ -198,8 +196,6 @@ export default function AutomatizacionWhatsappPage() {
         subtitle="Trabajo realizado por Ing. Francisco Bondino durante su etapa en IGA Red Internacional: optimizó el agente comercial Sofía pasando de 9 a un promedio de ~33 matrículas cerradas en Rosario sobre WhatsApp e Instagram — base técnica que hoy aplicamos en IDO Tech."
         surface="white"
       />
-
-      <TestimonialVideoSection tone="light" id="testimonio-chatbot" />
 
       <FaqList
         items={AUTOMATION_FAQS}

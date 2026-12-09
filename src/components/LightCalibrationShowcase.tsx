@@ -8,7 +8,7 @@ import { CRM_SCENARIOS, type CrmScenario } from "@/data/site-content";
 import { EDITORIAL_EASE, Reveal } from "./MotionPrimitives";
 
 export function LightCalibrationShowcase({
-  kicker = "05 — Ejemplo real · WhatsApp 24/7",
+  kicker = "04 — Ejemplo real · WhatsApp 24/7",
 }: {
   kicker?: string;
 }) {

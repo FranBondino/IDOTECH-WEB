@@ -104,27 +104,11 @@ export function buildServicesHubSchema(
   };
 }
 
-export const VIDEO_TESTIMONIAL_NODE = {
-  "@type": "VideoObject",
-  "@id": "https://www.idotech.com.ar/#video-testimonio-milicic",
-  name: "Testimonio de la Dra. Sonia Milicic sobre Lic. Jorgelina Vernuccio — Comunicación y Chatbot Profesional",
-  description:
-    "La Dra. Sonia Milicic, desarrolladora de bioaminoácidos, destaca la labor de la Lic. Jorgelina Vernuccio uniendo Licenciatura en Inglés y Psicología Social para lograr comunicación efectiva y un chatbot productivo y profesional.",
-  thumbnailUrl:
-    "https://www.idotech.com.ar/media/testimonio-dra-sonia-milicic-poster.jpg",
-  contentUrl: "https://www.idotech.com.ar/media/testimonio-dra-sonia-milicic.mp4",
-  duration: "PT34S",
-  inLanguage: "es-AR",
-  uploadDate: "2026-12-01",
-  publisher: ORGANIZATION_REF,
-};
-
 export function buildServicePageSchema(params: {
   pageUrl: string;
   breadcrumbs: BreadcrumbItem[];
   services: Array<{ id: string; name: string; description: string }>;
   faqs: FaqItem[];
-  includeVideoTestimonial?: boolean;
 }) {
   return {
     "@context": "https://schema.org",
@@ -140,7 +124,6 @@ export function buildServicePageSchema(params: {
         provider: ORGANIZATION_REF,
         areaServed: ["Argentina", "América Latina"],
       })),
-      ...(params.includeVideoTestimonial ? [VIDEO_TESTIMONIAL_NODE] : []),
       buildFaqNode(params.pageUrl, params.faqs),
     ],
   };
@@ -185,7 +168,6 @@ export function buildAboutPageSchema(breadcrumbs: BreadcrumbItem[]) {
         url: "https://www.idotech.com.ar/nosotros",
         mainEntity: ORGANIZATION_REF,
       },
-      VIDEO_TESTIMONIAL_NODE,
     ],
   };
 }

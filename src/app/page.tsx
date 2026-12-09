@@ -3,7 +3,6 @@ import { FAQ_ITEMS, JSON_LD_GRAPH } from "@/data/site-content";
 import { HeroMonolithBridge } from "@/components/hero-variants/HeroMonolithBridge";
 import { ManifestoSection } from "@/components/ManifestoSection";
 import { ServicesEditorialSection } from "@/components/ServicesEditorialSection";
-import { TestimonialVideoSection } from "@/components/TestimonialVideoSection";
 import { EngineeringCasesSection } from "@/components/EngineeringCasesSection";
 import { LightCalibrationShowcase } from "@/components/LightCalibrationShowcase";
 import { AboutTeamSection } from "@/components/AboutTeamSection";
@@ -21,24 +20,18 @@ export default function HomePage() {
       <HeroMonolithBridge />
       <ManifestoSection />
       <ServicesEditorialSection />
-      <TestimonialVideoSection
-        tone="dark"
-        id="testimonio"
-        kicker="03 — Testimonio · Caso real"
-        showAutomationLink
-      />
       <EngineeringCasesSection
         id="casos-ingenieria"
-        kicker="04 — Casos reales · Web, SEO/GEO & Bots IA"
+        kicker="03 — Casos reales · Web, SEO/GEO & Bots IA"
         surface="white"
         showSeoLink
       />
-      <LightCalibrationShowcase kicker="05 — Ejemplo real · WhatsApp 24/7" />
+      <LightCalibrationShowcase kicker="04 — Ejemplo real · WhatsApp 24/7" />
       <AboutTeamSection showDirectoryLink />
 
       <FaqList
         items={FAQ_ITEMS}
-        kicker="07 — Preguntas frecuentes"
+        kicker="06 — Preguntas frecuentes"
         heading="Dudas habituales antes de empezar"
         surface="cream"
       />

@@ -5,7 +5,6 @@ import { buildAboutPageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
 import { AboutTeamSection } from "@/components/AboutTeamSection";
 import { MissionVisionValuesSection } from "@/components/MissionVisionValuesSection";
-import { TestimonialVideoSection } from "@/components/TestimonialVideoSection";
 import { EngineeringCasesSection } from "@/components/EngineeringCasesSection";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Reveal } from "@/components/MotionPrimitives";
@@ -80,12 +79,6 @@ export default function NosotrosPage() {
       <AboutTeamSection showHeader={false} />
 
       <MissionVisionValuesSection id="identidad" />
-
-      <TestimonialVideoSection
-        tone="dark"
-        id="testimonio-milicic"
-        showAutomationLink
-      />
 
       <EngineeringCasesSection
         id="casos-francisco"
