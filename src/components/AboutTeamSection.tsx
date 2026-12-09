@@ -199,18 +199,11 @@ export function AboutTeamSection({
                 </Link>
               </div>
 
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              <ol className="mt-5 grid gap-x-6 gap-y-4 border-t border-ido-ink/10 pt-5 sm:grid-cols-2 lg:grid-cols-5">
                 {COMPANY_IDENTITY.values.map((val) => (
-                  <div
-                    key={val.code}
-                    className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3 ${
-                      val.featured
-                        ? "border-ido-steel/35 bg-ido-mist/75 sm:col-span-2 lg:col-span-1"
-                        : "border-ido-ink/12 bg-white"
-                    }`}
-                  >
+                  <li key={val.code}>
                     <span
-                      className={`font-mono text-[11px] font-semibold ${
+                      className={`block font-mono text-[11px] font-semibold tabular-nums ${
                         val.featured
                           ? "text-ido-steel"
                           : "text-ido-terracota-text"
@@ -218,12 +211,18 @@ export function AboutTeamSection({
                     >
                       {val.code}
                     </span>
-                    <span className="text-xs font-semibold leading-snug text-ido-ink">
+                    <span
+                      className={`mt-1 block text-sm leading-snug ${
+                        val.featured
+                          ? "font-semibold text-ido-steel"
+                          : "font-medium text-ido-ink"
+                      }`}
+                    >
                       {val.title}
                     </span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
           </Reveal>
         )}

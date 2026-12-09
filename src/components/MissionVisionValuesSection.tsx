@@ -13,112 +13,110 @@ export function MissionVisionValuesSection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="border-b border-ido-ink/12 bg-white py-16 sm:py-22"
+      className="border-b border-ido-ink/12 bg-white py-18 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex items-start gap-4">
-            <span
-              aria-hidden="true"
-              className="mt-1 h-12 w-1 shrink-0 rounded-full bg-ido-terracota"
-            />
-            <div className="max-w-3xl">
-              <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
-                Identidad de marca · IDO Tech
-              </div>
-              <h2
-                id={`${id}-heading`}
-                className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl"
-              >
-                Misión, Visión y Valores
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-ido-slate sm:text-base">
-                Declaración oficial de propósito, horizonte y principios de
-                trabajo de IDO Tech.
-              </p>
+          <div className="max-w-3xl">
+            <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
+              Identidad · IDO Tech
             </div>
+            <h2
+              id={`${id}-heading`}
+              className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ido-ink sm:text-4xl lg:text-[2.5rem]"
+            >
+              Misión, Visión y Valores
+            </h2>
           </div>
         </Reveal>
 
-        {/* Misión & Visión */}
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        {/* Misión & Visión — 2 columnas abiertas con divisores finos */}
+        <div className="mt-12 grid border-t border-ido-ink/15 lg:grid-cols-2 lg:divide-x lg:divide-ido-ink/12">
           <Reveal delay={0.05} y={16}>
-            <article className="flex h-full flex-col justify-between rounded-2xl border border-ido-ink/12 border-l-[3px] border-l-ido-terracota bg-ido-cream p-6 shadow-ido-xs sm:p-8">
-              <div>
-                <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
-                  {COMPANY_IDENTITY.missionKicker}
-                </div>
-                <h3 className="mt-2.5 font-display text-2xl font-semibold tracking-[-0.02em] text-ido-ink">
-                  Misión
-                </h3>
-                <p className="mt-4 text-sm leading-[1.75] text-ido-ink/90 sm:text-[15px]">
-                  {COMPANY_IDENTITY.mission}
-                </p>
+            <article className="py-8 lg:py-10 lg:pr-12">
+              <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
+                01 · {COMPANY_IDENTITY.missionKicker}
               </div>
+              <h3 className="mt-2.5 font-display text-2xl font-semibold tracking-[-0.025em] text-ido-ink sm:text-[1.7rem]">
+                Misión
+              </h3>
+              <p className="mt-4 max-w-[56ch] text-[15px] leading-[1.78] text-ido-slate sm:text-base">
+                {COMPANY_IDENTITY.mission}
+              </p>
             </article>
           </Reveal>
 
           <Reveal delay={0.1} y={16}>
-            <article className="flex h-full flex-col justify-between rounded-2xl border border-white/10 border-l-[3px] border-l-ido-terracota bg-ido-ink p-6 text-white shadow-ido-sm sm:p-8">
-              <div>
-                <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-claro uppercase">
-                  {COMPANY_IDENTITY.visionKicker}
-                </div>
-                <h3 className="mt-2.5 font-display text-2xl font-semibold tracking-[-0.02em] text-white">
-                  Visión
-                </h3>
-                <p className="mt-4 text-sm leading-[1.75] text-ido-cream/92 sm:text-[15px]">
-                  {COMPANY_IDENTITY.vision}
-                </p>
+            <article className="border-t border-ido-ink/12 py-8 lg:border-t-0 lg:py-10 lg:pl-12">
+              <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-steel uppercase">
+                02 · {COMPANY_IDENTITY.visionKicker}
               </div>
+              <h3 className="mt-2.5 font-display text-2xl font-semibold tracking-[-0.025em] text-ido-ink sm:text-[1.7rem]">
+                Visión
+              </h3>
+              <p className="mt-4 max-w-[56ch] text-[15px] leading-[1.78] text-ido-slate sm:text-base">
+                {COMPANY_IDENTITY.vision}
+              </p>
             </article>
           </Reveal>
         </div>
 
-        {/* Valores */}
-        <div className="mt-12">
-          <Reveal>
-            <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="h-5 w-1 rounded-full bg-ido-terracota"
-              />
-              <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ido-ink sm:text-2xl">
-                Valores
-              </h3>
+        {/* Valores — Lista editorial en grilla de 12 columnas */}
+        <div className="grid gap-8 border-t border-ido-ink/15 pt-12 sm:pt-14 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:col-span-4">
+            <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
+              03 · Principios
             </div>
+            <h3 className="mt-2.5 font-display text-2xl font-semibold tracking-[-0.025em] text-ido-ink sm:text-[1.7rem]">
+              Valores
+            </h3>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ido-slate">
+              Cinco principios que sostienen cada diagnóstico, sistema y
+              conversación.
+            </p>
           </Reveal>
 
-          <StaggerGrid stagger={0.05} className="mt-5 grid gap-4 sm:grid-cols-2">
-            {COMPANY_IDENTITY.values.map((val) => (
-              <StaggerItem
-                key={val.code}
-                y={12}
-                className={val.featured ? "sm:col-span-2" : undefined}
-              >
-                <div
-                  className={`flex items-center gap-3.5 rounded-xl border border-t-2 px-5 py-4 shadow-ido-sm ${
-                    val.featured
-                      ? "border-ido-line-strong border-t-ido-steel bg-ido-mist/70"
-                      : "border-ido-line border-t-ido-terracota bg-white"
-                  }`}
-                >
-                  <span
-                    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-semibold ${
-                      val.featured
-                        ? "border-ido-steel/25 bg-white text-ido-steel"
-                        : "border-ido-ink/12 bg-ido-cream text-ido-terracota-text"
-                    }`}
-                  >
-                    {val.code}
-                  </span>
-                  <span className="text-sm font-semibold text-ido-ink sm:text-[15px]">
-                    {val.title}
-                  </span>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
+          <div className="lg:col-span-8">
+            <StaggerGrid
+              stagger={0.04}
+              className="border-t border-b border-ido-ink/12"
+            >
+              <ol className="divide-y divide-ido-ink/12">
+                {COMPANY_IDENTITY.values.map((val) => (
+                  <StaggerItem key={val.code} y={10}>
+                    <li className="flex items-baseline justify-between gap-4 py-4 sm:py-5">
+                      <div className="flex items-baseline gap-4 sm:gap-6">
+                        <span
+                          className={`font-mono text-xs font-semibold tabular-nums ${
+                            val.featured
+                              ? "text-ido-steel"
+                              : "text-ido-terracota-text"
+                          }`}
+                        >
+                          {val.code}
+                        </span>
+                        <span
+                          className={`font-display text-lg tracking-[-0.02em] sm:text-[1.25rem] ${
+                            val.featured
+                              ? "font-semibold text-ido-steel"
+                              : "font-medium text-ido-ink"
+                          }`}
+                        >
+                          {val.title}
+                        </span>
+                      </div>
+
+                      {val.featured && (
+                        <span className="hidden shrink-0 font-mono text-[10.5px] tracking-[0.14em] text-ido-steel/80 uppercase sm:inline">
+                          Eje IDO Tech
+                        </span>
+                      )}
+                    </li>
+                  </StaggerItem>
+                ))}
+              </ol>
+            </StaggerGrid>
+          </div>
         </div>
       </div>
     </section>
