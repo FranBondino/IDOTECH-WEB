@@ -31,3 +31,13 @@ IDO Tech (Ingeniería de Oportunidades) es una consultora B2B con base en Rosari
 - Diagnóstico inicial en menos de una semana con evidencia en vivo antes de proponer desarrollo de gran escala.
 - Priorizamos optimizar sobre la plataforma web vigente cuando tiene acceso técnico suficiente; solo recomendamos migrar o desarrollar a medida cuando la plataforma actual frena el posicionamiento.
 - Sin promesas artificiales de primeros puestos en Google o respuestas garantizadas en motores de IA dentro de un plazo fijo.
+
+## Identidad: Misión, Visión y Valores
+- Misión: IDO Tech nace de la firme convicción de que la tecnología por sí sola no basta para construir negocios sólidos y rentables. Es en la fusión entre la ingeniería de software, la inteligencia artificial y la comunicación humana donde surge el verdadero impacto comercial. Acompañamos a empresas y organizaciones a ganar visibilidad, integrar soluciones digitales, y potenciar a sus equipos sin perder la cercanía en cada vínculo.
+- Visión: Buscamos consolidarnos como el socio referente en Argentina y Latinoamérica para organizaciones que eligen integrar la inteligencia artificial como una aliada estratégica e impulsar la expansión de cada unidad de negocio. Imaginamos un futuro sin miedo ni fronteras, donde la innovación tecnológica potencie lo mejor del talento humano y nunca lo reemplace. Ese es el puente que queremos liderar.
+- Valores:
+  01. Idoneidad y profesionalismo
+  02. Compromiso con resultados reales
+  03. Innovación con propósito
+  04. Potencial del capital humano
+  05. IA con comunicación efectiva

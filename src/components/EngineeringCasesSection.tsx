@@ -814,14 +814,21 @@ function CaseDossierCard({
   );
 }
 
+const CASE_TAB_LABELS: Record<EngineeringCase["id"], string> = {
+  dossoles: "01 · Dos Soles (+332%)",
+  impoacuatiq: "02 · ImpoAcuatiq (100/100)",
+  "iga-sofia": "03 · Bot Sofía · IGA (9 → ~33)",
+};
+
 export function EngineeringCasesSection({
   id = "casos-ingenieria",
   caseIds,
-  kicker = "04 — Casos reales · Web, SEO/GEO & Bots IA",
+  kicker = "03 — Casos reales · Web, SEO/GEO & Bots IA",
   heading = "Resultados reales en Google, motores de IA, e-commerce y bots de ventas",
   subtitle = "Implementaciones y optimizaciones reales en producción lideradas por Ing. Francisco Bondino con evidencia en Google Analytics 4, Search Console, búsquedas en IA y automatización comercial.",
   surface = "white",
   showSeoLink = false,
+  layout = "stacked",
 }: {
   id?: string;
   caseIds?: Array<EngineeringCase["id"]>;
@@ -830,10 +837,18 @@ export function EngineeringCasesSection({
   subtitle?: string;
   surface?: "white" | "cream";
   showSeoLink?: boolean;
+  layout?: "stacked" | "tabs";
 }) {
   const visibleCases = caseIds?.length
     ? ENGINEERING_CASES.filter((c) => caseIds.includes(c.id))
     : ENGINEERING_CASES;
+
+  const useTabs = layout === "tabs" && visibleCases.length > 1;
+  const [selectedCaseId, setSelectedCaseId] = useState<EngineeringCase["id"]>(
+    visibleCases[0]?.id ?? "dossoles"
+  );
+  const activeCase =
+    visibleCases.find((c) => c.id === selectedCaseId) ?? visibleCases[0];
 
   return (
     <section
@@ -873,11 +888,52 @@ export function EngineeringCasesSection({
           </div>
         </Reveal>
 
-        <div className="mt-12 space-y-10">
-          {visibleCases.map((item, idx) => (
-            <CaseDossierCard key={item.id} item={item} index={idx} />
-          ))}
-        </div>
+        {useTabs && activeCase ? (
+          <div className="mt-10">
+            <div
+              role="tablist"
+              aria-label="Seleccionar caso real verificado"
+              className="no-scrollbar flex flex-nowrap gap-5 overflow-x-auto border-b border-ido-ink/15 sm:gap-8"
+            >
+              {visibleCases.map((c) => {
+                const isSelected = c.id === activeCase.id;
+                return (
+                  <button
+                    key={c.id}
+                    id={`${id}-case-tab-${c.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-controls={`${id}-case-panel-${c.id}`}
+                    onClick={() => setSelectedCaseId(c.id)}
+                    className={`-mb-px shrink-0 border-b-2 py-3 font-mono text-xs tracking-wider whitespace-nowrap uppercase transition-colors ${
+                      isSelected
+                        ? "border-ido-terracota font-semibold text-ido-ink"
+                        : "border-transparent text-ido-slate hover:text-ido-ink"
+                    }`}
+                  >
+                    {CASE_TAB_LABELS[c.id] ?? c.brand}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              id={`${id}-case-panel-${activeCase.id}`}
+              role="tabpanel"
+              aria-labelledby={`${id}-case-tab-${activeCase.id}`}
+              className="mt-8"
+            >
+              <CaseDossierCard key={activeCase.id} item={activeCase} index={0} />
+            </div>
+          </div>
+        ) : (
+          <div className="mt-12 space-y-10">
+            {visibleCases.map((item, idx) => (
+              <CaseDossierCard key={item.id} item={item} index={idx} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

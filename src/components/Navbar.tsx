@@ -8,8 +8,8 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 
 const NAV_ITEMS = [
-  { id: "inicio", label: "Inicio", href: "/" },
   { id: "servicios", label: "Servicios", href: "/servicios" },
+  { id: "demo-whatsapp", label: "Demo WhatsApp", href: "/demo-whatsapp" },
   { id: "formacion", label: "Formación IT & IA", href: "/formacion-it-ia" },
   {
     id: "equipos-esp",

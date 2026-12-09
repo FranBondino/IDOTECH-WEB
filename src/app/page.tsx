@@ -25,8 +25,12 @@ export default function HomePage() {
         kicker="03 — Casos reales · Web, SEO/GEO & Bots IA"
         surface="white"
         showSeoLink
+        layout="tabs"
       />
-      <LightCalibrationShowcase kicker="04 — Ejemplo real · WhatsApp 24/7" />
+      <LightCalibrationShowcase
+        kicker="04 — Ejemplo real · WhatsApp 24/7"
+        tone="dark"
+      />
       <AboutTeamSection showDirectoryLink />
 
       <FaqList

@@ -2,21 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BotMessageSquare,
-  Check,
-  Code2,
-  Compass,
-  Globe2,
-  SearchCheck,
-  Users,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import {
   ESP_CORPORATE_SERVICE,
   IMPACT_PILLARS,
   SERVICES_BENTO,
-  type ServiceKey,
 } from "@/data/site-content";
 import {
   Reveal,
@@ -24,15 +14,6 @@ import {
   StaggerGrid,
   StaggerItem,
 } from "./MotionPrimitives";
-
-const SERVICE_ICONS: Record<ServiceKey, React.ReactNode> = {
-  diagnostico: <SearchCheck className="h-5 w-5" aria-hidden="true" />,
-  "seo-geo": <Globe2 className="h-5 w-5" aria-hidden="true" />,
-  automatizacion: <BotMessageSquare className="h-5 w-5" aria-hidden="true" />,
-  "desarrollo-software": <Code2 className="h-5 w-5" aria-hidden="true" />,
-  "ingles-esp-equipos": <Users className="h-5 w-5" aria-hidden="true" />,
-  formacion: <Compass className="h-5 w-5" aria-hidden="true" />,
-};
 
 export function ServicesBentoSection({
   showHeader = true,
@@ -49,26 +30,21 @@ export function ServicesBentoSection({
           <Reveal>
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.14em] text-ido-terracota-text uppercase">
-                  <span
-                    className="h-1.5 w-1.5 bg-ido-terracota"
-                    aria-hidden="true"
-                  />
-                  <span>02 / Servicios Orientados a Resultados</span>
+                <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
+                  02 — Servicios orientados a resultados
                 </div>
                 <h2 className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-ido-ink sm:text-4xl">
                   Más visibilidad, confiabilidad, clientes y rentabilidad
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-ido-slate sm:text-lg">
-                  Cada línea de trabajo resuelve un cuello de botella medible
-                  para que te encuentren donde deciden tus clientes, confíen
-                  antes del primer contacto y cada consulta aumente tus ventas y
-                  rentabilidad.
+                  Cada línea resuelve un cuello de botella medible para que te
+                  encuentren donde deciden tus clientes y cada consulta sume
+                  ventas reales.
                 </p>
               </div>
               <Link
                 href="/servicios"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-ido-line-strong bg-white px-4 py-2.5 text-sm font-semibold text-ido-steel transition-colors hover:border-ido-steel hover:bg-ido-mist/60"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-ido-ink transition-colors hover:text-ido-steel"
               >
                 <span>Ver mapa completo</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -102,61 +78,39 @@ export function ServicesBentoSection({
 
         <ScrollRule className="mt-6" />
 
-        {/* Architectural Bento Grid */}
-        <div className="mt-6 grid gap-5 lg:grid-cols-12">
+        {/* Architectural Editorial Grid */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-12">
           {SERVICES_BENTO.map((card, index) => {
             const isFeatured = Boolean(card.featured);
             return (
               <Reveal
                 key={card.key}
-                delay={0.08 * (index % 2)}
-                y={34}
+                delay={0.06 * (index % 2)}
+                y={28}
                 className={card.colSpanClass}
               >
-                <div
-                  className={`flex h-full flex-col justify-between rounded-xl border p-6 shadow-ido-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-ido-md ${
+                <article
+                  className={`flex h-full flex-col justify-between rounded-2xl border p-6 shadow-ido-sm transition-colors sm:p-7 ${
                     isFeatured
                       ? "border-ido-steel bg-ido-steel text-white"
-                      : "border-ido-line bg-white text-ido-ink hover:border-ido-line-strong"
+                      : "border-ido-ink/12 bg-white text-ido-ink hover:border-ido-steel/40"
                   }`}
                 >
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.1em] uppercase ${
-                          isFeatured
-                            ? "text-ido-bruma"
-                            : card.warmBadge
-                              ? "text-ido-terracota-text"
-                              : "text-ido-steel"
-                        }`}
-                      >
-                        <span
-                          className={`h-1.5 w-1.5 ${
-                            isFeatured
-                              ? "bg-ido-terracota"
-                              : card.warmBadge
-                                ? "bg-ido-terracota"
-                                : "bg-ido-steel"
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span>{card.badge}</span>
-                      </span>
-
-                      <span
-                        className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${
-                          isFeatured
-                            ? "border-white/20 bg-white/10 text-ido-terracota-claro"
-                            : "border-ido-line bg-ido-cream text-ido-steel"
-                        }`}
-                      >
-                        {SERVICE_ICONS[card.key]}
-                      </span>
+                    <div
+                      className={`font-mono text-[11px] font-semibold tracking-[0.14em] uppercase ${
+                        isFeatured
+                          ? "text-ido-terracota-claro"
+                          : card.warmBadge
+                            ? "text-ido-terracota-text"
+                            : "text-ido-steel"
+                      }`}
+                    >
+                      {card.badge}
                     </div>
 
                     <h3
-                      className={`mt-4 text-xl font-semibold tracking-[-0.02em] sm:text-2xl ${
+                      className={`mt-3 text-xl font-semibold tracking-[-0.02em] sm:text-2xl ${
                         isFeatured ? "text-white" : "text-ido-ink"
                       }`}
                     >
@@ -164,18 +118,22 @@ export function ServicesBentoSection({
                     </h3>
 
                     <p
-                      className={`mt-2 text-sm leading-relaxed ${
+                      className={`mt-2.5 text-sm leading-relaxed ${
                         isFeatured ? "text-ido-cream/90" : "text-ido-slate"
                       }`}
                     >
                       {card.summary}
                     </p>
 
-                    <ul className="mt-4 space-y-2">
+                    <ul
+                      className={`mt-5 space-y-2 border-t pt-4 ${
+                        isFeatured ? "border-white/15" : "border-ido-ink/10"
+                      }`}
+                    >
                       {card.bullets.map((bullet) => (
                         <li
                           key={bullet}
-                          className={`flex items-start gap-2 text-[13px] leading-relaxed ${
+                          className={`flex items-start gap-2 text-[13.5px] leading-relaxed ${
                             isFeatured ? "text-white/95" : "text-ido-ink/90"
                           }`}
                         >
@@ -191,41 +149,35 @@ export function ServicesBentoSection({
                         </li>
                       ))}
                     </ul>
-
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {card.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className={`rounded-lg border px-2 py-0.5 font-mono text-[11px] font-medium ${
-                            isFeatured
-                              ? "border-white/15 bg-black/20 text-ido-bruma"
-                              : "border-ido-line bg-ido-cream text-ido-slate"
-                          }`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
                   </div>
 
-                  <div className="mt-5 space-y-4">
-                    <div
-                      className={`border-l-2 py-1 pl-3 text-xs leading-relaxed ${
+                  <div className="mt-6 space-y-4">
+                    <p
+                      className={`border-t pt-3.5 text-xs leading-relaxed sm:text-[13px] ${
                         isFeatured
-                          ? "border-ido-terracota bg-black/15 pr-3 text-ido-cream"
-                          : "border-ido-steel bg-ido-mist/55 pr-3 text-ido-ink"
+                          ? "border-white/15 text-ido-bruma"
+                          : "border-ido-ink/10 text-ido-slate"
                       }`}
                     >
+                      <strong
+                        className={
+                          isFeatured
+                            ? "text-ido-terracota-claro"
+                            : "text-ido-ink"
+                        }
+                      >
+                        Impacto:{" "}
+                      </strong>
                       {card.impact}
-                    </div>
+                    </p>
 
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-4">
                       <Link
                         href={card.href}
                         className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
                           isFeatured
-                            ? "bg-white text-ido-ink hover:bg-ido-mist"
-                            : "bg-ido-steel text-white hover:bg-ido-steel-hover"
+                            ? "bg-[#F7F5F0] text-ido-ink hover:bg-white"
+                            : "bg-ido-ink text-ido-cream hover:bg-ido-steel"
                         }`}
                       >
                         <span>{card.cta}</span>
@@ -234,49 +186,44 @@ export function ServicesBentoSection({
                       <Link
                         href={`/contacto?servicio=${card.key}`}
                         data-service={card.key}
-                        className={`inline-flex items-center rounded-lg border px-3.5 py-2.5 text-xs font-semibold transition-colors ${
+                        className={`font-mono text-[11px] font-semibold tracking-wider uppercase underline-offset-4 hover:underline ${
                           isFeatured
-                            ? "border-white/25 text-white hover:bg-white/10"
-                            : "border-ido-line-strong text-ido-steel hover:border-ido-steel hover:bg-ido-mist/60"
+                            ? "text-ido-bruma hover:text-white"
+                            : "text-ido-terracota-text"
                         }`}
                       >
                         Consultar
                       </Link>
                     </div>
                   </div>
-                </div>
+                </article>
               </Reveal>
             );
           })}
 
           {/* Full-width Corporate ESP & Team Building Service Card */}
-          <Reveal delay={0.16} className="lg:col-span-12">
-            <div className="rounded-xl border border-ido-line-strong bg-white p-6 shadow-ido-sm sm:p-7">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ido-line pb-5">
-                <div className="max-w-3xl">
-                  <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ido-terracota-text uppercase">
-                    <span
-                      className="h-1.5 w-1.5 bg-ido-terracota"
-                      aria-hidden="true"
-                    />
-                    <span>{ESP_CORPORATE_SERVICE.badge}</span>
-                  </div>
-                  <h3 className="mt-2.5 text-2xl font-semibold tracking-[-0.02em] text-ido-ink">
-                    {ESP_CORPORATE_SERVICE.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ido-slate sm:text-[15px]">
-                    {ESP_CORPORATE_SERVICE.subtitle}
-                  </p>
+          <Reveal delay={0.14} className="lg:col-span-12">
+            <article className="rounded-2xl border border-ido-ink/12 bg-white p-6 shadow-ido-sm sm:p-7">
+              <div className="max-w-3xl">
+                <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
+                  {ESP_CORPORATE_SERVICE.badge}
                 </div>
-
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-ido-line bg-ido-cream text-ido-steel">
-                  <Users className="h-5 w-5" aria-hidden="true" />
-                </span>
+                <h3 className="mt-2.5 text-2xl font-semibold tracking-[-0.02em] text-ido-ink">
+                  {ESP_CORPORATE_SERVICE.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ido-slate sm:text-[15px]">
+                  {ESP_CORPORATE_SERVICE.subtitle}
+                </p>
               </div>
 
-              <div className="mt-5 grid divide-y divide-ido-line border border-ido-line bg-ido-cream/55 md:grid-cols-2 md:divide-x md:divide-y-0">
-                {ESP_CORPORATE_SERVICE.columns.map((col) => (
-                  <div key={col.heading} className="p-4 sm:p-5">
+              <div className="mt-6 grid divide-y divide-ido-ink/12 border-t border-b border-ido-ink/12 md:grid-cols-2 md:divide-x md:divide-y-0">
+                {ESP_CORPORATE_SERVICE.columns.map((col, idx) => (
+                  <div
+                    key={col.heading}
+                    className={`py-5 ${
+                      idx === 0 ? "md:pr-6" : "md:pl-6"
+                    }`}
+                  >
                     <h4 className="text-base font-semibold text-ido-ink">
                       {col.heading}
                     </h4>
@@ -287,14 +234,15 @@ export function ServicesBentoSection({
                 ))}
               </div>
 
-              <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                <div className="flex-1 border-l-2 border-ido-terracota bg-ido-warm-bg/65 py-2 pr-3 pl-3.5 text-xs leading-relaxed text-ido-ink sm:text-[13px]">
+              <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <p className="flex-1 text-xs leading-relaxed text-ido-slate sm:text-[13px]">
+                  <strong className="text-ido-ink">Impacto: </strong>
                   {ESP_CORPORATE_SERVICE.impact}
-                </div>
-                <div className="flex flex-wrap items-center gap-2.5">
+                </p>
+                <div className="flex flex-wrap items-center gap-4">
                   <Link
                     href={ESP_CORPORATE_SERVICE.href}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-ido-steel px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ido-steel-hover"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-ido-ink px-5 py-2.5 text-sm font-semibold text-ido-cream transition-colors hover:bg-ido-steel"
                   >
                     <span>{ESP_CORPORATE_SERVICE.cta}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -302,13 +250,13 @@ export function ServicesBentoSection({
                   <Link
                     href={`/contacto?servicio=${ESP_CORPORATE_SERVICE.key}`}
                     data-service={ESP_CORPORATE_SERVICE.key}
-                    className="inline-flex shrink-0 items-center rounded-lg border border-ido-line-strong bg-white px-4 py-3 text-xs font-semibold text-ido-steel transition-colors hover:border-ido-steel hover:bg-ido-mist/60"
+                    className="font-mono text-[11px] font-semibold tracking-wider text-ido-terracota-text uppercase underline-offset-4 hover:underline"
                   >
                     Consultar
                   </Link>
                 </div>
               </div>
-            </div>
+            </article>
           </Reveal>
         </div>
       </div>

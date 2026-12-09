@@ -38,7 +38,7 @@ export default function ContactoPage() {
           { label: "Inicio", href: "/" },
           { label: "Contacto" },
         ]}
-        kicker="06 / Contacto Directo · Sin intermediarios"
+        kicker="Contacto Directo · Sin intermediarios"
         title="Empecemos por la"
         accentTitle="evidencia real de tu ecosistema"
         subtitle="Elegí la línea prioritaria y prepará tu consulta lista para enviar por WhatsApp o a hola@idotech.com.ar."

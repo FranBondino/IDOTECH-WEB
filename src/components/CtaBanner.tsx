@@ -22,7 +22,7 @@ export function CtaBanner({
   whatsappLabel?: string;
 }) {
   return (
-    <section className="overflow-x-clip border-b border-white/12 bg-ido-ink py-16 text-white sm:py-24">
+    <section className="overflow-x-clip border-b border-white/15 bg-ido-steel py-16 text-white sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal y={20}>
           <div className="grid items-end gap-10 lg:grid-cols-12">
