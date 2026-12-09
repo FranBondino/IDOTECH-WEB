@@ -105,7 +105,7 @@ export default function ServiciosHubPage() {
 
       <ServicesBentoSection showHeader={false} />
 
-      <section className="border-b border-ido-line bg-white py-16 sm:py-20">
+      <section className="border-b border-ido-line bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-2xl">

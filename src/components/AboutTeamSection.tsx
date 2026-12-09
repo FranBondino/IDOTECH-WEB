@@ -23,7 +23,7 @@ export function AboutTeamSection({
     <section
       id="equipo"
       className={`overflow-x-clip border-b border-ido-ink/12 bg-ido-cream-alt/55 ${
-        showHeader ? "py-16 sm:py-24 lg:py-28" : "py-12 sm:py-16 lg:py-20"
+        showHeader ? "py-12 sm:py-16 lg:py-18" : "py-10 sm:py-14"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -83,7 +83,7 @@ export function AboutTeamSection({
 
         {/* Sculptural Partner Dossier Columns with Matching Studio Portraits */}
         <div
-          className={`${showHeader ? "mt-14 pt-12" : "mt-10 pt-10"} grid border-t border-ido-ink/15 lg:grid-cols-2 lg:divide-x lg:divide-ido-ink/12`}
+          className={`${showHeader ? "mt-8 pt-8" : "mt-8 pt-7"} grid border-t border-ido-ink/15 lg:grid-cols-2 lg:divide-x lg:divide-ido-ink/12`}
         >
           {TEAM_FOUNDERS.map((founder, idx) => (
             <Reveal
@@ -92,15 +92,15 @@ export function AboutTeamSection({
               y={20}
               className={
                 idx === 0
-                  ? "pb-12 lg:pr-10 lg:pb-0 xl:pr-12"
-                  : "border-t border-ido-ink/12 pt-12 lg:border-t-0 lg:pt-0 lg:pl-10 xl:pl-12"
+                  ? "pb-10 lg:pr-10 lg:pb-0 xl:pr-12"
+                  : "border-t border-ido-ink/12 pt-10 lg:border-t-0 lg:pt-0 lg:pl-10 xl:pl-12"
               }
             >
               <article className="group flex h-full flex-col justify-between">
                 <div>
                   {/* Matching Editorial Studio Portrait */}
-                  <div className="mb-7 overflow-hidden rounded-xl border border-ido-ink/12 bg-[#DDDAD6]">
-                    <div className="aspect-[5/4.4] w-full overflow-hidden">
+                  <div className="mb-5 overflow-hidden rounded-xl border border-ido-ink/12 bg-[#DDDAD6]">
+                    <div className="aspect-[16/10] w-full overflow-hidden">
                       <img
                         src={founder.photoSrc}
                         alt={founder.photoAlt}
@@ -185,7 +185,7 @@ export function AboutTeamSection({
 
         {showDirectoryLink && (
           <Reveal delay={0.1}>
-            <div className="mt-12 border-t border-ido-ink/12 pt-8">
+            <div className="mt-8 border-t border-ido-ink/12 pt-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
                   Valores · Identidad IDO Tech

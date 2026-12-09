@@ -23,7 +23,7 @@ export function ServicesBentoSection({
   return (
     <section
       id="servicios"
-      className="overflow-x-clip border-b border-ido-line bg-ido-cream py-16 sm:py-24"
+      className="overflow-x-clip border-b border-ido-line bg-ido-cream py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {showHeader && (
@@ -90,7 +90,7 @@ export function ServicesBentoSection({
                 className={card.colSpanClass}
               >
                 <article
-                  className={`flex h-full flex-col justify-between rounded-2xl border p-6 shadow-ido-sm transition-colors sm:p-7 ${
+                  className={`flex h-full flex-col rounded-2xl border p-6 shadow-ido-sm transition-colors sm:p-7 ${
                     isFeatured
                       ? "border-ido-steel bg-ido-steel text-white"
                       : "border-ido-ink/12 bg-white text-ido-ink hover:border-ido-steel/40"
@@ -151,50 +151,48 @@ export function ServicesBentoSection({
                     </ul>
                   </div>
 
-                  <div className="mt-6 space-y-4">
-                    <p
-                      className={`border-t pt-3.5 text-xs leading-relaxed sm:text-[13px] ${
+                  <p
+                    className={`mt-4 border-t pt-3.5 text-xs leading-relaxed sm:text-[13px] ${
+                      isFeatured
+                        ? "border-white/15 text-ido-bruma"
+                        : "border-ido-ink/10 text-ido-slate"
+                    }`}
+                  >
+                    <strong
+                      className={
                         isFeatured
-                          ? "border-white/15 text-ido-bruma"
-                          : "border-ido-ink/10 text-ido-slate"
+                          ? "text-ido-terracota-claro"
+                          : "text-ido-ink"
+                      }
+                    >
+                      Impacto:{" "}
+                    </strong>
+                    {card.impact}
+                  </p>
+
+                  <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
+                    <Link
+                      href={card.href}
+                      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
+                        isFeatured
+                          ? "bg-[#F7F5F0] text-ido-ink hover:bg-white"
+                          : "bg-ido-ink text-ido-cream hover:bg-ido-steel"
                       }`}
                     >
-                      <strong
-                        className={
-                          isFeatured
-                            ? "text-ido-terracota-claro"
-                            : "text-ido-ink"
-                        }
-                      >
-                        Impacto:{" "}
-                      </strong>
-                      {card.impact}
-                    </p>
-
-                    <div className="flex flex-wrap items-center gap-4">
-                      <Link
-                        href={card.href}
-                        className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
-                          isFeatured
-                            ? "bg-[#F7F5F0] text-ido-ink hover:bg-white"
-                            : "bg-ido-ink text-ido-cream hover:bg-ido-steel"
-                        }`}
-                      >
-                        <span>{card.cta}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                      <Link
-                        href={`/contacto?servicio=${card.key}`}
-                        data-service={card.key}
-                        className={`font-mono text-[11px] font-semibold tracking-wider uppercase underline-offset-4 hover:underline ${
-                          isFeatured
-                            ? "text-ido-bruma hover:text-white"
-                            : "text-ido-terracota-text"
-                        }`}
-                      >
-                        Consultar
-                      </Link>
-                    </div>
+                      <span>{card.cta}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      href={`/contacto?servicio=${card.key}`}
+                      data-service={card.key}
+                      className={`font-mono text-[11px] font-semibold tracking-wider uppercase underline-offset-4 hover:underline ${
+                        isFeatured
+                          ? "text-ido-bruma hover:text-white"
+                          : "text-ido-terracota-text"
+                      }`}
+                    >
+                      Consultar
+                    </Link>
                   </div>
                 </article>
               </Reveal>

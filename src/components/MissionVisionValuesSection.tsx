@@ -13,7 +13,7 @@ export function MissionVisionValuesSection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="border-b border-ido-ink/12 bg-white py-18 sm:py-24"
+      className="border-b border-ido-ink/12 bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
@@ -31,9 +31,9 @@ export function MissionVisionValuesSection({
         </Reveal>
 
         {/* Misión & Visión — 2 columnas abiertas con divisores finos */}
-        <div className="mt-12 grid border-t border-ido-ink/15 lg:grid-cols-2 lg:divide-x lg:divide-ido-ink/12">
+        <div className="mt-8 grid border-t border-ido-ink/15 lg:grid-cols-2 lg:divide-x lg:divide-ido-ink/12">
           <Reveal delay={0.05} y={16}>
-            <article className="py-8 lg:py-10 lg:pr-12">
+            <article className="py-6 lg:py-7 lg:pr-12">
               <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
                 01 · {COMPANY_IDENTITY.missionKicker}
               </div>
@@ -47,7 +47,7 @@ export function MissionVisionValuesSection({
           </Reveal>
 
           <Reveal delay={0.1} y={16}>
-            <article className="border-t border-ido-ink/12 py-8 lg:border-t-0 lg:py-10 lg:pl-12">
+            <article className="border-t border-ido-ink/12 py-6 lg:border-t-0 lg:py-7 lg:pl-12">
               <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-steel uppercase">
                 02 · {COMPANY_IDENTITY.visionKicker}
               </div>
@@ -62,8 +62,8 @@ export function MissionVisionValuesSection({
         </div>
 
         {/* Valores — Lista editorial en grilla de 12 columnas */}
-        <div className="grid gap-8 border-t border-ido-ink/15 pt-12 sm:pt-14 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="lg:col-span-4">
+        <div className="grid gap-8 border-t border-ido-ink/15 pt-8 sm:pt-10 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
             <div className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
               03 · Principios
             </div>

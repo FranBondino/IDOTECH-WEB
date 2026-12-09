@@ -93,8 +93,8 @@ export function HeroMonolithBridge() {
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Clean Editorial Headline + CTAs + Direct Partner Stamp */}
           <div className="flex flex-col items-start gap-7 lg:col-span-6">
             <h1 className="text-[2.4rem] leading-[1.04] font-bold tracking-[-0.038em] text-[#F7F5F0] sm:text-5xl lg:text-[3.65rem] xl:text-[4.1rem]">

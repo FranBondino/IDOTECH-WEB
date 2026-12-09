@@ -40,7 +40,7 @@ export function PageHero({
 
   return (
     <section
-      className={`overflow-x-clip border-b py-14 sm:py-18 lg:py-20 ${
+      className={`overflow-x-clip border-b py-10 sm:py-14 lg:py-16 ${
         isDark
           ? "border-white/12 bg-ido-ink text-white"
           : "border-ido-ink/12 bg-ido-cream text-ido-ink"

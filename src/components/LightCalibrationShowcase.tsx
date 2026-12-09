@@ -24,7 +24,7 @@ export function LightCalibrationShowcase({
   return (
     <section
       id="demos"
-      className={`border-b py-16 sm:py-24 lg:py-28 ${
+      className={`border-b py-12 sm:py-16 lg:py-18 ${
         isDark
           ? "border-white/12 bg-ido-ink text-white"
           : "border-ido-ink/12 bg-ido-cream text-ido-ink"
@@ -106,9 +106,9 @@ export function LightCalibrationShowcase({
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-            className="mt-12"
+            className="mt-8"
           >
-            {/* 3-Column Architectural Hairline Ledger */}
+            {/* 3-Column Architectural Hairline Ledger (3 / 3 / 6 balance) */}
             <div
               className={`grid divide-y border-t border-b lg:grid-cols-12 lg:divide-x lg:divide-y-0 ${
                 isDark
@@ -116,7 +116,7 @@ export function LightCalibrationShowcase({
                   : "divide-ido-ink/12 border-ido-ink/15"
               }`}
             >
-              <div className="py-8 lg:col-span-4 lg:pr-8">
+              <div className="py-6 lg:col-span-3 lg:pr-6">
                 <div
                   className={`font-mono text-[11px] font-semibold tracking-[0.14em] uppercase ${
                     isDark ? "text-ido-bruma/80" : "text-ido-slate"
@@ -140,7 +140,7 @@ export function LightCalibrationShowcase({
                 </p>
               </div>
 
-              <div className="py-8 lg:col-span-4 lg:px-8">
+              <div className="py-6 lg:col-span-3 lg:px-6">
                 <div
                   className={`font-mono text-[11px] font-semibold tracking-[0.14em] uppercase ${
                     isDark
@@ -159,7 +159,7 @@ export function LightCalibrationShowcase({
                 </p>
               </div>
 
-              <div className="py-8 lg:col-span-4 lg:pl-8">
+              <div className="py-6 lg:col-span-6 lg:pl-8">
                 <div
                   className={`font-mono text-[11px] font-semibold tracking-[0.14em] uppercase ${
                     isDark ? "text-ido-bruma" : "text-ido-steel"

@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import type { FaqItem } from "@/data/site-content";
 import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
 
@@ -27,13 +28,13 @@ export function FaqList({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`border-b border-ido-ink/12 py-16 sm:py-24 ${
+      className={`border-b border-ido-ink/12 py-12 sm:py-16 lg:py-18 ${
         surface === "white" ? "bg-white" : "bg-ido-cream"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-4">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
             <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
               {kicker}
             </div>
@@ -43,6 +44,17 @@ export function FaqList({
             >
               {heading}
             </h2>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ido-slate">
+              Si tu escenario tiene particularidades técnicas o comerciales, lo
+              revisamos directo en una charla breve.
+            </p>
+            <Link
+              href="/contacto"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ido-steel transition-colors hover:text-ido-ink"
+            >
+              <span>Hacer una consulta directa</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </Reveal>
 
           <StaggerGrid
@@ -59,7 +71,7 @@ export function FaqList({
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-medium text-ido-ink transition-colors hover:text-ido-steel sm:text-[17px]"
+                    className="flex w-full items-center justify-between gap-4 py-4.5 text-left text-base font-medium text-ido-ink transition-colors hover:text-ido-steel sm:text-[17px]"
                   >
                     <span className="faq-question-text">{item.question}</span>
                     <ChevronDown
@@ -84,7 +96,7 @@ export function FaqList({
                     aria-hidden={!isOpen}
                     className="overflow-hidden"
                   >
-                    <div className="pr-2 pb-5 text-sm leading-relaxed text-ido-slate sm:pr-8">
+                    <div className="pr-2 pb-4.5 text-sm leading-relaxed text-ido-slate sm:pr-8">
                       {item.answer}
                     </div>
                   </motion.div>

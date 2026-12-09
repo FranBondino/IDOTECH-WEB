@@ -99,11 +99,11 @@ export function ServicesEditorialSection() {
   return (
     <section
       id="servicios"
-      className="border-b border-ido-ink/12 bg-ido-cream-alt/55 py-16 sm:py-22 lg:py-24"
+      className="border-b border-ido-ink/12 bg-ido-cream-alt/55 py-12 sm:py-16 lg:py-18"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col justify-between gap-6 pb-10 sm:pb-12 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-6 pb-7 sm:pb-9 md:flex-row md:items-end">
             <div className="max-w-3xl">
               <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-ido-terracota-text uppercase">
                 02 — Servicios B2B · Qué hacemos
@@ -193,7 +193,7 @@ export function ServicesEditorialSection() {
         <StaggerGrid stagger={0.07} className="grid gap-6 md:grid-cols-2">
           {secondary.slice(0, 2).map((item) => (
             <StaggerItem key={item.step} y={16}>
-              <article className="group flex h-full flex-col justify-between rounded-2xl border border-ido-ink/12 bg-white p-6 shadow-ido-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-ido-steel/40 hover:shadow-ido-md sm:p-7">
+              <article className="group flex h-full flex-col rounded-2xl border border-ido-ink/12 bg-white p-6 shadow-ido-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-ido-steel/40 hover:shadow-ido-md sm:p-7">
                 <div>
                   <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
                     {item.step} · {item.tag}
@@ -213,13 +213,12 @@ export function ServicesEditorialSection() {
                   </p>
                 </div>
 
-                <div className="mt-5 space-y-4">
-                  <div className="border-l-2 border-ido-steel bg-ido-mist/55 py-2 pr-3 pl-3.5 text-xs leading-relaxed text-ido-ink">
-                    <strong className="text-ido-steel">Impacto: </strong>
-                    {item.impact}
-                  </div>
+                <div className="mt-4 border-l-2 border-ido-steel bg-ido-mist/55 py-2 pr-3 pl-3.5 text-xs leading-relaxed text-ido-ink">
+                  <strong className="text-ido-steel">Impacto: </strong>
+                  {item.impact}
+                </div>
 
-                  <div className="flex flex-wrap items-center gap-4 pt-1">
+                <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
                     <Link
                       href={item.href}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-ido-ink transition-colors hover:text-ido-steel"
@@ -237,15 +236,14 @@ export function ServicesEditorialSection() {
                     >
                       Consultar
                     </Link>
-                    {item.serviceKey === "automatizacion" && (
-                      <Link
-                        href="/demo-whatsapp"
-                        className="font-mono text-[11px] font-semibold tracking-wider text-ido-steel uppercase underline-offset-4 hover:underline"
-                      >
-                        Probar demo en vivo
-                      </Link>
-                    )}
-                  </div>
+                  {item.serviceKey === "automatizacion" && (
+                    <Link
+                      href="/demo-whatsapp"
+                      className="font-mono text-[11px] font-semibold tracking-wider text-ido-steel uppercase underline-offset-4 hover:underline"
+                    >
+                      Probar demo en vivo
+                    </Link>
+                  )}
                 </div>
               </article>
             </StaggerItem>
@@ -255,7 +253,7 @@ export function ServicesEditorialSection() {
         <StaggerGrid stagger={0.07} className="mt-6 grid gap-6 lg:grid-cols-3">
           {secondary.slice(2).map((item) => (
             <StaggerItem key={item.step} y={16}>
-              <article className="group flex h-full flex-col justify-between rounded-2xl border border-ido-ink/12 bg-white p-6 shadow-ido-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-ido-steel/40 hover:shadow-ido-md sm:p-7">
+              <article className="group flex h-full flex-col rounded-2xl border border-ido-ink/12 bg-white p-6 shadow-ido-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-ido-steel/40 hover:shadow-ido-md sm:p-7">
                 <div>
                   <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ido-terracota-text uppercase">
                     {item.step} · {item.tag}
@@ -275,31 +273,29 @@ export function ServicesEditorialSection() {
                   </p>
                 </div>
 
-                <div className="mt-5 space-y-4">
-                  <div className="border-l-2 border-ido-steel bg-ido-mist/55 py-2 pr-3 pl-3.5 text-xs leading-relaxed text-ido-ink">
-                    <strong className="text-ido-steel">Impacto: </strong>
-                    {item.impact}
-                  </div>
+                <div className="mt-4 border-l-2 border-ido-steel bg-ido-mist/55 py-2 pr-3 pl-3.5 text-xs leading-relaxed text-ido-ink">
+                  <strong className="text-ido-steel">Impacto: </strong>
+                  {item.impact}
+                </div>
 
-                  <div className="flex flex-wrap items-center gap-4 pt-1">
-                    <Link
-                      href={item.href}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-ido-ink transition-colors hover:text-ido-steel"
-                    >
-                      <span>Ver detalle</span>
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                    <Link
-                      href={`/contacto?servicio=${item.serviceKey}`}
-                      data-service={item.serviceKey}
-                      className="font-mono text-[11px] font-semibold tracking-wider text-ido-terracota-text uppercase underline-offset-4 hover:underline"
-                    >
-                      Consultar
-                    </Link>
-                  </div>
+                <div className="mt-auto flex flex-wrap items-center gap-4 pt-5">
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-ido-ink transition-colors hover:text-ido-steel"
+                  >
+                    <span>Ver detalle</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                  <Link
+                    href={`/contacto?servicio=${item.serviceKey}`}
+                    data-service={item.serviceKey}
+                    className="font-mono text-[11px] font-semibold tracking-wider text-ido-terracota-text uppercase underline-offset-4 hover:underline"
+                  >
+                    Consultar
+                  </Link>
                 </div>
               </article>
             </StaggerItem>

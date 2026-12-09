@@ -193,9 +193,9 @@ function CaseDossierCard({
         </div>
 
         {/* Main 2-Column Dossier Content */}
-        <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Real Live Visual Evidence + Growth Ledger */}
-          <div className="min-w-0 space-y-5 lg:col-span-6">
+        <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-12 lg:gap-8">
+          {/* Left: Real Live Visual Evidence */}
+          <div className="min-w-0 space-y-4 lg:col-span-6">
             <div className="overflow-hidden rounded-xl border border-ido-ink/15 bg-ido-ink shadow-ido-sm">
               {/* Architectural Chrome Header */}
               <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#081920] px-3.5 py-2.5">
@@ -532,69 +532,10 @@ function CaseDossierCard({
                       : "Respuestas verificadas en búsquedas sin marca en motores de IA donde impoacuatiq.com.ar aparece citado como fuente principal [1]."}
               </p>
             </div>
-
-            {/* Verified Oct -> Nov Growth Chart Ledger (Dos Soles) */}
-            {item.growthBars && item.growthBars.length > 0 && (
-              <div className="rounded-xl border border-ido-ink/12 bg-ido-cream/65 p-4 sm:p-5">
-                <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-ido-steel uppercase">
-                  <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    {item.growthTitle ?? "Impacto comercial verificado"}
-                  </span>
-                </div>
-
-                <div className="mt-4 space-y-3.5">
-                  {item.growthBars.map((bar) => (
-                    <div key={bar.label} className="space-y-1.5">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                        <span className="font-semibold text-ido-ink">
-                          {bar.label}
-                        </span>
-                        <span className="font-mono text-[11px] font-semibold text-ido-terracota-text">
-                          {bar.deltaLabel}
-                        </span>
-                      </div>
-
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2.5">
-                          <span className="w-24 shrink-0 font-mono text-[10.5px] text-ido-slate">
-                            {bar.beforeLabel}
-                          </span>
-                          <div className="h-2 flex-1 overflow-hidden rounded-full bg-ido-ink/10">
-                            <div
-                              className="h-full rounded-full bg-ido-slate/55"
-                              style={{ width: `${Math.max(bar.beforePct, 3)}%` }}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2.5">
-                          <span className="w-24 shrink-0 font-mono text-[10.5px] font-semibold text-ido-ink">
-                            {bar.afterLabel}
-                          </span>
-                          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ido-ink/10">
-                            <div
-                              className="h-full rounded-full bg-ido-steel"
-                              style={{ width: `${bar.afterPct}%` }}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {item.growthFootnote && (
-                  <p className="mt-3.5 border-t border-ido-ink/10 pt-2.5 font-mono text-[10px] leading-relaxed text-ido-slate">
-                    {item.growthFootnote}
-                  </p>
-                )}
-              </div>
-            )}
           </div>
 
           {/* Right: Summary, 4 Verified Metrics & Interactive Technical Evidence */}
-          <div className="flex min-w-0 flex-col justify-between gap-6 lg:col-span-6">
+          <div className="flex min-w-0 flex-col gap-5 lg:col-span-6">
             <div className="space-y-5">
               <p className="text-sm leading-relaxed text-ido-slate sm:text-[15px]">
                 {item.summary}
@@ -808,6 +749,73 @@ function CaseDossierCard({
               </div>
             </div>
           </div>
+
+          {/* Full-width Verified Growth Chart Ledger (keeps Left/Right columns balanced) */}
+          {item.growthBars && item.growthBars.length > 0 && (
+            <div className="rounded-xl border border-ido-ink/12 bg-ido-cream/65 p-4 sm:p-5 lg:col-span-12">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-ido-steel uppercase">
+                  <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    {item.growthTitle ?? "Impacto comercial verificado"}
+                  </span>
+                </div>
+                {item.growthFootnote && (
+                  <span className="font-mono text-[10.5px] text-ido-slate">
+                    {item.growthFootnote}
+                  </span>
+                )}
+              </div>
+
+              <div
+                className={`mt-4 grid gap-4 sm:grid-cols-2 ${
+                  item.growthBars.length >= 4 ? "lg:grid-cols-4" : ""
+                }`}
+              >
+                {item.growthBars.map((bar) => (
+                  <div
+                    key={bar.label}
+                    className="space-y-1.5 rounded-lg border border-ido-ink/10 bg-white/80 p-3"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                      <span className="font-semibold text-ido-ink">
+                        {bar.label}
+                      </span>
+                      <span className="font-mono text-[11px] font-semibold text-ido-terracota-text">
+                        {bar.deltaLabel}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <span className="w-20 shrink-0 font-mono text-[10.5px] text-ido-slate">
+                          {bar.beforeLabel}
+                        </span>
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-ido-ink/10">
+                          <div
+                            className="h-full rounded-full bg-ido-slate/55"
+                            style={{ width: `${Math.max(bar.beforePct, 3)}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <span className="w-20 shrink-0 font-mono text-[10.5px] font-semibold text-ido-ink">
+                          {bar.afterLabel}
+                        </span>
+                        <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ido-ink/10">
+                          <div
+                            className="h-full rounded-full bg-ido-steel"
+                            style={{ width: `${bar.afterPct}%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </article>
     </Reveal>
@@ -854,7 +862,7 @@ export function EngineeringCasesSection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`border-b border-ido-ink/12 py-16 sm:py-24 lg:py-28 ${
+      className={`border-b border-ido-ink/12 py-12 sm:py-16 lg:py-18 ${
         surface === "cream" ? "bg-ido-cream" : "bg-white"
       }`}
     >
@@ -889,7 +897,7 @@ export function EngineeringCasesSection({
         </Reveal>
 
         {useTabs && activeCase ? (
-          <div className="mt-10">
+          <div className="mt-7">
             <div
               role="tablist"
               aria-label="Seleccionar caso real verificado"
@@ -922,13 +930,13 @@ export function EngineeringCasesSection({
               id={`${id}-case-panel-${activeCase.id}`}
               role="tabpanel"
               aria-labelledby={`${id}-case-tab-${activeCase.id}`}
-              className="mt-8"
+              className="mt-6"
             >
               <CaseDossierCard key={activeCase.id} item={activeCase} index={0} />
             </div>
           </div>
         ) : (
-          <div className="mt-12 space-y-10">
+          <div className="mt-8 space-y-8">
             {visibleCases.map((item, idx) => (
               <CaseDossierCard key={item.id} item={item} index={idx} />
             ))}
