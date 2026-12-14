@@ -13,14 +13,15 @@ const PAGE_URL = "https://www.idotech.com.ar/servicios/ingles-esp-equipos";
 
 export const metadata: Metadata = {
   title:
-    "Comunicación Estratégica, Liderazgo Colaborativo, Equipos Productivos & Inglés ESP | IDO Tech",
+    "Inglés Corporativo (ESP), Liderazgo y Team Building en Rosario y Argentina | IDO Tech",
   description:
-    "Mentorías y capacitaciones en Comunicación con Impacto y Liderazgo Colaborativo, Team Building / Focus Group, dinámicas psicosociales e Inglés con Fines Específicos (no son clases particulares de inglés general).",
+    "En Rosario, Argentina y LATAM: mentorías y capacitaciones en Comunicación con Impacto y Liderazgo Colaborativo, Team Building / Focus Group, dinámicas psicosociales e Inglés con Fines Específicos (no son clases particulares de inglés general).",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Equipos Productivos, Liderazgo & Inglés ESP | IDO Tech",
+    title:
+      "Inglés Corporativo (ESP), Liderazgo y Equipos Productivos en Rosario | IDO Tech",
     description:
-      "Comunicación estratégica, liderazgo colaborativo, dinámicas psicosociales e Inglés con Fines Específicos para empresas y mandos B2B.",
+      "Comunicación estratégica, liderazgo colaborativo, dinámicas psicosociales e Inglés con Fines Específicos para empresas y mandos B2B en Argentina.",
     url: PAGE_URL,
   },
 };
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 const SCHEMA = buildServicePageSchema({
   pageUrl: PAGE_URL,
   breadcrumbs: [
-    { name: "Inicio", url: "https://www.idotech.com.ar/" },
+    { name: "Inicio", url: "https://www.idotech.com.ar" },
     { name: "Servicios", url: "https://www.idotech.com.ar/servicios" },
     { name: "Inglés ESP & Equipos Productivos", url: PAGE_URL },
   ],

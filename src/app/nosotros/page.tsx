@@ -11,7 +11,7 @@ const PAGE_URL = "https://www.idotech.com.ar/nosotros";
 
 export const metadata: Metadata = {
   title:
-    "Quiénes somos — Ing. Francisco Bondino & Lic. Jorgelina Vernuccio | IDO Tech",
+    "Quiénes somos en Rosario, Argentina — Ing. Francisco Bondino & Lic. Jorgelina Vernuccio | IDO Tech",
   description:
     "Consultora B2B en Rosario, Santa Fe, Argentina. Conocé a los socios fundadores que unen ingeniería de software, SEO/GEO, IA, lingüística aplicada, Inglés ESP y dinámicas psicosociales.",
   alternates: { canonical: PAGE_URL },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 const SCHEMA = buildAboutPageSchema([
-  { name: "Inicio", url: "https://www.idotech.com.ar/" },
+  { name: "Inicio", url: "https://www.idotech.com.ar" },
   { name: "Quiénes somos", url: PAGE_URL },
 ]);
 

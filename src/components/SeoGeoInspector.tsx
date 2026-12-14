@@ -19,9 +19,9 @@ export function SeoGeoInspector() {
             <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
             Inspector Técnico SEO + GEO por Plataforma
           </span>
-          <h3 className="mt-1 text-lg font-semibold tracking-[-0.015em] text-white">
+          <h2 className="mt-1 text-lg font-semibold tracking-[-0.015em] text-white">
             Mirá qué saneamos sin migrar tu sitio
-          </h3>
+          </h2>
         </div>
 
         <div

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   description:
     "Consultora B2B en Rosario, Santa Fe, Argentina. Posicionamiento SEO en Google y ChatGPT/Gemini (GEO), automatización de WhatsApp con IA y audios, desarrollo web SEO y software a medida, Formación IT & IA e Inglés Corporativo.",
   alternates: {
-    canonical: "https://www.idotech.com.ar/",
+    canonical: "https://www.idotech.com.ar",
   },
   icons: {
     icon: "/favicon.svg",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: "IDO Tech · Sistemas que posicionan. Lenguaje que convierte.",
     description:
       "Posicionamiento SEO en Google e IA (GEO), WhatsApp automatizado que entiende audios, desarrollo web y software a medida, Inglés ESP y capacitación IT/IA desde Rosario para Argentina y Latinoamérica.",
-    url: "https://www.idotech.com.ar/",
+    url: "https://www.idotech.com.ar",
     siteName: "IDO Tech",
     locale: "es_AR",
     type: "website",

@@ -167,6 +167,19 @@ function CaseDossierCard({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            {(item.id === "dossoles" || item.id === "impoacuatiq") && (
+              <Link
+                href={
+                  item.id === "dossoles"
+                    ? "/casos/dos-soles"
+                    : "/casos/impoacuatiq"
+                }
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-ido-ink px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-ido-steel"
+              >
+                <span>Leer caso técnico completo</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            )}
             {item.instagramUrl && item.instagramHandle && (
               <a
                 href={item.instagramUrl}

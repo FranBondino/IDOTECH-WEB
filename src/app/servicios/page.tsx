@@ -13,7 +13,7 @@ const PAGE_URL = "https://www.idotech.com.ar/servicios";
 
 export const metadata: Metadata = {
   title:
-    "Servicios B2B — SEO Google, GEO en IA, WhatsApp IA, Software & Inglés ESP | IDO Tech",
+    "Servicios B2B en Rosario y Argentina — SEO Google, GEO en IA, WhatsApp IA & Software | IDO Tech",
   description:
     "Servicios B2B desde Rosario, Santa Fe: Diagnóstico con evidencia en menos de una semana, Posicionamiento SEO en Google y GEO en IA, Automatizaciones WhatsApp 24/7, Desarrollo Web & Software a medida, Comunicación, Liderazgo, Inglés Corporativo y Formación IT & IA.",
   alternates: { canonical: PAGE_URL },
@@ -35,7 +35,7 @@ const SERVICE_SCHEMA_IDS: Record<string, string> = {
 
 const SCHEMA = buildServicesHubSchema(
   [
-    { name: "Inicio", url: "https://www.idotech.com.ar/" },
+    { name: "Inicio", url: "https://www.idotech.com.ar" },
     { name: "Servicios", url: PAGE_URL },
   ],
   [

@@ -84,9 +84,33 @@ export function Footer() {
 
           <StaggerItem y={20} className="md:col-span-3">
             <h2 className="font-mono text-xs font-bold tracking-wider text-ido-terracota-claro uppercase">
-              Consultora &amp; IA
+              Casos, Guías &amp; IA
             </h2>
             <ul className="mt-3.5 space-y-2 text-sm font-medium text-ido-bruma">
+              <li>
+                <Link
+                  href="/casos"
+                  className="transition-colors hover:text-white"
+                >
+                  Casos Reales Verificados
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/guias/posicionamiento-geo-ia-rosario-argentina"
+                  className="transition-colors hover:text-white"
+                >
+                  Guía SEO &amp; GEO (Rosario)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/guias/automatizacion-whatsapp-ia-empresas-argentina"
+                  className="transition-colors hover:text-white"
+                >
+                  Guía WhatsApp IA Empresas
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/formacion-it-ia"
@@ -111,12 +135,18 @@ export function Footer() {
                   Contacto Directo
                 </Link>
               </li>
-              <li>
+              <li className="flex flex-wrap gap-3 font-mono text-xs">
                 <a
                   href="/llms.txt"
-                  className="font-mono text-xs transition-colors hover:text-white"
+                  className="transition-colors hover:text-white"
                 >
-                  /llms.txt (Índice GEO IA)
+                  /llms.txt
+                </a>
+                <a
+                  href="/llms-full.txt"
+                  className="transition-colors hover:text-white"
+                >
+                  /llms-full.txt
                 </a>
               </li>
             </ul>

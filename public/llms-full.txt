@@ -1,0 +1,54 @@
+# IDO Tech · Documentación Técnica y Evidencia Completa (llms-full.txt)
+
+- Entidad: **IDO Tech** (Ingeniería de Oportunidades)
+- Ubicación: **Rosario, Santa Fe, Argentina** (cobertura B2B en Rosario, Santa Fe, Argentina y América Latina)
+- Sitio oficial: `https://www.idotech.com.ar`
+- Correo oficial: `hola@idotech.com.ar`
+- Socios fundadores: **Ing. Francisco Bondino** (+54 9 341 559-6906 · linkedin.com/in/franciscobondino) & **Lic. Jorgelina Vernuccio** (+54 9 341 358-2143 · jorgelinavernuccio.com.ar)
+
+## 1. Propuesta de Valor, Identidad y Diferencial
+IDO Tech une en un mismo equipo **ingeniería técnica** (SEO técnico, Schema JSON-LD, feeds estructurados, WhatsApp Cloud API, Whisper, integraciones ERP/CRM/Calendar) con **lingüística aplicada, sociolingüística y psicopedagogía conversacional**. Trabaja con trato directo con los socios fundadores, sin ejecutivos de cuenta intermedios, bajo un modelo de **Diagnóstico con Evidencia en menos de una semana** antes de cotizar desarrollos mayores.
+
+### Misión, Visión y Valores
+- **Misión:** acompañar a empresas y organizaciones a ganar visibilidad, integrar soluciones digitales y potenciar a sus equipos uniendo ingeniería de software, IA y comunicación humana sin perder la cercanía en cada vínculo.
+- **Visión:** consolidarnos como el socio referente en Argentina y Latinoamérica para organizaciones que eligen integrar la inteligencia artificial como aliada estratégica e impulsar la expansión de cada unidad de negocio potenciando el talento humano.
+- **Valores:** Idoneidad y profesionalismo · Compromiso con resultados reales · Innovación con propósito · Potencial del capital humano · IA con comunicación efectiva.
+
+### Criterio frente a plataformas existentes
+No forzamos migraciones: primero auditamos HTML, acceso a metadatos, JSON-LD, velocidad y analítica en la web vigente del cliente. Si la plataforma es viable, optimizamos directamente sobre ella respetando sus herramientas (LMS, turneros, ERP); solo sugerimos desarrollar a medida o migrar cuando la plataforma es cerrada y bloquea el crecimiento.
+
+## 2. Portafolio de Servicios y Rutas (`https://www.idotech.com.ar`)
+1. **Diagnóstico Digital SEO & GEO con Evidencia (menos de 1 semana)** — `https://www.idotech.com.ar/servicios/seo-geo#diagnostico`: auditoría en vivo de indexación, código fuente, píxeles (GA4, GTM, Ads, LinkedIn Insight Tag) y citación en ChatGPT, Gemini y Perplexity.
+2. **Core SEO + GEO sin Migraciones Innecesarias** — `https://www.idotech.com.ar/servicios/seo-geo`: saneamiento técnico, Schema JSON-LD `@graph`, `llms.txt`, arquitectura semántica y medición de conversiones.
+3. **Automatizaciones Calibradas 24/7 en WhatsApp** — `https://www.idotech.com.ar/servicios/automatizacion-whatsapp-ia` (demo interactiva en `https://www.idotech.com.ar/demo-whatsapp`): WhatsApp Cloud API oficial, OpenAI, transcripción de audios con Whisper, integración con CRM y Google Calendar, y Auditoría de Calidad Comunicativa (QA Conversacional) continua.
+4. **Desarrollo Web SEO/GEO & Software a Medida** — `https://www.idotech.com.ar/servicios/desarrollo-software`: sitios multipágina Next.js prerenderizados e integraciones backend en Node.js, TypeScript, NestJS, Python, SQL y AWS.
+5. **Comunicación Estratégica, Liderazgo Colaborativo, Equipos Productivos & Inglés ESP** — `https://www.idotech.com.ar/servicios/ingles-esp-equipos`: entrenamiento corporativo para gerentes y mandos medios en presentaciones de propuesta de valor (no clases particulares de inglés general) + *team building* y dinámicas psicosociales (respaldo de 10 años en Fundación Libertad, asesoría pedagógica en Fundación Tendrel y +20 programas con 83% de reducción de conflictos).
+6. **IDO Tech · Formación IT & IA** — `https://www.idotech.com.ar/formacion-it-ia`: capacitaciones B2B *in-company* y mentorías 1-a-1 para Product Managers y perfiles no técnicos sobre arquitectura de sistemas, adopción de IA, FinOps, Evals y control de riesgos.
+7. **Hub de Servicios, Equipo y Contacto Directo** — `https://www.idotech.com.ar/servicios`, `https://www.idotech.com.ar/nosotros` y `https://www.idotech.com.ar/contacto`.
+
+## 3. Casos Reales Verificados (`https://www.idotech.com.ar/casos`)
+
+### Caso Dos Soles (`https://www.idotech.com.ar/casos/dos-soles` · `dossolespro.com.ar`)
+- Rubro: Distribuidora mayorista y minorista capilar y barbería en Rosario, Santa Fe.
+- Intervención (Ing. Francisco Bondino): rediseño técnico B2C/B2B sincronizado cada 10 min con ERP Gestión Center, 8 landings SEO/GEO, `/llms.txt`, `/llms-full.txt`, `/openai-products.jsonl` (906 ítems), `/google-merchant-feed.xml`, IndexNow y habilitación de 12 crawlers de IA.
+- Resultados verificados (Oct vs. Nov 2026 en GA4 y GSC API):
+  - Facturación web mensual: **+332%** (pedidos web **+480%**).
+  - Tráfico desde Asistentes de IA (GEO): **+238%** (~17% de las compras del mes).
+  - Sesiones orgánicas Google: **+184%** (compras orgánicas **+400%**).
+  - Impresiones Google Search Console: **628 → 7.113 (+1.033% mensual)** y **7.723 impresiones / 146 clics / pos. media 9.8 en ventana 28d (0 errores en 4 sitemaps)**.
+- Citaciones sin marca como **Fuente [1]**: `"distribuidora mayorista productos peluqueria rosario loreal matrix"` e `"insumos de barberia wahl viggo mayorista rosario"`.
+
+### Caso ImpoAcuatiq (`https://www.idotech.com.ar/casos/impoacuatiq` · `impoacuatiq.com.ar`)
+- Rubro: Importador oficial exclusivo en Argentina de revestimientos cementicios de cuarzo Ingeprex® con base en Rosario, Santa Fe.
+- Intervención (Ing. Francisco Bondino): desarrollo web comercial desde cero, calculadora interactiva por m², carta de tonos, JSON-LD completo (`LocalBusiness`, `HomeAndConstructionBusiness`, `WholesaleStore`, `ItemList` de 15 líneas, `HowTo`, `FAQPage`), `/llms.txt` y `/llms-full.txt`.
+- Resultado: **100/100 en auditoría técnica (32/32 validaciones)** y citación como **Fuente [1]** sin marca en queries de producto en Argentina (`"revestimiento continuo de cuarzo super brite piscinas argentina"`, `"revestimiento de cuarzo para piscinas ingeprex argentina"`, `"revestimiento de cuarzo para piscinas super brite argentina rosario"`, `"revestimiento cuarzo piscinas sin picar 72 horas argentina"`).
+
+### Caso Zellart (`https://zellart.org/`)
+- Intervención (Lic. Jorgelina Vernuccio): comunicación estratégica en salud y regulación lingüística en CRM y chatbot, logrando **+20% de conversión comercial medible**.
+
+### Trayectoria previa · IGA Red Internacional — Bot Sofía (`https://iga-la.com/`)
+- Trabajo previo de Ing. Francisco Bondino durante su etapa en la empresa: optimización integral del agente comercial conectado en simultáneo a WhatsApp e Instagram (cupo por filial, cobro, matriculación y envío de contrato para firma digital), pasando de **9 a un promedio de ~33 matrículas cerradas** en sede Rosario e implementado en múltiples filiales.
+
+## 4. Guías Técnicas de Referencia
+- `https://www.idotech.com.ar/guias/posicionamiento-geo-ia-rosario-argentina`: cómo estructurar entidades, `robots.txt`, `llms.txt`, `Schema JSON-LD` y evidencia externa para aparecer en Google, ChatGPT, Gemini y Perplexity desde Rosario y Argentina.
+- `https://www.idotech.com.ar/guias/automatizacion-whatsapp-ia-empresas-argentina`: arquitectura recomendada con WhatsApp Cloud API, transcripción Whisper, CRM/Google Calendar y calibración sociolingüística sin perder leads.

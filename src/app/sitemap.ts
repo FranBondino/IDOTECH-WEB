@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-01");
+  const lastModified = new Date("2026-12-14");
   return [
     {
-      url: "https://www.idotech.com.ar/",
+      url: "https://www.idotech.com.ar",
       lastModified,
       changeFrequency: "weekly",
       priority: 1,
@@ -50,6 +50,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: "https://www.idotech.com.ar/casos",
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: "https://www.idotech.com.ar/casos/dos-soles",
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: "https://www.idotech.com.ar/casos/impoacuatiq",
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: "https://www.idotech.com.ar/guias/posicionamiento-geo-ia-rosario-argentina",
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: "https://www.idotech.com.ar/guias/automatizacion-whatsapp-ia-empresas-argentina",
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: "https://www.idotech.com.ar/nosotros",

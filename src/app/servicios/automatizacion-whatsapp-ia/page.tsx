@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
-import { AudioLines, BotMessageSquare, CalendarCheck2, Check, Languages } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, AudioLines, BotMessageSquare, CalendarCheck2, Check, Languages } from "lucide-react";
 import { AUTOMATION_FAQS } from "@/data/site-content";
 import { buildServicePageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
@@ -15,14 +16,15 @@ const PAGE_URL = "https://www.idotech.com.ar/servicios/automatizacion-whatsapp-i
 
 export const metadata: Metadata = {
   title:
-    "Automatizaciones Calibradas 24/7 — WhatsApp Cloud API, Whisper, IA & CRM | IDO Tech",
+    "Automatización de WhatsApp con IA en Rosario y Argentina — Cloud API, Whisper & CRM | IDO Tech",
   description:
-    "Asistentes 24/7 con WhatsApp Cloud API, OpenAI, Whisper (audios), CRM y Google Calendar regulados lingüísticamente por Lic. Jorgelina Vernuccio para convertir más consultas en ventas.",
+    "Asistentes 24/7 en Rosario, Santa Fe y toda Argentina con WhatsApp Cloud API, OpenAI, transcripción de audios Whisper, CRM y Google Calendar regulados lingüísticamente por Lic. Jorgelina Vernuccio.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Automatizaciones WhatsApp + IA con Calibración Lingüística | IDO Tech",
+    title:
+      "Automatización de WhatsApp con IA en Rosario y Argentina | IDO Tech",
     description:
-      "Ingeniería robusta + regulación sociolingüística y psicopedagógica para no perder leads ni sonar robótico.",
+      "Ingeniería robusta + regulación sociolingüística y psicopedagógica para no perder leads ni sonar robótico en empresas de Rosario y Argentina.",
     url: PAGE_URL,
   },
 };
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
 const SCHEMA = buildServicePageSchema({
   pageUrl: PAGE_URL,
   breadcrumbs: [
-    { name: "Inicio", url: "https://www.idotech.com.ar/" },
+    { name: "Inicio", url: "https://www.idotech.com.ar" },
     { name: "Servicios", url: "https://www.idotech.com.ar/servicios" },
     { name: "Automatizaciones WhatsApp & IA", url: PAGE_URL },
   ],
@@ -196,6 +198,36 @@ export default function AutomatizacionWhatsappPage() {
         subtitle="Trabajo realizado por Ing. Francisco Bondino durante su etapa en IGA Red Internacional: optimizó el agente comercial Sofía pasando de 9 a un promedio de ~33 matrículas cerradas en Rosario sobre WhatsApp e Instagram — base técnica que hoy aplicamos en IDO Tech."
         surface="white"
       />
+
+      <section className="border-b border-ido-ink/12 bg-white py-10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <div className="font-mono text-[11px] font-semibold tracking-[0.15em] text-ido-terracota-text uppercase">
+              Guía técnica y casos verificados
+            </div>
+            <p className="mt-1 text-sm text-ido-slate">
+              Conocé en detalle cómo conectamos WhatsApp Cloud API, Whisper y
+              CRM sin riesgo de bloqueo ni respuestas frías.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
+            <Link
+              href="/guias/automatizacion-whatsapp-ia-empresas-argentina"
+              className="inline-flex items-center gap-1.5 text-ido-steel transition-colors hover:text-ido-ink"
+            >
+              <span>Guía WhatsApp IA para Empresas</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/casos"
+              className="inline-flex items-center gap-1.5 text-ido-terracota-text transition-colors hover:text-ido-ink"
+            >
+              <span>Ver casos en producción</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <FaqList
         items={AUTOMATION_FAQS}

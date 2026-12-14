@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
-import { Check, Globe2, SearchCheck, ShieldAlert } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, Globe2, SearchCheck, ShieldAlert } from "lucide-react";
 import { SEO_GEO_FAQS } from "@/data/site-content";
 import { buildServicePageSchema } from "@/data/seo-schemas";
 import { PageHero } from "@/components/PageHero";
@@ -14,14 +15,15 @@ const PAGE_URL = "https://www.idotech.com.ar/servicios/seo-geo";
 
 export const metadata: Metadata = {
   title:
-    "Diagnóstico en menos de una semana & Posicionamiento SEO en Google y GEO en IA | IDO Tech",
+    "Agencia SEO y GEO en Rosario y Argentina — Posicionamiento Google e IA | IDO Tech",
   description:
-    "Auditoría técnica en menos de una semana y posicionamiento SEO en Google y ChatGPT/Gemini (GEO) en Rosario, Santa Fe, Argentina y LATAM. Optimizamos tu web actual si es viable, o evaluamos migración cuando la plataforma lo impide.",
+    "Agencia SEO y GEO en Rosario, Santa Fe, Argentina y LATAM. Auditoría técnica en menos de una semana, Schema JSON-LD y optimización real para Google, ChatGPT, Gemini y Perplexity sin migraciones innecesarias.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Diagnóstico Digital, SEO en Google & GEO en IA | IDO Tech",
+    title:
+      "Agencia SEO y GEO en Rosario y Argentina — Posicionamiento Google e IA | IDO Tech",
     description:
-      "Aparecé con claridad en Google, ChatGPT, Gemini y Perplexity optimizando tu web actual o desarrollando a medida solo si hace falta.",
+      "Aparecé con claridad en Google, ChatGPT, Gemini y Perplexity optimizando tu web actual en Rosario, Argentina o desarrollando a medida solo si hace falta.",
     url: PAGE_URL,
   },
 };
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
 const SCHEMA = buildServicePageSchema({
   pageUrl: PAGE_URL,
   breadcrumbs: [
-    { name: "Inicio", url: "https://www.idotech.com.ar/" },
+    { name: "Inicio", url: "https://www.idotech.com.ar" },
     { name: "Servicios", url: "https://www.idotech.com.ar/servicios" },
     { name: "Diagnóstico & SEO + GEO", url: PAGE_URL },
   ],
@@ -202,6 +204,30 @@ export default function SeoGeoPage() {
               con auditorías reproducibles, Schema válido y medición real de
               resultados.
             </p>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ido-ink/12 bg-white px-5 py-4 text-sm shadow-ido-xs">
+            <p className="text-ido-slate">
+              <strong className="text-ido-ink">Recurso técnico abierto:</strong>{" "}
+              revisá nuestra arquitectura paso a paso y el detalle completo de
+              casos auditados en producción.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/guias/posicionamiento-geo-ia-rosario-argentina"
+                className="inline-flex items-center gap-1.5 font-semibold text-ido-steel transition-colors hover:text-ido-ink"
+              >
+                <span>Guía SEO &amp; GEO en Rosario y Argentina</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/casos"
+                className="inline-flex items-center gap-1.5 font-semibold text-ido-terracota-text transition-colors hover:text-ido-ink"
+              >
+                <span>Ver todos los casos reales</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

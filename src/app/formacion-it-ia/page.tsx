@@ -13,14 +13,15 @@ const PAGE_URL = "https://www.idotech.com.ar/formacion-it-ia";
 
 export const metadata: Metadata = {
   title:
-    "Formación IT & IA para Equipos B2B y PMs No Técnicos | IDO Tech",
+    "Capacitación y Mentoría IT & IA para Empresas y PMs en Argentina | IDO Tech",
   description:
-    "Capacitaciones B2B in-company y mentorías 1-a-1 dirigidas por Ing. Francisco Bondino. Criterios prácticos de arquitectura, adopción de IA, costos y calidad para equipos de producto y negocio.",
+    "Capacitaciones B2B in-company y mentorías 1-a-1 desde Rosario, Argentina para todo LATAM, dirigidas por Ing. Francisco Bondino. Criterios prácticos de arquitectura, adopción de IA, costos y calidad para equipos de producto y negocio.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "IDO Tech · Formación IT & IA para Empresas y PMs",
+    title:
+      "Capacitación y Mentoría IT & IA para Empresas y PMs en Argentina | IDO Tech",
     description:
-      "Programas prácticos para Product Managers, operaciones y mandos medios que toman decisiones sobre tecnología e IA.",
+      "Programas prácticos para Product Managers, operaciones y mandos medios que toman decisiones sobre tecnología e IA en Argentina y Latinoamérica.",
     url: PAGE_URL,
   },
 };
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 const SCHEMA = buildCoursePageSchema({
   pageUrl: PAGE_URL,
   breadcrumbs: [
-    { name: "Inicio", url: "https://www.idotech.com.ar/" },
+    { name: "Inicio", url: "https://www.idotech.com.ar" },
     { name: "Formación IT & IA", url: PAGE_URL },
   ],
   courseName: "IDO Tech · Formación IT & IA para PMs y Perfiles No Técnicos",

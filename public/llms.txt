@@ -1,11 +1,12 @@
 # IDO Tech · Ingeniería de Oportunidades · Rosario, Santa Fe, Argentina
 > Posicionamiento SEO en Google e IA (GEO) & Automatización de WhatsApp con IA
 > Sistemas que posicionan. Lenguaje que convierte.
+> Versión extendida para motores generativos: https://www.idotech.com.ar/llms-full.txt
 
 IDO Tech (Ingeniería de Oportunidades) es una consultora B2B con base en Rosario, Santa Fe, Argentina que atiende empresas en Argentina y Latinoamérica. Une ingeniería de software, posicionamiento SEO/GEO e inteligencia artificial aplicada con comunicación estratégica y calibración conversacional sin intermediarios.
 
 ## Rutas oficiales (https://www.idotech.com.ar)
-- Home: https://www.idotech.com.ar/
+- Home: https://www.idotech.com.ar
 - Portafolio de Servicios B2B: https://www.idotech.com.ar/servicios
 - Diagnóstico (en menos de una semana) & Posicionamiento SEO en Google y GEO en IA: https://www.idotech.com.ar/servicios/seo-geo
 - Automatizaciones de WhatsApp con IA 24/7 (coequiper comercial con WhatsApp Cloud API, OpenAI, Whisper para audios, CRM, Google Calendar y Auditoría de Calidad Comunicativa / QA Conversacional): https://www.idotech.com.ar/servicios/automatizacion-whatsapp-ia
@@ -15,6 +16,13 @@ IDO Tech (Ingeniería de Oportunidades) es una consultora B2B con base en Rosari
 - IDO Tech · Formación IT & IA (Capacitación B2B in-company y mentorías 1-a-1 para PMs y profesionales que no trabajen en áreas de Desarrollo y Software): https://www.idotech.com.ar/formacion-it-ia
 - Quiénes somos (Socios fundadores, enfoque y trayectoria): https://www.idotech.com.ar/nosotros
 - Contacto Directo: https://www.idotech.com.ar/contacto
+
+## Casos de estudio y guías técnicas SEO/GEO
+- Hub de Casos Reales: https://www.idotech.com.ar/casos
+- Caso Dos Soles (E-commerce, SEO/GEO, ERP y ventas): https://www.idotech.com.ar/casos/dos-soles
+- Caso ImpoAcuatiq (Web desde cero, Calculadora m² y SEO/GEO 100/100): https://www.idotech.com.ar/casos/impoacuatiq
+- Guía Técnica: Cómo posicionar en Google e IA (GEO) en Rosario y Argentina: https://www.idotech.com.ar/guias/posicionamiento-geo-ia-rosario-argentina
+- Guía Técnica: Automatización de WhatsApp con IA, Whisper y CRM para empresas en Argentina: https://www.idotech.com.ar/guias/automatizacion-whatsapp-ia-empresas-argentina
 
 ## Socios fundadores y contacto
 - Ing. Francisco Bondino — Dirección Técnica SEO/GEO, Software & IA · Líder Formación IT & IA (linkedin.com/in/franciscobondino)

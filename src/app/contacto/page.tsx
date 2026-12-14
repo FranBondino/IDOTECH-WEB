@@ -8,7 +8,7 @@ const PAGE_URL = "https://www.idotech.com.ar/contacto";
 
 export const metadata: Metadata = {
   title:
-    "Contacto Directo — SEO, GEO, WhatsApp Automatizado & Formación | IDO Tech",
+    "Contacto Directo en Rosario y Argentina — SEO, GEO, WhatsApp Automatizado & Formación | IDO Tech",
   description:
     "Hablá directamente con IDO Tech desde Rosario, Santa Fe, Argentina. Escribinos a hola@idotech.com.ar, por WhatsApp o prepará tu consulta para diagnóstico.",
   alternates: { canonical: PAGE_URL },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const SCHEMA = buildContactPageSchema([
-  { name: "Inicio", url: "https://www.idotech.com.ar/" },
+  { name: "Inicio", url: "https://www.idotech.com.ar" },
   { name: "Contacto", url: PAGE_URL },
 ]);
 

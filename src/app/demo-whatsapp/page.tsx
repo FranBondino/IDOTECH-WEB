@@ -10,12 +10,13 @@ const PAGE_URL = "https://www.idotech.com.ar/demo-whatsapp";
 
 export const metadata: Metadata = {
   title:
-    "Demo Interactiva WhatsApp IA — Admisión, Coberturas, Audios Whisper & Calendar | IDO Tech",
+    "Demo Interactiva Bot WhatsApp con IA, Whisper y Calendar en Rosario y Argentina | IDO Tech",
   description:
-    "Simulador en vivo 100% anonimizado de asistente comercial en WhatsApp con IA: filtro de coberturas por profesional, notas de voz con Whisper, guardrails clínicos y sincronización con Google Calendar y CRM.",
+    "Simulador en vivo 100% anonimizado de asistente comercial en WhatsApp con IA en Rosario y Argentina: filtro de coberturas por profesional, notas de voz con Whisper, guardrails clínicos y sincronización con Google Calendar y CRM.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Simulador Interactivo WhatsApp + IA 24/7 | IDO Tech",
+    title:
+      "Demo Interactiva Bot WhatsApp con IA, Audios Whisper & Calendar | IDO Tech",
     description:
       "Probá en vivo cómo un asistente calibrado filtra coberturas, transcribe audios y agenda turnos reales en Google Calendar.",
     url: PAGE_URL,
@@ -27,7 +28,7 @@ const DEMO_SCHEMA = {
   "@graph": [
     ORGANIZATION_NODE,
     buildBreadcrumbSchema([
-      { name: "Inicio", url: "https://www.idotech.com.ar/" },
+      { name: "Inicio", url: "https://www.idotech.com.ar" },
       { name: "Automatizaciones WhatsApp & IA", url: "https://www.idotech.com.ar/servicios/automatizacion-whatsapp-ia" },
       { name: "Demo Interactiva WhatsApp IA", url: PAGE_URL },
     ]),

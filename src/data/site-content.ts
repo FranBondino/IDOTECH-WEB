@@ -646,7 +646,7 @@ export const JSON_LD_GRAPH = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["ProfessionalService", "Organization"],
+      "@type": ["ProfessionalService", "LocalBusiness", "Organization"],
       "@id": "https://www.idotech.com.ar/#organization",
       name: "IDO Tech",
       legalName: "IDO Tech · Rosario, Santa Fe, Argentina",
@@ -655,14 +655,41 @@ export const JSON_LD_GRAPH = {
       description:
         "IDO Tech (Ingeniería de Oportunidades): consultora B2B en Rosario, Santa Fe, Argentina especializada en posicionamiento SEO en Google y motores de IA (GEO), automatizaciones de WhatsApp con IA y audios, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
       email: "hola@idotech.com.ar",
+      logo: "https://www.idotech.com.ar/favicon.svg",
+      image: "https://www.idotech.com.ar/opengraph-image",
+      telephone: "+54-9-341-559-6906",
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+54-9-341-559-6906",
+        email: "hola@idotech.com.ar",
+        contactType: "sales",
+        areaServed: ["AR", "419"],
+        availableLanguage: ["es", "en"],
+      },
       address: {
         "@type": "PostalAddress",
         addressLocality: "Rosario",
         addressRegion: "Santa Fe",
         addressCountry: "AR",
       },
-      areaServed: ["Argentina", "América Latina"],
-      knowsLanguage: ["es"],
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: -32.9468,
+        longitude: -60.6393,
+      },
+      areaServed: ["Rosario", "Santa Fe", "Argentina", "América Latina"],
+      knowsLanguage: ["es", "en"],
+      knowsAbout: [
+        "SEO técnico",
+        "Generative Engine Optimization (GEO)",
+        "Posicionamiento en ChatGPT, Gemini y Perplexity",
+        "WhatsApp Cloud API",
+        "Automatización con IA y Whisper",
+        "Desarrollo Web Next.js",
+        "Calibración Lingüística Conversacional",
+        "Formación IT e IA",
+        "Inglés con Fines Específicos (ESP)",
+      ],
       founder: [
         {
           "@type": "Person",

@@ -13,14 +13,15 @@ const PAGE_URL = "https://www.idotech.com.ar/servicios/desarrollo-software";
 
 export const metadata: Metadata = {
   title:
-    "Desarrollo Web SEO/GEO & Integraciones de Software a Medida | IDO Tech",
+    "Desarrollo Web SEO/GEO y Software a Medida en Rosario y Argentina | IDO Tech",
   description:
-    "Creación desde cero de sitios y landings con arquitectura SEO/GEO nativa e integraciones y software a medida entre web, CRM, ERP, turneros y APIs en Node.js, TypeScript, Python y AWS.",
+    "Creación desde cero de sitios web optimizados SEO/GEO e integraciones y software a medida en Rosario, Santa Fe y Argentina: Next.js, Node.js, TypeScript, Python, SQL, AWS, CRM, ERP y turneros.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Desarrollo Web SEO/GEO & Software a Medida | IDO Tech",
+    title:
+      "Desarrollo Web SEO/GEO y Software a Medida en Rosario y Argentina | IDO Tech",
     description:
-      "Activos digitales confiables, rápidos y escalables para conectar web, CRM, ERP y automatizaciones IA.",
+      "Activos digitales confiables, rápidos y escalables desde Rosario para conectar web, CRM, ERP y automatizaciones IA en toda Argentina y Latinoamérica.",
     url: PAGE_URL,
   },
 };
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
 const SCHEMA = buildServicePageSchema({
   pageUrl: PAGE_URL,
   breadcrumbs: [
-    { name: "Inicio", url: "https://www.idotech.com.ar/" },
+    { name: "Inicio", url: "https://www.idotech.com.ar" },
     { name: "Servicios", url: "https://www.idotech.com.ar/servicios" },
     { name: "Desarrollo Web & Software", url: PAGE_URL },
   ],
