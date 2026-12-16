@@ -16,6 +16,7 @@ import {
   SERVICE_OPTIONS,
   type ServiceKey,
 } from "@/data/site-content";
+import { InstagramMark } from "./InstagramMark";
 import { Reveal } from "./MotionPrimitives";
 
 interface FormErrors {
@@ -172,7 +173,7 @@ export function ContactSection({
 
             <div className="rounded-xl border border-ido-line bg-white p-5">
               <span className="block font-mono text-[11px] font-medium tracking-[0.1em] text-ido-steel uppercase">
-                Correo Institucional
+                Correo &amp; Instagram Oficial
               </span>
               <a
                 href={`mailto:${COMPANY_CONTACT.email}`}
@@ -188,6 +189,17 @@ export function ContactSection({
                 Atención directa con los socios fundadores, sin ejecutivos de
                 cuenta intermedios.
               </p>
+              <div className="mt-3 border-t border-ido-line/70 pt-3">
+                <a
+                  href={COMPANY_CONTACT.instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-ido-ink transition-colors hover:text-ido-steel"
+                >
+                  <InstagramMark className="h-4 w-4 shrink-0 text-ido-steel" />
+                  <span>Instagram · {COMPANY_CONTACT.instagramHandle}</span>
+                </a>
+              </div>
             </div>
 
             <div className="rounded-xl border border-ido-line bg-white p-5">

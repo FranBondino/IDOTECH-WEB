@@ -74,6 +74,7 @@ export const ORGANIZATION_NODE = {
     },
   ],
   sameAs: [
+    "https://www.instagram.com/ido_tech/",
     "https://www.linkedin.com/in/franciscobondino",
     "https://jorgelinavernuccio.com.ar",
     "https://www.instagram.com/jorgelina.vernuccio/",

@@ -1,7 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
+import { InstagramMark } from "./InstagramMark";
 import { StaggerGrid, StaggerItem } from "./MotionPrimitives";
+import { COMPANY_CONTACT } from "@/data/site-content";
 
 export function Footer() {
   return (
@@ -24,9 +26,24 @@ export function Footer() {
               corporativo y capacitación para empresas en Argentina y
               Latinoamérica.
             </p>
-            <p className="font-mono text-xs text-ido-bruma/80">
-              hola@idotech.com.ar
-            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-ido-bruma/85">
+              <a
+                href={`mailto:${COMPANY_CONTACT.email}`}
+                className="transition-colors hover:text-white"
+              >
+                {COMPANY_CONTACT.email}
+              </a>
+              <a
+                href={COMPANY_CONTACT.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram oficial de IDO Tech (@ido_tech)"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+              >
+                <InstagramMark className="h-3.5 w-3.5 shrink-0" />
+                <span>{COMPANY_CONTACT.instagramHandle}</span>
+              </a>
+            </div>
           </StaggerItem>
 
           <StaggerItem y={20} className="md:col-span-4">

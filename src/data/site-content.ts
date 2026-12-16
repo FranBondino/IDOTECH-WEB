@@ -8,6 +8,8 @@ export type ServiceKey =
 
 export const COMPANY_CONTACT = {
   email: "hola@idotech.com.ar",
+  instagramHandle: "@ido_tech",
+  instagramHref: "https://www.instagram.com/ido_tech/",
   whatsappBaseUrl: "https://wa.me/5493415596906",
   whatsappHref:
     "https://wa.me/5493415596906?text=Hola%20equipo%20de%20IDO%20Tech%2C%20quiero%20hacer%20una%20consulta.",
@@ -710,6 +712,7 @@ export const JSON_LD_GRAPH = {
         },
       ],
       sameAs: [
+        "https://www.instagram.com/ido_tech/",
         "https://www.linkedin.com/in/franciscobondino",
         "https://jorgelinavernuccio.com.ar",
         "https://www.instagram.com/jorgelina.vernuccio/",

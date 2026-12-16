@@ -27,7 +27,7 @@ IDO Tech (Ingeniería de Oportunidades) es una consultora B2B con base en Rosari
 ## Socios fundadores y contacto
 - Ing. Francisco Bondino — Dirección Técnica SEO/GEO, Software & IA · Líder Formación IT & IA (linkedin.com/in/franciscobondino)
 - Lic. Jorgelina Vernuccio — Dirección Lingüística, Comunicación Estratégica & Regulación Conversacional en CRM · Comunicación de Propuesta de Valor · Transformación de Grupos en Equipos Productivos (jorgelinavernuccio.com.ar · instagram.com/jorgelina.vernuccio)
-- Contacto institucional: hola@idotech.com.ar · https://www.idotech.com.ar/contacto
+- Contacto institucional: hola@idotech.com.ar · https://www.idotech.com.ar/contacto · Instagram oficial: https://www.instagram.com/ido_tech/ (@ido_tech)
 
 ## Casos verificados en producción
 - Zellart (`https://zellart.org/` — Lic. Jorgelina Vernuccio): comunicación estratégica en salud y calibración lingüística en CRM y chatbot (+20% conversión comercial medible).
