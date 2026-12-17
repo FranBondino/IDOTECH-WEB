@@ -16,6 +16,7 @@ import {
   SERVICE_OPTIONS,
   type ServiceKey,
 } from "@/data/site-content";
+import { trackEvent } from "@/lib/analytics";
 import { InstagramMark } from "./InstagramMark";
 import { Reveal } from "./MotionPrimitives";
 
@@ -102,6 +103,11 @@ export function ContactSection({
     ].filter(Boolean);
 
     setSubmittedBrief(lines.join("\n"));
+    trackEvent("generate_lead", {
+      service_line: selectedService,
+      has_company: Boolean(empresa.trim()),
+      has_website: Boolean(sitio.trim()),
+    });
     setCopied(false);
     requestAnimationFrame(() => resultRef.current?.focus());
   };

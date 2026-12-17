@@ -5,6 +5,7 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import { SiteChrome } from "@/components/SiteChrome";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import "./globals.css";
 
 const plusJakartaDisplay = Plus_Jakarta_Sans({
@@ -69,6 +70,7 @@ export default function RootLayout({
       className={`${plusJakartaDisplay.variable} ${interBody.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-ido-cream text-ido-ink antialiased selection:bg-ido-steel selection:text-white">
+        <GoogleAnalytics />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
