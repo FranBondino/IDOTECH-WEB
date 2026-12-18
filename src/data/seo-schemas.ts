@@ -19,7 +19,7 @@ export const ORGANIZATION_NODE = {
   description:
     "IDO Tech (Ingeniería de Oportunidades): consultora B2B en Rosario, Santa Fe, Argentina especializada en posicionamiento SEO en Google y en IA (GEO), automatizaciones de WhatsApp con IA y audios, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
   email: "hola@idotech.com.ar",
-  logo: "https://www.idotech.com.ar/favicon.svg",
+  logo: "https://www.idotech.com.ar/icon-512x512.png",
   image: "https://www.idotech.com.ar/opengraph-image",
   telephone: "+54-9-341-559-6906",
   contactPoint: {

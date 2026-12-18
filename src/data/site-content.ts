@@ -657,7 +657,7 @@ export const JSON_LD_GRAPH = {
       description:
         "IDO Tech (Ingeniería de Oportunidades): consultora B2B en Rosario, Santa Fe, Argentina especializada en posicionamiento SEO en Google y motores de IA (GEO), automatizaciones de WhatsApp con IA y audios, desarrollo web y software a medida, Formación IT & IA, Inglés con Fines Específicos (ESP) y dinámicas psicosociales de equipos.",
       email: "hola@idotech.com.ar",
-      logo: "https://www.idotech.com.ar/favicon.svg",
+      logo: "https://www.idotech.com.ar/icon-512x512.png",
       image: "https://www.idotech.com.ar/opengraph-image",
       telephone: "+54-9-341-559-6906",
       contactPoint: {
@@ -717,6 +717,15 @@ export const JSON_LD_GRAPH = {
         "https://jorgelinavernuccio.com.ar",
         "https://www.instagram.com/jorgelina.vernuccio/",
       ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.idotech.com.ar/#website",
+      url: "https://www.idotech.com.ar/",
+      name: "IDO Tech",
+      alternateName: ["IDO Tech · Rosario", "IDO Tech Argentina"],
+      inLanguage: "es-AR",
+      publisher: { "@id": "https://www.idotech.com.ar/#organization" },
     },
     {
       "@type": "Service",
